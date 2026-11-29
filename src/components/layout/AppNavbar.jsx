@@ -1,15 +1,12 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { NavLink } from "react-router";
 import LogoSymbol from "./LogoSymbol";
-import LanguageContext from "@/context/LanguageContext";
-import { dizionario } from "@/data/dizionario";
+import { useLanguage } from "@/context/LanguageContext";
 import "./AppNavbar.css";
 
 function AppNavbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const datiGlobali = useContext(LanguageContext);
-    let lang = datiGlobali.lingua;
-
+    const { lingua, setLingua, traduzione } = useLanguage();
 
     function toggle() {
         setIsOpen(!isOpen);
@@ -25,20 +22,21 @@ function AppNavbar() {
             </NavLink>
 
             <nav className={`nav-menu ${isOpen ? "opened" : "closed"}`}>
-                <NavLink to="/rooms" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.camere}</NavLink>
-                <NavLink to="/services" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.servizi}</NavLink>
-                <NavLink to="/contacts" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.contatti}</NavLink>
-                <NavLink to="/contacts" className="btn-cta" onClick={closeMenu}>{dizionario[lang].cta.richiediDisponibilita}</NavLink>
+                <NavLink to="/rooms" className="nav-link" onClick={closeMenu}>{traduzione.nav.camere}</NavLink>
+                <NavLink to="/services" className="nav-link" onClick={closeMenu}>{traduzione.nav.servizi}</NavLink>
+                <NavLink to="/contacts" className="nav-link" onClick={closeMenu}>{traduzione.nav.contatti}</NavLink>
+                <NavLink to="/about" className="nav-link" onClick={closeMenu}>{traduzione.nav.about}</NavLink>
+                <NavLink to="/contacts" className="btn-cta" onClick={closeMenu}>{traduzione.cta.richiediDisponibilita}</NavLink>
             </nav>
 
             <div className="topnav-actions">
-                <div className="lang-switch" role="group" aria-label="Selettore lingua">
+                <div className="lang-switch" role="group" aria-label={traduzione.header.cambiaLingua}>
                     {["it", "de", "en"].map((item) => (
                         <button
                             key={item}
                             type="button"
-                            className={lang === item ? "active" : ""}
-                            onClick={() => datiGlobali.setLingua(item)}
+                            className={lingua === item ? "active" : ""}
+                            onClick={() => setLingua(item)}
                         >
                             {item}
                         </button>
@@ -50,7 +48,7 @@ function AppNavbar() {
                     type="button"
                     onClick={toggle}
                     className="icon"
-                    aria-label={isOpen ? "Chiudi menu" : "Apri menu"}
+                    aria-label={isOpen ? traduzione.header.chiudiMenu : traduzione.header.apriMenu}
                     aria-expanded={isOpen}
                 >
                     <i className={`fa ${isOpen ? "fa-times" : "fa-bars"}`}></i>
