@@ -1,12 +1,12 @@
 
+import Hero from "@/components/home/Hero";
+
 function HomePage() {
     return (
-        <div>
-            <h1>Wellcome to the Hotel Rienzbogen</h1>
-
-
-        </div>
-    )
+        <>
+            <Hero />
+        </>
+    );
 }
 
 export default HomePage;

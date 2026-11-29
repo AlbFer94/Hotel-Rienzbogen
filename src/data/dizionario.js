@@ -18,7 +18,7 @@ export const dizionario = {
       cambiaLingua: 'Cambia lingua',
     },
     home: {
-      titolo: 'Hotel Rienzbogen – Valdaora, Val Pusteria',
+      titolo: 'Hotel Rienzbogen  Valdaora, Val Pusteria',
       sottotitolo: 'Legno di cirmolo, colazione dei masi e Plan de Corones a due chilometri.',
     },
     cta: {
@@ -74,7 +74,7 @@ export const dizionario = {
       cambiaLingua: 'Sprache wechseln',
     },
     home: {
-      titolo: 'Hotel Rienzbogen – Olang, Pustertal',
+      titolo: 'Hotel Rienzbogen  Olang, Pustertal',
       sottotitolo: 'Zirbenholz, Frühstück vom Bauernhof und der Kronplatz nur zwei Kilometer entfernt.',
     },
     cta: {
@@ -130,7 +130,7 @@ export const dizionario = {
       cambiaLingua: 'Change language',
     },
     home: {
-      titolo: 'Hotel Rienzbogen – Olang, Puster Valley',
+      titolo: 'Hotel Rienzbogen  Olang, Puster Valley',
       sottotitolo: 'Swiss stone pine, farmhouse breakfasts and Kronplatz just two kilometres away.',
     },
     cta: {

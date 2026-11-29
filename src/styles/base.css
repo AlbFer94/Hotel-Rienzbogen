@@ -10,6 +10,10 @@ body {
     /* DM Sans per tutto */
 }
 
+main {
+    height: 100vh;
+}
+
 h1,
 h2,
 h3 {
@@ -44,6 +48,30 @@ textarea {
 
 .btn-cta:hover {
     background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    text-decoration: none;
+}
+
+.btn-cta-secondary {
+    background-color: var(--color-on-primary);
+    color: var(--color-text);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+    white-space: nowrap;
+
+}
+
+.btn-cta-secondary:hover {
+    background-color: var(--color-border);
     color: var(--color-on-primary);
     text-decoration: none;
 }
