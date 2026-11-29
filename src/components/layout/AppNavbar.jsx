@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, Link } from "react-router";
 import LogoSymbol from "./LogoSymbol";
 import { useLanguage } from "@/context/LanguageContext";
+import { LINGUE } from "@/data/lingue";
 import "./AppNavbar.css";
 
 function AppNavbar() {
@@ -12,14 +13,16 @@ function AppNavbar() {
         setIsOpen(!isOpen);
     }
 
-    const closeMenu = () => setIsOpen(false);
+    function closeMenu() {
+        setIsOpen(false);
+    }
 
     return (
         <header className="topnav">
-            <NavLink to="/" className="hotel-name" end onClick={closeMenu}>
+            <Link to="/" className="hotel-name" onClick={closeMenu}>
                 <LogoSymbol height={38} />
-                <span>Hotel <br></br> Rienzbogen</span>
-            </NavLink>
+                <span>Hotel <br /> Rienzbogen</span>
+            </Link>
 
             <nav className={`nav-menu ${isOpen ? "opened" : "closed"}`}>
                 <NavLink to="/rooms" className="nav-link" onClick={closeMenu}>{traduzione.nav.camere}</NavLink>
@@ -31,11 +34,12 @@ function AppNavbar() {
 
             <div className="topnav-actions">
                 <div className="lang-switch" role="group" aria-label={traduzione.header.cambiaLingua}>
-                    {["it", "de", "en"].map((item) => (
+                    {LINGUE.map((item) => (
                         <button
                             key={item}
                             type="button"
                             className={lingua === item ? "active" : ""}
+                            aria-pressed={lingua === item}
                             onClick={() => setLingua(item)}
                         >
                             {item}
@@ -51,7 +55,9 @@ function AppNavbar() {
                     aria-label={isOpen ? traduzione.header.chiudiMenu : traduzione.header.apriMenu}
                     aria-expanded={isOpen}
                 >
-                    <i className={`fa ${isOpen ? "fa-times" : "fa-bars"}`}></i>
+                    <span className="material-symbols-outlined" aria-hidden="true">
+                        {isOpen ? "close" : "menu"}
+                    </span>
                 </button>
             </div>
         </header>
