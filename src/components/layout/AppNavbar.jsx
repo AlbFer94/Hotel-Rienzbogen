@@ -1,12 +1,15 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { NavLink } from "react-router";
 import LogoSymbol from "./LogoSymbol";
-import { LanguageProvider } from "@/context/LanguageContext";
+import LanguageContext from "@/context/LanguageContext";
+import { dizionario } from "@/data/dizionario";
 import "./AppNavbar.css";
 
 function AppNavbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [lang, setLang] = useState("IT");
+    const datiGlobali = useContext(LanguageContext);
+    let lang = datiGlobali.lingua;
+
 
     function toggle() {
         setIsOpen(!isOpen);
@@ -22,27 +25,26 @@ function AppNavbar() {
             </NavLink>
 
             <nav className={`nav-menu ${isOpen ? "opened" : "closed"}`}>
-                <NavLink to="/rooms" className="nav-link" onClick={closeMenu}>Camere</NavLink>
-                <NavLink to="/services" className="nav-link" onClick={closeMenu}>Servizi</NavLink>
-                <NavLink to="/contacts" className="nav-link" onClick={closeMenu}>Contatti</NavLink>
-                <NavLink to="/contacts" className="btn-cta" onClick={closeMenu}>Richiedi disponibilità</NavLink>
+                <NavLink to="/rooms" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.camere}</NavLink>
+                <NavLink to="/services" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.servizi}</NavLink>
+                <NavLink to="/contacts" className="nav-link" onClick={closeMenu}>{dizionario[lang].nav.contatti}</NavLink>
+                <NavLink to="/contacts" className="btn-cta" onClick={closeMenu}>{dizionario[lang].cta.richiediDisponibilita}</NavLink>
             </nav>
 
             <div className="topnav-actions">
                 <div className="lang-switch" role="group" aria-label="Selettore lingua">
-                    {["IT", "DE", "EN"].map((item) => (
+                    {["it", "de", "en"].map((item) => (
                         <button
                             key={item}
                             type="button"
                             className={lang === item ? "active" : ""}
-                            onClick={() => setLang(item)}
+                            onClick={() => datiGlobali.setLingua(item)}
                         >
                             {item}
                         </button>
                     ))}
                 </div>
 
-                {console.log(lang)}
 
                 <button
                     type="button"
