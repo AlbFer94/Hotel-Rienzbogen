@@ -3,8 +3,8 @@
 // Un periodo che scavalca il capodanno ha da maggiore di a.
 export const stagioni = {
   apertura: [
-    { da: '12-05', a: '04-06' }, // inverno, scavalca il capodanno
-    { da: '05-23', a: '11-01' }, // estate
+    { stagione: 'inverno', da: '12-05', a: '04-06' }, // scavalca il capodanno
+    { stagione: 'estate', da: '05-23', a: '11-01' },
   ],
   alta: [
     { da: '12-20', a: '01-06' },

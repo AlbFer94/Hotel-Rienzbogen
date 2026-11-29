@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { Link } from "react-router";
 import LogoSymbol from "./LogoSymbol";
 import { useLanguage } from "@/context/LanguageContext";
 import { hotel } from "@/data/hotel";
@@ -10,26 +10,31 @@ import "./AppFooter.css";
 function AppFooter() {
     const { lingua, traduzione } = useLanguage();
 
+    const estate = stagioni.apertura.find(item => item.stagione === "estate");
+    const inverno = stagioni.apertura.find(item => item.stagione === "inverno");
+
+
+
     return (
         <footer className="app-footer">
             <div className="container">
                 <div className="grid">
                     <div className="column">
-                        <NavLink to="/" className="brand">
+                        <Link to="/" className="brand">
                             <LogoSymbol height={32} />
                             <span>{hotel.nome}</span>
-                        </NavLink>
+                        </Link>
                         <p className="text">
-                            {`${hotel.indirizzo.comune[lingua]} - ${hotel.zona.valle[lingua]}`}<br />
+                            {`${hotel.indirizzo.comune[lingua]} – ${hotel.zona.valle[lingua]}`}<br />
                             {hotel.zona.regione[lingua]}
                         </p>
                     </div>
 
                     <div className="column">
-                        <h4 className="column-title">{traduzione.footer.orari}</h4>
+                        <p className="column-title">{traduzione.footer.orari}</p>
                         <p className="text">
-                            {traduzione.footer.stagioneEstiva}: {formattaData(lingua, stagioni.apertura[1].da)} – {formattaData(lingua, stagioni.apertura[1].a)}<br />
-                            {traduzione.footer.stagioneInvernale}: {formattaData(lingua, stagioni.apertura[0].da)} – {formattaData(lingua, stagioni.apertura[0].a)}
+                            {traduzione.footer.stagioneEstiva}: {formattaData(lingua, estate.da)} – {formattaData(lingua, estate.a)}<br />
+                            {traduzione.footer.stagioneInvernale}: {formattaData(lingua, inverno.da)} – {formattaData(lingua, inverno.a)}
                         </p>
                         <p className="text">
                             {traduzione.regole.checkIn}: {formattaOra(lingua, regole.checkIn.da)} – {formattaOra(lingua, regole.checkIn.a)}<br />
@@ -38,12 +43,12 @@ function AppFooter() {
                     </div>
 
                     <div className="column">
-                        <h4 className="column-title">{traduzione.footer.contatti}</h4>
+                        <p className="column-title">{traduzione.footer.contatti}</p>
                         <p className="text">
                             {hotel.indirizzo.via}<br />
-                            {hotel.indirizzo.comune[lingua]} {hotel.indirizzo.cap} {hotel.indirizzo.provincia} <br />
-                            <a href={hotel.telefono} className="link">{hotel.telefono}</a><br />
-                            <a href={hotel.email} className="link">{hotel.email}</a>
+                            {hotel.indirizzo.cap} {hotel.indirizzo.comune[lingua]} ({hotel.indirizzo.provincia})<br />
+                            <a href={`tel:${hotel.telefono.replace(/\s+/g, "")}`} className="link">{hotel.telefono}</a><br />
+                            <a href={`mailto:${hotel.email}`} className="link">{hotel.email}</a>
                         </p>
                     </div>
                 </div>
