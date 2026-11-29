@@ -10,8 +10,14 @@ body {
     /* DM Sans per tutto */
 }
 
+#root {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+}
+
 main {
-    height: 100vh;
+    flex: 1;
 }
 
 h1,
@@ -72,6 +78,6 @@ textarea {
 
 .btn-cta-secondary:hover {
     background-color: var(--color-border);
-    color: var(--color-on-primary);
+    color: var(--color-text);
     text-decoration: none;
 }

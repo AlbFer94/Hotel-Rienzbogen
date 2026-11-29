@@ -20,6 +20,7 @@ export const dizionario = {
     home: {
       titolo: 'Hotel Rienzbogen  Valdaora, Val Pusteria',
       sottotitolo: 'Legno di cirmolo, colazione dei masi e Plan de Corones a due chilometri.',
+      heroAlt: "Vista esterna dell'Hotel Rienzbogen a Valdaora, circondato dalle montagne della Val Pusteria",
     },
     cta: {
       richiediDisponibilita: 'Richiedi disponibilità',
@@ -76,6 +77,7 @@ export const dizionario = {
     home: {
       titolo: 'Hotel Rienzbogen  Olang, Pustertal',
       sottotitolo: 'Zirbenholz, Frühstück vom Bauernhof und der Kronplatz nur zwei Kilometer entfernt.',
+      heroAlt: 'Außenansicht des Hotel Rienzbogen in Olang, umgeben von den Bergen des Pustertals',
     },
     cta: {
       richiediDisponibilita: 'Verfügbarkeit anfragen',
@@ -132,6 +134,7 @@ export const dizionario = {
     home: {
       titolo: 'Hotel Rienzbogen  Olang, Puster Valley',
       sottotitolo: 'Swiss stone pine, farmhouse breakfasts and Kronplatz just two kilometres away.',
+      heroAlt: 'Exterior view of Hotel Rienzbogen in Olang, surrounded by the mountains of the Puster Valley',
     },
     cta: {
       richiediDisponibilita: 'Request availability',

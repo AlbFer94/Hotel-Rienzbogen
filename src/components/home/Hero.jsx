@@ -10,7 +10,10 @@ function Hero() {
         <section className="hero">
             <img
                 src="/img/h1-esterno.webp"
-                alt={hotel.nome}
+                alt={traduzione.home.heroAlt}
+                width={1920}
+                height={1080}
+                fetchPriority="high"
                 className="image"
             />
 
@@ -18,7 +21,7 @@ function Hero() {
                 <p className="eyebrow">
                     {`${hotel.indirizzo.comune[lingua]} · ${hotel.zona.valle[lingua]}, ${hotel.zona.regione[lingua]}`}
                 </p>
-                <h1 className="title">{traduzione.home.titolo}</h1>
+                <h1 className="title">{hotel.nome}</h1>
                 <p className="subtitle">{traduzione.home.sottotitolo}</p>
 
                 <div className="actions">
