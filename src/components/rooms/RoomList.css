@@ -1,0 +1,24 @@
+/* src/components/rooms/RoomList.css */
+
+/* Mobile first: una colonna */
+.room-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--gutter);
+    list-style: none; /* se usi ul/li */
+}
+
+.room-list > li {
+    display: flex;
+}
+
+/* Da 768 px: due colonne */
+@media (min-width: 768px) {
+    .room-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xl) var(--space-lg);
+    }
+}
