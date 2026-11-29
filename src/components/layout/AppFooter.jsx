@@ -13,8 +13,6 @@ function AppFooter() {
     const estate = stagioni.apertura.find(item => item.stagione === "estate");
     const inverno = stagioni.apertura.find(item => item.stagione === "inverno");
 
-
-
     return (
         <footer className="app-footer">
             <div className="container">
@@ -31,7 +29,7 @@ function AppFooter() {
                     </div>
 
                     <div className="column">
-                        <p className="column-title">{traduzione.footer.orari}</p>
+                        <h2 className="column-title">{traduzione.footer.orari}</h2>
                         <p className="text">
                             {traduzione.footer.stagioneEstiva}: {formattaData(lingua, estate.da)} – {formattaData(lingua, estate.a)}<br />
                             {traduzione.footer.stagioneInvernale}: {formattaData(lingua, inverno.da)} – {formattaData(lingua, inverno.a)}
@@ -43,7 +41,7 @@ function AppFooter() {
                     </div>
 
                     <div className="column">
-                        <p className="column-title">{traduzione.footer.contatti}</p>
+                        <h2 className="column-title">{traduzione.footer.contatti}</h2>
                         <p className="text">
                             {hotel.indirizzo.via}<br />
                             {hotel.indirizzo.cap} {hotel.indirizzo.comune[lingua]} ({hotel.indirizzo.provincia})<br />
@@ -54,7 +52,7 @@ function AppFooter() {
                 </div>
 
                 <div className="bottom-bar">
-                    <span>© 2026 Hotel Rienzbogen.</span>
+                    <span>© 2026 {hotel.nome}.</span>
                     <span>{traduzione.footer.notaDemo}</span>
                 </div>
             </div>
