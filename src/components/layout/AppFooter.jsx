@@ -1,8 +1,15 @@
 import { NavLink } from "react-router";
 import LogoSymbol from "./LogoSymbol";
+import { useLanguage } from "@/context/LanguageContext";
+import { hotel } from "@/data/hotel";
+import { regole } from "@/data/regole";
+import { formattaOra, formattaData } from "@/utils/formati";
+import { stagioni } from "@/data/stagioni";
 import "./AppFooter.css";
 
 function AppFooter() {
+    const { lingua, traduzione } = useLanguage();
+
     return (
         <footer className="app-footer">
             <div className="container">
@@ -10,39 +17,40 @@ function AppFooter() {
                     <div className="column">
                         <NavLink to="/" className="brand">
                             <LogoSymbol height={32} />
-                            <span>Hotel Rienzbogen</span>
+                            <span>{hotel.nome}</span>
                         </NavLink>
                         <p className="text">
-                            Valdaora / Olang, Val Pusteria<br />
-                            Alto Adige — Sudtirolo
+                            {`${hotel.indirizzo.comune[lingua]} - ${hotel.zona.valle[lingua]}`}<br />
+                            {hotel.zona.regione[lingua]}
                         </p>
                     </div>
 
                     <div className="column">
-                        <h4 className="column-title">Stagioni e Orari</h4>
+                        <h4 className="column-title">{traduzione.footer.orari}</h4>
                         <p className="text">
-                            Stagione estiva: maggio – ottobre<br />
-                            Stagione invernale: dicembre – aprile
+                            {traduzione.footer.stagioneEstiva}: {formattaData(lingua, stagioni.apertura[1].da)} – {formattaData(lingua, stagioni.apertura[1].a)}<br />
+                            {traduzione.footer.stagioneInvernale}: {formattaData(lingua, stagioni.apertura[0].da)} – {formattaData(lingua, stagioni.apertura[0].a)}
                         </p>
                         <p className="text">
-                            Check-in: 15:00 – 20:00<br />
-                            Check-out: entro le 10:30
+                            {traduzione.regole.checkIn}: {formattaOra(lingua, regole.checkIn.da)} – {formattaOra(lingua, regole.checkIn.a)}<br />
+                            {traduzione.regole.checkOut}: {formattaOra(lingua, regole.checkOut)}
                         </p>
                     </div>
 
                     <div className="column">
-                        <h4 className="column-title">Contatti</h4>
+                        <h4 className="column-title">{traduzione.footer.contatti}</h4>
                         <p className="text">
-                            Via del Bosco 14, 39030 Valdaora (BZ)<br />
-                            <a href="tel:+390474000000" className="link">Tel. +39 0474 000000</a><br />
-                            <a href="mailto:info@rienzbogen.example" className="link">info@rienzbogen.example</a>
+                            {hotel.indirizzo.via}<br />
+                            {hotel.indirizzo.comune[lingua]} {hotel.indirizzo.cap} {hotel.indirizzo.provincia} <br />
+                            <a href={hotel.telefono} className="link">{hotel.telefono}</a><br />
+                            <a href={hotel.email} className="link">{hotel.email}</a>
                         </p>
                     </div>
                 </div>
 
                 <div className="bottom-bar">
-                    <span>© 2025 Hotel Rienzbogen.</span>
-                    <span>Progetto dimostrativo: l'Hotel Rienzbogen, i prezzi e le persone sono inventati.</span>
+                    <span>© 2026 Hotel Rienzbogen.</span>
+                    <span>{traduzione.footer.notaDemo}</span>
                 </div>
             </div>
         </footer>
