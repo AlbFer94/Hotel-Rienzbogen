@@ -13,3 +13,14 @@ export function formattaData(lingua, giornoMese) {
 
     return new Intl.DateTimeFormat(lingua, opzioni).format(data);
 }
+
+export function formattaPrezzo(lingua, valore) {
+    const opzioni = {
+        style: 'currency',
+        currency: 'EUR',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    };
+
+    return new Intl.NumberFormat(lingua, opzioni).format(valore);
+}

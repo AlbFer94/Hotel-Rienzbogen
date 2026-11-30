@@ -1,7 +1,8 @@
 // Testi scritti per l'interfaccia: li legge solo il sito, non l'assistente.
 // Regole: le tre lingue hanno esattamente le stesse chiavi; i segnaposto
 // tra graffe ({prezzo}) li sostituisce traduci; una voce che dipende da un
-// numero è un oggetto { one, other } (vedi la Guida, «Plurali»).
+// numero è un oggetto { one, other } (vedi la Guida, «Plurali»): la forma la
+// sceglie sempre il segnaposto {numero}, che traduci legge da valori.numero.
 // Inglese: grafia britannica (kilometres, cosy), come nel concept.
 export const dizionario = {
   it: {
@@ -33,8 +34,8 @@ export const dizionario = {
       tipologie: { one: '{numero} tipologia', other: '{numero} tipologie' },
       daPrezzo: 'da {prezzo} a persona', // {prezzo} arriva già formattato, con €
       ospitiMetri: {
-        one: '{ospiti} ospite · {mq} m²',
-        other: '{ospiti} ospiti · {mq} m²',
+        one: '{numero} ospite · {mq} m²',
+        other: '{numero} ospiti · {mq} m²',
       },
       nessunRisultato: 'Nessuna camera per {ospiti} ospiti. Scriveteci: troviamo una soluzione.',
       nonTrovata: 'Camera non trovata',
@@ -90,8 +91,8 @@ export const dizionario = {
       tipologie: { one: '{numero} Zimmertyp', other: '{numero} Zimmertypen' },
       daPrezzo: 'ab {prezzo} pro Person',
       ospitiMetri: {
-        one: '{ospiti} Gast · {mq} m²',
-        other: '{ospiti} Gäste · {mq} m²',
+        one: '{numero} Gast · {mq} m²',
+        other: '{numero} Gäste · {mq} m²',
       },
       nessunRisultato: 'Kein Zimmer für {ospiti} Gäste. Schreiben Sie uns: Wir finden eine Lösung.',
       nonTrovata: 'Zimmer nicht gefunden',
@@ -147,8 +148,8 @@ export const dizionario = {
       tipologie: { one: '{numero} room type', other: '{numero} room types' },
       daPrezzo: 'from {prezzo} per person',
       ospitiMetri: {
-        one: '{ospiti} guest · {mq} m²',
-        other: '{ospiti} guests · {mq} m²',
+        one: '{numero} guest · {mq} m²',
+        other: '{numero} guests · {mq} m²',
       },
       nessunRisultato: 'No room for {ospiti} guests. Write to us and we will find a solution.',
       nonTrovata: 'Room not found',

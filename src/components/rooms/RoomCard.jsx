@@ -1,9 +1,12 @@
 import { Link } from "react-router";
 import { useLanguage } from "@/context/LanguageContext";
+import { formattaPrezzo } from "@/utils/formati";
+import { traduci } from "@/utils/traduci";
 import "./RoomCard.css";
 
 function RoomCard({ camera }) {
     const { lingua, traduzione } = useLanguage();
+    const prezzo = formattaPrezzo(lingua, Math.min(...Object.values(camera.prezzi)));
 
     return (
         <article className="room-card">
@@ -27,7 +30,9 @@ function RoomCard({ camera }) {
                 <p className="description">
                     {camera.descrizioneBreve[lingua]}
                 </p>
-                <p className="price">{camera.prezzi.bassa}</p>
+                <p className="price">
+                    {traduci(lingua, 'camere.daPrezzo', { prezzo })}
+                </p>
                 <Link
                     to={`/rooms/${camera.id}`}
                     className="link"
