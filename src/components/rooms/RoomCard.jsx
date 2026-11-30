@@ -25,7 +25,10 @@ function RoomCard({ camera }) {
             <div className="body">
                 <h3 className="name">{camera.nome[lingua]}</h3>
                 <p className="meta">
-                    {camera.metriQuadri} m² · max {camera.ospitiMax}
+                    {traduci(lingua, 'camere.ospitiMetri', {
+                        numero: camera.ospitiMax,
+                        mq: camera.metriQuadri,
+                    })}
                 </p>
                 <p className="description">
                     {camera.descrizioneBreve[lingua]}
