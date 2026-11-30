@@ -1,39 +1,44 @@
+import { Link } from "react-router";
+import { useLanguage } from "@/context/LanguageContext";
 import "./RoomCard.css";
 
-function RoomCard(props) {
+function RoomCard({ camera }) {
 
-    const cardElements = {
-        name: props.name,
-        meta: props.meta,
-        image: props.image,
-        description: props.description,
-        price: props.price,
-        badge: props.badge
-    }
+    const { lingua, traduzione } = useLanguage();
+
     return (
         <article className="room-card">
             <div className="media">
                 <img
                     className="image"
-                    src={cardElements.image}
-                    alt={cardElements.name}
+                    src={camera.foto[0].src}
+                    alt={camera.foto[0].alt[lingua]}
+                    width={1600}
+                    height={900}
+                    loading="lazy"
+
                 />
-                <span className="badge">{cardElements.badge}</span>
+                <span className="badge">{camera.etichetta[lingua]}</span>
             </div>
 
             <div className="body">
-                <h3 className="name">{cardElements.name}</h3>
-                <p className="meta">{cardElements.meta}</p>
-                <p className="description">
-                    {cardElements.description}
+                <h3 className="name">{camera.nome[lingua]}</h3>
+                <p className="meta">
+                    {camera.metriQuadri} m² · max {camera.ospitiMax}
                 </p>
-                <p className="price">{cardElements.price}</p>
-                <a className="link" href="#">
-                    Scopri la camera
-                </a>
+                <p className="description">
+                    {camera.descrizioneBreve[lingua]}
+                </p>
+                <p className="price">{camera.prezzi.bassa}</p>
+                <Link to="/rooms" className="link">
+                    {traduzione.cta.dettagli}
+                </Link>
             </div>
         </article>
     );
 }
 
 export default RoomCard;
+
+
+

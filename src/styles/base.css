@@ -21,6 +21,11 @@ main {
     background-color: var(--color-surface);
 }
 
+.room-list-container {
+    max-width: 1200px;
+    padding: var(--space-xl) var(--gutter);
+}
+
 h1,
 h2,
 h3 {

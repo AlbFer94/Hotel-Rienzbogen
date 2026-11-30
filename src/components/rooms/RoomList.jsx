@@ -5,23 +5,19 @@ import "./RoomList.css";
 
 
 function RoomList() {
-    const { lingua, traduzione } = useLanguage();
+    const { traduzione } = useLanguage();
 
     return (
-        <ul className="room-list">
-            {camere.map(element => (
-                <li key={element.id}>
-                    <RoomCard
-                        name={element.nome[lingua]}
-                        meta={element.descrizioneBreve[lingua]}
-                        image={element.foto[0].src}
-                        description={element.descrizione[lingua]}
-                        price={element.prezzi.bassa}
-                        badge={element.etichetta[lingua]}
-                    />
-                </li>
-            ))}
-        </ul>
+        <>
+            <h2>{traduzione.camere.titolo}</h2>
+            <ul className="room-list">
+                {camere.map(element => (
+                    <li key={element.id}>
+                        <RoomCard camera={element} />
+                    </li>
+                ))}
+            </ul>
+        </>
     );
 }
 

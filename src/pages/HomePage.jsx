@@ -5,7 +5,9 @@ function HomePage() {
     return (
         <>
             <Hero />
-            <RoomList />
+            <section className="room-list-container">
+                <RoomList />
+            </section>
         </>
     );
 }
