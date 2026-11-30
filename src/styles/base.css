@@ -21,9 +21,10 @@ main {
     background-color: var(--color-surface);
 }
 
-.room-list-container {
+.page-section {
     max-width: 1200px;
     padding: var(--space-xl) var(--gutter);
+    margin: 0 auto;
 }
 
 h1,

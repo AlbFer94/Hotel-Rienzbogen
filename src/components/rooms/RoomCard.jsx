@@ -3,7 +3,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import "./RoomCard.css";
 
 function RoomCard({ camera }) {
-
     const { lingua, traduzione } = useLanguage();
 
     return (
@@ -16,7 +15,6 @@ function RoomCard({ camera }) {
                     width={1600}
                     height={900}
                     loading="lazy"
-
                 />
                 <span className="badge">{camera.etichetta[lingua]}</span>
             </div>
@@ -30,7 +28,11 @@ function RoomCard({ camera }) {
                     {camera.descrizioneBreve[lingua]}
                 </p>
                 <p className="price">{camera.prezzi.bassa}</p>
-                <Link to="/rooms" className="link">
+                <Link
+                    to={`/rooms/${camera.id}`}
+                    className="link"
+                    aria-label={`${traduzione.cta.dettagli}, ${camera.nome[lingua]}`}
+                >
                     {traduzione.cta.dettagli}
                 </Link>
             </div>
@@ -39,6 +41,3 @@ function RoomCard({ camera }) {
 }
 
 export default RoomCard;
-
-
-

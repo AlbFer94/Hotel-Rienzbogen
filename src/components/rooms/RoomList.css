@@ -5,7 +5,6 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--space-lg);
-    margin: 0 auto;
     list-style: none;
     /* se usi ul/li */
 }
