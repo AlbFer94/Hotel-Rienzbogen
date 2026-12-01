@@ -1,0 +1,26 @@
+/* src/components/services/ServicesList.css */
+
+/* Mobile first: una colonna */
+.service-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    list-style: none;
+    /* se usi ul/li */
+    margin-block: var(--space-lg);
+}
+
+/* Da 768 px: due colonne */
+@media (min-width: 768px) {
+    .service-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+}
+
+/* Da 1024 px: tre colonne, 6 servizi = due righe piene */
+@media (min-width: 1024px) {
+    .service-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

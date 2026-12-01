@@ -40,6 +40,9 @@ export const dizionario = {
       nessunRisultato: 'Nessuna camera per {ospiti} ospiti. Scriveteci: troviamo una soluzione.',
       nonTrovata: 'Camera non trovata',
     },
+    servizi: {
+      titolo: 'Servizi curati nei dettagli, per il vostro relax',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -97,6 +100,9 @@ export const dizionario = {
       nessunRisultato: 'Kein Zimmer für {ospiti} Gäste. Schreiben Sie uns: Wir finden eine Lösung.',
       nonTrovata: 'Zimmer nicht gefunden',
     },
+    servizi: {
+      titolo: 'Sorgfältige Leistungen für Ihre Erholung',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -153,6 +159,9 @@ export const dizionario = {
       },
       nessunRisultato: 'No room for {ospiti} guests. Write to us and we will find a solution.',
       nonTrovata: 'Room not found',
+    },
+    servizi: {
+      titolo: 'Quality services, crafted for you to unwind',
     },
     regole: {
       checkIn: 'Check-in',
