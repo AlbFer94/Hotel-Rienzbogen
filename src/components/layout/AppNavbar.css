@@ -1,6 +1,6 @@
 /* src/components/layout/AppNavbar.css */
 /* --------Navbar---------------- */
-.topnav {
+.app-navbar {
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -20,7 +20,7 @@
 }
 
 /* Nome dell'hotel: --color-primary */
-.topnav .hotel-name {
+.app-navbar .brand {
     order: 1;
     display: inline-flex;
     align-items: center;
@@ -35,7 +35,7 @@
 }
 
 /* Link del menu: --color-text-muted */
-.topnav .nav-link {
+.app-navbar .link {
     color: var(--color-text-muted);
     text-decoration: none;
     font-size: var(--text-body);
@@ -44,18 +44,18 @@
 }
 
 /* Link al passaggio del mouse: --color-text */
-.topnav .nav-link:hover {
+.app-navbar .link:hover {
     color: var(--color-text);
 }
 
 /* Link della pagina attiva: --color-primary, sottolineato */
-.topnav .nav-link.active {
+.app-navbar .link.active {
     color: var(--color-primary);
     text-decoration: underline;
 }
 
 /* Contenitore azioni a destra (lingue + hamburger) */
-.topnav .topnav-actions {
+.app-navbar .actions {
     order: 2;
     display: flex;
     align-items: center;
@@ -64,7 +64,7 @@
 }
 
 /* Selettore lingua (segmented pill) */
-.topnav .lang-switch {
+.app-navbar .lang-switch {
     display: inline-flex;
     align-items: center;
     background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
@@ -74,7 +74,7 @@
     gap: 2px;
 }
 
-.topnav .lang-switch button {
+.app-navbar .lang-switch button {
     border: none;
     background: transparent;
     padding: 3px 7px;
@@ -87,17 +87,17 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.topnav .lang-switch button:hover {
+.app-navbar .lang-switch button:hover {
     color: var(--color-text);
 }
 
-.topnav .lang-switch button.active {
+.app-navbar .lang-switch button[aria-pressed="true"] {
     background-color: var(--color-primary);
     color: var(--color-on-primary);
 }
 
 /* Icona Hamburger (visibile su mobile) */
-.topnav button.icon {
+.app-navbar .menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -110,10 +110,10 @@
     line-height: 1;
 }
 
-/* Menu links container (mobile-first) */
-.topnav .nav-menu {
+/* Menu links container (mobile-first: chiuso di base) */
+.app-navbar .menu {
     order: 3;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: center;
     width: 100%;
@@ -123,16 +123,16 @@
     gap: var(--space-xs);
 }
 
-.topnav .nav-menu.closed {
-    display: none;
+.app-navbar .menu.is-open {
+    display: flex;
 }
 
-.topnav .nav-menu .nav-link {
+.app-navbar .menu .link {
     padding: var(--space-sm) 0;
     font-size: var(--text-title);
 }
 
-.topnav .nav-menu .btn-cta {
+.app-navbar .menu .btn-cta {
     margin-top: var(--space-sm);
     width: 100%;
     text-align: center;
@@ -140,12 +140,11 @@
 
 /* Responsive behavior: Desktop (>= 768px) */
 @media (min-width: 768px) {
-    .topnav .hotel-name {
+    .app-navbar .brand {
         font-size: var(--text-title);
     }
 
-    .topnav .nav-menu,
-    .topnav .nav-menu.closed {
+    .app-navbar .menu {
         order: 2;
         display: flex;
         flex-direction: row;
@@ -157,22 +156,22 @@
         border-top: none;
     }
 
-    .topnav .nav-menu .nav-link {
+    .app-navbar .menu .link {
         padding: var(--space-sm) var(--space-md);
         font-size: var(--text-body);
     }
 
-    .topnav .nav-menu .btn-cta {
+    .app-navbar .menu .btn-cta {
         margin-top: 0;
         width: auto;
     }
 
-    .topnav .topnav-actions {
+    .app-navbar .actions {
         order: 3;
         margin-left: 0;
     }
 
-    .topnav button.icon {
+    .app-navbar .menu-toggle {
         display: none;
     }
 }

@@ -1,5 +1,5 @@
-// src/components/LogoSymbol.jsx
-import './LogoSymbol.css';
+// src/components/layout/LogoSymbol.jsx
+import "./LogoSymbol.css";
 
 /**
  * Simbolo del brand Hotel Rienzbogen:
@@ -9,12 +9,15 @@ import './LogoSymbol.css';
  * 
  * Supporta la variante "inverse" per sfondi scuri (footer / hero).
  */
-export default function LogoSymbol({ variant = 'default', height = 44, className = '' }) {
+export default function LogoSymbol({ variant = "default", height = 44, className = "" }) {
     const width = Math.round((height * 100) / 115);
+    const classes = ["logo-symbol", variant === "inverse" ? "inverse" : "", className]
+        .filter(Boolean)
+        .join(" ");
 
     return (
         <svg
-            className={`logo-symbol logo-symbol--${variant} ${className}`.trim()}
+            className={classes}
             viewBox="0 0 100 115"
             height={height}
             width={width}
@@ -24,7 +27,7 @@ export default function LogoSymbol({ variant = 'default', height = 44, className
         >
             {/* Vette montuose alpine in verde bosco (#193325 / --logo-green) */}
             <polyline
-                className="logo-symbol__green-line"
+                className="green-line"
                 points="21,63 42,33 56,49 68,38 79,52"
                 fill="none"
                 strokeWidth="4.2"
@@ -34,7 +37,7 @@ export default function LogoSymbol({ variant = 'default', height = 44, className
 
             {/* Arco alpino in legno di cirmolo (#81542e / --logo-wood) */}
             <path
-                className="logo-symbol__wood-line"
+                className="wood-line"
                 d="M 18,78 V 42 A 32,32 0 0 1 82,42 V 58 H 60"
                 fill="none"
                 strokeWidth="4.8"
@@ -44,7 +47,7 @@ export default function LogoSymbol({ variant = 'default', height = 44, className
 
             {/* Ansa fluida del fiume Rienza (Rienz) in legno di cirmolo */}
             <path
-                className="logo-symbol__wood-fill"
+                className="wood-fill"
                 d="M 60,58
                    C 42,58 34,70 44,78
                    C 54,86 48,93 18,93
