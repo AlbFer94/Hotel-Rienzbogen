@@ -22,6 +22,15 @@ export const dizionario = {
       titolo: 'Hotel Rienzbogen  Valdaora, Val Pusteria',
       sottotitolo: 'Legno di cirmolo, colazione dei masi e Plan de Corones a due chilometri.',
       heroAlt: "Vista esterna dell'Hotel Rienzbogen a Valdaora, circondato dalle montagne della Val Pusteria",
+      famiglia: {
+        titolo: 'Un hotel di famiglia',
+        testo: 'Il Rienzbogen ha {camere} camere ed è guidato da {titolari}, la seconda generazione della famiglia.',
+      },
+      chiusura: {
+        titolo: 'Vi aspettiamo a {comune}',
+        aperti: 'Siamo aperti fino al {data}.',
+        riapertura: 'Riapriamo il {data}.',
+      },
     },
     cta: {
       richiediDisponibilita: 'Richiedi disponibilità',
@@ -39,9 +48,15 @@ export const dizionario = {
       },
       nessunRisultato: 'Nessuna camera per {ospiti} ospiti. Scriveteci: troviamo una soluzione.',
       nonTrovata: 'Camera non trovata',
+      prezziInfo: 'Prezzi a persona a notte, colazione dei masi inclusa. Mezza pensione: +{prezzo}.', // {prezzo} da regole.mezzaPensione, già formattato
+      cancellazione: { // {numero} = giorni della fascia gratuita in regole.cancellazione
+        one: "Cancellazione gratuita fino a {numero} giorno prima dell'arrivo.",
+        other: "Cancellazione gratuita fino a {numero} giorni prima dell'arrivo.",
+      },
     },
     servizi: {
       titolo: 'Servizi curati nei dettagli, per il vostro relax',
+      intro: 'Di giorno sulle piste o sui sentieri, la sera sauna e cucina sudtirolese. Skibus a {skibus} m, impianti a {impianti} km.', // valori da hotel.distanze
     },
     regole: {
       checkIn: 'Check-in',
@@ -82,6 +97,15 @@ export const dizionario = {
       titolo: 'Hotel Rienzbogen  Olang, Pustertal',
       sottotitolo: 'Zirbenholz, Frühstück vom Bauernhof und der Kronplatz nur zwei Kilometer entfernt.',
       heroAlt: 'Außenansicht des Hotel Rienzbogen in Olang, umgeben von den Bergen des Pustertals',
+      famiglia: {
+        titolo: 'Ein Familienbetrieb',
+        testo: 'Das Rienzbogen hat {camere} Zimmer und wird von {titolari} geführt, der zweiten Generation der Familie.',
+      },
+      chiusura: {
+        titolo: 'Wir freuen uns auf Sie in {comune}',
+        aperti: 'Wir haben bis zum {data} geöffnet.',
+        riapertura: 'Wir öffnen wieder am {data}.',
+      },
     },
     cta: {
       richiediDisponibilita: 'Verfügbarkeit anfragen',
@@ -99,9 +123,15 @@ export const dizionario = {
       },
       nessunRisultato: 'Kein Zimmer für {ospiti} Gäste. Schreiben Sie uns: Wir finden eine Lösung.',
       nonTrovata: 'Zimmer nicht gefunden',
+      prezziInfo: 'Preise pro Person und Nacht, Frühstück mit Produkten von den Höfen inklusive. Halbpension: +{prezzo}.',
+      cancellazione: {
+        one: 'Kostenlose Stornierung bis {numero} Tag vor der Anreise.',
+        other: 'Kostenlose Stornierung bis {numero} Tage vor der Anreise.',
+      },
     },
     servizi: {
       titolo: 'Sorgfältige Leistungen für Ihre Erholung',
+      intro: 'Tagsüber auf der Piste oder auf dem Wanderweg, abends Sauna und Südtiroler Küche. Skibushaltestelle in {skibus} m, Lifte in {impianti} km.',
     },
     regole: {
       checkIn: 'Check-in',
@@ -142,6 +172,15 @@ export const dizionario = {
       titolo: 'Hotel Rienzbogen  Olang, Puster Valley',
       sottotitolo: 'Swiss stone pine, farmhouse breakfasts and Kronplatz just two kilometres away.',
       heroAlt: 'Exterior view of Hotel Rienzbogen in Olang, surrounded by the mountains of the Puster Valley',
+      famiglia: {
+        titolo: 'A family-run hotel',
+        testo: 'Rienzbogen has {camere} rooms and is run by {titolari}, the second generation of the family.',
+      },
+      chiusura: {
+        titolo: 'We look forward to welcoming you to {comune}',
+        aperti: 'We are open until {data}.',
+        riapertura: 'We reopen on {data}.',
+      },
     },
     cta: {
       richiediDisponibilita: 'Request availability',
@@ -159,9 +198,15 @@ export const dizionario = {
       },
       nessunRisultato: 'No room for {ospiti} guests. Write to us and we will find a solution.',
       nonTrovata: 'Room not found',
+      prezziInfo: 'Prices per person per night, farmhouse breakfast included. Half board: +{prezzo}.',
+      cancellazione: {
+        one: 'Free cancellation up to {numero} day before arrival.',
+        other: 'Free cancellation up to {numero} days before arrival.',
+      },
     },
     servizi: {
       titolo: 'Quality services, crafted for you to unwind',
+      intro: 'Slopes or trails by day, sauna and South Tyrolean cooking in the evening. Ski bus stop {skibus} m away, lifts {impianti} km away.',
     },
     regole: {
       checkIn: 'Check-in',
