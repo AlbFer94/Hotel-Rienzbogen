@@ -1,0 +1,117 @@
+/* src/components/home/RoomCarousel.css */
+
+/* Carosello delle camere, solo nella Home.
+   Struttura: .room-carousel > .track (ul) > .slide (li) > RoomCard
+   e .dots > .dot (button, stato attivo: .is-active).
+   Mobile first: una riga che scorre con il dito; da 768 px torna la griglia a 2 colonne. */
+
+/* La riga che scorre.
+   Su mobile esce dal padding di .page-section e arriva ai bordi dello schermo:
+   la card successiva si vede fino al bordo invece di essere tagliata dal margine.
+   padding-inline riporta la prima card in linea con il titolo, scroll-padding fa lo stesso per lo snap. */
+.room-carousel .track {
+    /* le slide misurano offsetLeft da qui, come scrollLeft */
+    position: relative;
+    display: flex;
+    gap: var(--space-md);
+    margin-inline: calc(-1 * var(--gutter));
+    /* sopra e sotto: spazio per ombra e sollevamento della card, che overflow altrimenti taglierebbe */
+    padding: var(--space-sm) var(--gutter) var(--space-md);
+    scroll-padding-inline: var(--gutter);
+    overflow-x: auto;
+    /* a fine swipe si ferma sempre su una card */
+    scroll-snap-type: x mandatory;
+    /* lo swipe non fa scattare il "indietro" del browser */
+    overscroll-behavior-x: contain;
+    /* niente barra: al suo posto i pallini */
+    scrollbar-width: none;
+    list-style: none;
+}
+
+.room-carousel .track::-webkit-scrollbar {
+    /* Safari, che non supporta scrollbar-width */
+    display: none;
+}
+
+/* Scorrimento morbido solo per chi non ha chiesto meno animazioni.
+   scrollTo() chiamato senza behavior usa questo valore. */
+@media (prefers-reduced-motion: no-preference) {
+    .room-carousel .track {
+        scroll-behavior: smooth;
+    }
+}
+
+/* 85%: si vede un pezzo della card successiva, segnale che si può scorrere */
+.room-carousel .slide {
+    flex: 0 0 85%;
+    /* su telefoni larghi la card non diventa enorme */
+    max-width: 22rem;
+    /* la card riempie tutta l'altezza del li */
+    display: flex;
+    scroll-snap-align: start;
+}
+
+/* Pallini sotto la riga: uno per camera */
+.room-carousel .dots {
+    display: flex;
+    justify-content: center;
+}
+
+/* Il pulsante è un'area da 24x24 px (minimo WCAG 2.5.8 e concept),
+   il pallino visibile è il ::before da 8 px al centro */
+.room-carousel .dot {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.room-carousel .dot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: var(--color-border);
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+/* La camera visibile: il pallino si allunga (il pulsante si allarga con lui) */
+.room-carousel .dot.is-active {
+    width: 32px;
+}
+
+.room-carousel .dot.is-active::before {
+    width: 20px;
+    background-color: var(--color-primary);
+}
+
+.room-carousel .dot:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+    border-radius: 12px;
+}
+
+/* Da 768 px: griglia a 2 colonne come RoomList, niente scorrimento, pallini nascosti */
+@media (min-width: 768px) {
+    .room-carousel .track {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xl) var(--space-lg);
+        margin-inline: 0;
+        padding: 0;
+        overflow-x: visible;
+        scroll-snap-type: none;
+    }
+
+    .room-carousel .slide {
+        max-width: none;
+    }
+
+    .room-carousel .dots {
+        display: none;
+    }
+}

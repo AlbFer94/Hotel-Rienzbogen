@@ -1,5 +1,5 @@
 import Hero from '@/components/home/Hero';
-import RoomList from '@/components/rooms/RoomList';
+import RoomCarousel from '@/components/home/RoomCarousel';
 import ServicesList from '@/components/services/ServicesList';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { useLanguage } from '@/context/LanguageContext';
@@ -51,7 +51,7 @@ function HomePage() {
                     title={traduzione.camere.titolo}
                     intro={`${prezziInfo} ${cancellazione}`.trim()}
                 />
-                <RoomList camere={camere} />
+                <RoomCarousel camere={camere} />
             </section>
             <section className="page-section">
                 <SectionHeading

@@ -1,20 +1,19 @@
 /* src/components/services/ServicesList.css */
 
-/* Mobile first: una colonna */
+/* Mobile first: una colonna di voci separate da una riga (la riga è in ServiceItem) */
 .service-list {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--space-md);
     list-style: none;
-    /* se usi ul/li */
+    /* spazio tra griglia e pulsante «Tutti i servizi»; sopra collassa con il margine di SectionHeading */
     margin-block: var(--space-lg);
 }
 
-/* Da 768 px: due colonne */
+/* Da 768 px: due colonne, spazio solo tra le colonne (tra le righe bastano le linee) */
 @media (min-width: 768px) {
     .service-list {
         grid-template-columns: repeat(2, 1fr);
-        gap: var(--space-lg);
+        column-gap: var(--space-lg);
     }
 }
 

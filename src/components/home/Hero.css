@@ -1,23 +1,21 @@
 /* src/components/home/Hero.css */
 
-/* Mobile first: card arrotondata, alta almeno 380 px.
-   min-height e non height: se il testo è più lungo (tedesco), il riquadro cresce invece di tagliarlo. */
+/* Mobile first: tutta larghezza, alta almeno 580 px, testo in basso.
+   min-height e non height: se il testo è più lungo (tedesco), la hero cresce invece di tagliarlo. */
 .hero {
     position: relative;
-    isolation: isolate;
     /* crea un contesto di sovrapposizione: gli z-index negativi restano dentro la hero */
-    min-height: 380px;
-    margin: var(--space-md) var(--gutter);
+    isolation: isolate;
+    min-height: 580px;
     padding: var(--space-lg) var(--gutter);
-    border-radius: var(--radius-md);
     overflow: hidden;
-    /* taglia foto e velatura sugli angoli arrotondati */
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     /* testo in basso, dove la velatura è più scura */
+    justify-content: flex-end;
     color: var(--color-on-primary);
 }
+
 
 /* La foto riempie la hero e sta sotto a tutto */
 .hero .image {
@@ -27,8 +25,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 55% 50%;
-    /* l'hotel è un po' a destra del centro: regolare dopo averla vista */
+    /* stesso ritaglio da mobile a desktop */
+    object-position: 50% 55%;
 }
 
 /* Velatura verde: sopra la foto, sotto il testo.
@@ -74,19 +72,17 @@
 
 .hero .actions {
     display: flex;
-    flex-wrap: wrap;
     /* su schermi stretti il secondo pulsante va a capo */
+    flex-wrap: wrap;
     gap: var(--space-sm);
     margin-top: var(--space-md);
 }
 
-/* Desktop: tutta larghezza, alta almeno 620 px, testo a sinistra al centro in verticale */
+/* Desktop: alta almeno 620 px, testo a sinistra al centro in verticale */
 @media (min-width: 768px) {
     .hero {
         min-height: 620px;
-        margin: 0;
         padding: var(--space-xl) var(--gutter);
-        border-radius: 0;
         justify-content: center;
     }
 
