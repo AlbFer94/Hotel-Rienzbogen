@@ -26,11 +26,6 @@ export const dizionario = {
         titolo: 'Un hotel di famiglia',
         testo: 'Il Rienzbogen ha {camere} camere ed è guidato da {titolari}, la seconda generazione della famiglia.',
       },
-      chiusura: {
-        titolo: 'Vi aspettiamo a {comune}',
-        aperti: 'Siamo aperti fino al {data}.',
-        riapertura: 'Riapriamo il {data}.',
-      },
     },
     cta: {
       richiediDisponibilita: 'Richiedi disponibilità',
@@ -101,11 +96,6 @@ export const dizionario = {
         titolo: 'Ein Familienbetrieb',
         testo: 'Das Rienzbogen hat {camere} Zimmer und wird von {titolari} geführt, der zweiten Generation der Familie.',
       },
-      chiusura: {
-        titolo: 'Wir freuen uns auf Sie in {comune}',
-        aperti: 'Wir haben bis zum {data} geöffnet.',
-        riapertura: 'Wir öffnen wieder am {data}.',
-      },
     },
     cta: {
       richiediDisponibilita: 'Verfügbarkeit anfragen',
@@ -175,11 +165,6 @@ export const dizionario = {
       famiglia: {
         titolo: 'A family-run hotel',
         testo: 'Rienzbogen has {camere} rooms and is run by {titolari}, the second generation of the family.',
-      },
-      chiusura: {
-        titolo: 'We look forward to welcoming you to {comune}',
-        aperti: 'We are open until {data}.',
-        riapertura: 'We reopen on {data}.',
       },
     },
     cta: {
