@@ -9,7 +9,7 @@ export const faq = [
       en: 'How much is a room per night?',
     },
     risposta: {
-      it: 'Le tariffe vanno da 79 € a 165 € a persona a notte, colazione inclusa, in base a camera e stagione. La Doppia Cirmolo costa 79 € in bassa stagione e 119 € in alta. La mezza pensione costa 35 € in più a persona; l\'imposta di soggiorno non è inclusa.',
+      it: "Le tariffe vanno da 79 € a 165 € a persona a notte, colazione inclusa, in base a camera e stagione. La Doppia Cirmolo costa 79 € in bassa stagione e 119 € in alta. La mezza pensione costa 35 € in più a persona; l'imposta di soggiorno non è inclusa.",
       de: 'Die Preise liegen je nach Zimmer und Saison zwischen 79 € und 165 € pro Person und Nacht, inklusive Frühstück. Das Doppelzimmer Zirbe kostet in der Nebensaison 79 € und in der Hauptsaison 119 €. Halbpension kostet 35 € pro Person zusätzlich; die Ortstaxe ist nicht inbegriffen.',
       en: 'Rates range from €79 to €165 per person per night, breakfast included, depending on the room and season. The Swiss Pine Double Room costs €79 in low season and €119 in high season. Half board is €35 extra per person; the tourist tax is not included.',
     },
@@ -24,7 +24,7 @@ export const faq = [
     risposta: {
       it: 'Sì, la colazione è sempre inclusa. È un buffet dalle 7:30 alle 10:30 con prodotti dei masi della valle; uova e omelette si preparano al momento. Opzioni senza glutine e senza lattosio su richiesta.',
       de: 'Ja, das Frühstück ist immer inklusive. Das Buffet gibt es von 7:30 bis 10:30 Uhr, mit Produkten von Höfen aus dem Tal; Eier und Omeletts werden frisch zubereitet. Glutenfreie und laktosefreie Alternativen auf Anfrage.',
-      en: 'Yes, breakfast is always included. The buffet is served from 7:30 to 10:30 with produce from the valley\'s farms; eggs and omelettes are cooked to order. Gluten-free and lactose-free options on request.',
+      en: "Yes, breakfast is always included. The buffet is served from 7:30 to 10:30 with produce from the valley's farms; eggs and omelettes are cooked to order. Gluten-free and lactose-free options on request.",
     },
   },
   {
@@ -48,7 +48,7 @@ export const faq = [
       en: 'Can I cancel my booking?',
     },
     risposta: {
-      it: 'Sì. La cancellazione è gratuita fino a 14 giorni prima dell\'arrivo. Da 13 a 4 giorni prima tratteniamo la caparra del 30%; da 3 giorni prima, o se non vi presentate, addebitiamo il 90% del soggiorno.',
+      it: "Sì. La cancellazione è gratuita fino a 14 giorni prima dell'arrivo. Da 13 a 4 giorni prima tratteniamo la caparra del 30%; da 3 giorni prima, o se non vi presentate, addebitiamo il 90% del soggiorno.",
       de: 'Ja. Bis 14 Tage vor der Anreise ist die Stornierung kostenlos. Von 13 bis 4 Tage vorher behalten wir die Anzahlung von 30 % ein; ab 3 Tagen vorher oder bei Nichtanreise berechnen wir 90 % des Aufenthalts.',
       en: 'Yes. Cancellation is free up to 14 days before arrival. From 13 to 4 days before, we keep the 30% deposit; from 3 days before, or if you do not arrive, we charge 90% of the stay.',
     },
@@ -69,12 +69,12 @@ export const faq = [
   {
     id: 'parcheggio',
     domanda: {
-      it: 'L\'hotel ha un parcheggio?',
+      it: "L'hotel ha un parcheggio?",
       de: 'Gibt es einen Parkplatz?',
       en: 'Does the hotel have parking?',
     },
     risposta: {
-      it: 'Sì, il parcheggio esterno è gratuito per tutti gli ospiti. C\'è anche un garage coperto con 8 posti a 12 € a notte, da prenotare. Per le auto elettriche ci sono due colonnine di ricarica (0,45 €/kWh).',
+      it: "Sì, il parcheggio esterno è gratuito per tutti gli ospiti. C'è anche un garage coperto con 8 posti a 12 € a notte, da prenotare. Per le auto elettriche ci sono due colonnine di ricarica (0,45 €/kWh).",
       de: 'Ja, die Außenparkplätze sind für alle Gäste kostenlos. Außerdem gibt es eine Tiefgarage mit 8 Plätzen für 12 € pro Nacht, auf Vorbestellung. Für Elektroautos stehen zwei Ladestationen zur Verfügung (0,45 €/kWh).',
       en: 'Yes, outdoor parking is free for all guests. There is also a covered garage with 8 spaces at €12 per night, to be booked in advance. Electric cars can use two charging points (€0.45/kWh).',
     },
@@ -82,12 +82,12 @@ export const faq = [
   {
     id: 'wifi',
     domanda: {
-      it: 'C\'è il Wi-Fi gratuito?',
+      it: "C'è il Wi-Fi gratuito?",
       de: 'Gibt es kostenloses WLAN?',
       en: 'Is there free Wi-Fi?',
     },
     risposta: {
-      it: 'Sì, il Wi-Fi in fibra è gratuito in tutto l\'hotel, anche in camera. Trovate la password sul cartoncino che ricevete al check-in.',
+      it: "Sì, il Wi-Fi in fibra è gratuito in tutto l'hotel, anche in camera. Trovate la password sul cartoncino che ricevete al check-in.",
       de: 'Ja, das Glasfaser-WLAN ist im ganzen Hotel kostenlos, auch in den Zimmern. Das Passwort steht auf der Karte, die Sie beim Check-in bekommen.',
       en: 'Yes, fibre Wi-Fi is free throughout the hotel, including the rooms. The password is on the card you receive at check-in.',
     },
@@ -100,7 +100,7 @@ export const faq = [
       en: 'Do you have a spa or sauna?',
     },
     risposta: {
-      it: 'Sì, l\'area wellness è aperta dalle 15:00 alle 19:30 ed è inclusa nel prezzo. Ci sono sauna finlandese, bio-sauna al cirmolo, bagno turco, doccia emozionale e sala relax. Le saune sono accessibili dai 14 anni. Non abbiamo una piscina.',
+      it: "Sì, l'area wellness è aperta dalle 15:00 alle 19:30 ed è inclusa nel prezzo. Ci sono sauna finlandese, bio-sauna al cirmolo, bagno turco, doccia emozionale e sala relax. Le saune sono accessibili dai 14 anni. Non abbiamo una piscina.",
       de: 'Ja, der Wellnessbereich ist von 15:00 bis 19:30 Uhr geöffnet und im Preis inbegriffen. Es gibt eine finnische Sauna, eine Zirben-Biosauna, ein Dampfbad, eine Erlebnisdusche und einen Ruheraum. Die Saunen sind ab 14 Jahren zugänglich. Ein Schwimmbad haben wir nicht.',
       en: 'Yes, the wellness area is open from 15:00 to 19:30 and is included in the price. There is a Finnish sauna, a Swiss stone pine bio-sauna, a steam bath, an experience shower and a relaxation room. Saunas are open to guests aged 14 and over. We do not have a swimming pool.',
     },
@@ -115,7 +115,7 @@ export const faq = [
     risposta: {
       it: 'Sì. I bambini fino a 2 anni soggiornano gratis, con lettino e seggiolone. Nel letto aggiunto in camera con due adulti: 3–6 anni −50%, 7–12 anni −30%, dai 13 anni −20%. Per le famiglie consigliamo la Suite Famiglia Maso, con cameretta separata.',
       de: 'Ja. Kinder bis 2 Jahre wohnen kostenlos, Kinderbett und Hochstuhl inklusive. Im Zusatzbett im Zimmer mit zwei Erwachsenen gilt: 3–6 Jahre −50 %, 7–12 Jahre −30 %, ab 13 Jahren −20 %. Für Familien empfehlen wir die Familiensuite Hof mit eigenem Kinderzimmer.',
-      en: 'Yes. Children up to 2 stay free, with a cot and high chair. In an extra bed in a room with two adults: ages 3–6 −50%, 7–12 −30%, 13 and over −20%. For families we recommend the Farmhouse Family Suite, which has a separate children\'s room.',
+      en: "Yes. Children up to 2 stay free, with a cot and high chair. In an extra bed in a room with two adults: ages 3–6 −50%, 7–12 −30%, 13 and over −20%. For families we recommend the Farmhouse Family Suite, which has a separate children's room.",
     },
   },
   {
@@ -126,7 +126,7 @@ export const faq = [
       en: 'How do I get to the hotel by train?',
     },
     risposta: {
-      it: 'La stazione più vicina è Valdaora-Anterselva, sulla linea della Val Pusteria; chi arriva dalla linea del Brennero cambia a Fortezza. L\'hotel è a 2 km: su richiesta vi veniamo a prendere gratis. Prima di partire controllate gli avvisi sulla linea.',
+      it: "La stazione più vicina è Valdaora-Anterselva, sulla linea della Val Pusteria; chi arriva dalla linea del Brennero cambia a Fortezza. L'hotel è a 2 km: su richiesta vi veniamo a prendere gratis. Prima di partire controllate gli avvisi sulla linea.",
       de: 'Der nächste Bahnhof ist Olang-Antholz an der Pustertalbahn; wer mit der Brennerbahn kommt, steigt in Franzensfeste um. Das Hotel ist 2 km entfernt: Auf Anfrage holen wir Sie kostenlos ab. Bitte prüfen Sie vor der Abreise die aktuellen Hinweise zur Strecke.',
       en: 'The nearest station is Olang-Antholz on the Puster Valley line; if you come on the Brenner line, change at Franzensfeste/Fortezza. The hotel is 2 km away and we can pick you up for free on request. Please check the latest notices for the line before you travel.',
     },
@@ -134,12 +134,12 @@ export const faq = [
   {
     id: 'piste',
     domanda: {
-      it: 'Quanto è lontano l\'hotel dalle piste da sci?',
+      it: "Quanto è lontano l'hotel dalle piste da sci?",
       de: 'Wie weit ist das Hotel von den Skipisten entfernt?',
       en: 'How far is the hotel from the ski slopes?',
     },
     risposta: {
-      it: 'Gli impianti di Valdaora verso Plan de Corones sono a circa 2 km. La fermata dello skibus è a 200 m dall\'hotel. Gli skipass si comprano direttamente alle casse degli impianti.',
+      it: "Gli impianti di Valdaora verso Plan de Corones sono a circa 2 km. La fermata dello skibus è a 200 m dall'hotel. Gli skipass si comprano direttamente alle casse degli impianti.",
       de: 'Die Lifte in Olang zum Kronplatz sind etwa 2 km entfernt. Die Skibushaltestelle liegt 200 m vom Hotel. Skipässe kaufen Sie direkt an den Kassen der Bergbahnen.',
       en: 'The Olang lifts up to Kronplatz are about 2 km away. The ski bus stop is 200 m from the hotel. Ski passes are sold directly at the lift ticket offices.',
     },
@@ -152,7 +152,7 @@ export const faq = [
       en: 'Where can I leave skis or bikes? Can I rent them?',
     },
     risposta: {
-      it: 'Il deposito sci ha armadietti personali e scaldascarponi; d\'estate c\'è un deposito bici chiuso con ricarica per e-bike. Noleggiamo 6 e-bike a 35 € al giorno e prestiamo gratis ciaspole e bastoncini. Per sci e snowboard avete il 10% di sconto presso un noleggio partner in paese.',
+      it: "Il deposito sci ha armadietti personali e scaldascarponi; d'estate c'è un deposito bici chiuso con ricarica per e-bike. Noleggiamo 6 e-bike a 35 € al giorno e prestiamo gratis ciaspole e bastoncini. Per sci e snowboard avete il 10% di sconto presso un noleggio partner in paese.",
       de: 'Im Skiraum gibt es eigene Spinde und Skischuhtrockner; im Sommer steht ein abschließbarer Radraum mit Lademöglichkeit für E-Bikes bereit. Wir verleihen 6 E-Bikes für 35 € pro Tag, Schneeschuhe und Stöcke gibt es kostenlos. Für Ski und Snowboard erhalten Sie 10 % Rabatt bei einem Partnerverleih im Ort.',
       en: 'The ski room has personal lockers and boot warmers; in summer there is a locked bike room with e-bike charging. We rent out 6 e-bikes at €35 per day and lend snowshoes and poles for free. For skis and snowboards you get a 10% discount at a partner rental shop in the village.',
     },
@@ -165,7 +165,7 @@ export const faq = [
       en: 'Do you have a restaurant? Can you cater for food intolerances?',
     },
     risposta: {
-      it: 'Sì, la cena si serve dalle 18:30 alle 21:00. Gli ospiti in mezza pensione (35 € a persona) hanno un menu di quattro portate con un\'alternativa vegetariana ogni sera. Per celiachia, allergie o intolleranze avvisateci al momento della prenotazione. Il ristorante è aperto anche agli esterni su prenotazione.',
+      it: "Sì, la cena si serve dalle 18:30 alle 21:00. Gli ospiti in mezza pensione (35 € a persona) hanno un menu di quattro portate con un'alternativa vegetariana ogni sera. Per celiachia, allergie o intolleranze avvisateci al momento della prenotazione. Il ristorante è aperto anche agli esterni su prenotazione.",
       de: 'Ja, das Abendessen wird von 18:30 bis 21:00 Uhr serviert. Halbpensionsgäste (35 € pro Person) erhalten ein Vier-Gänge-Menü mit täglich einer vegetarischen Alternative. Bei Zöliakie, Allergien oder Unverträglichkeiten geben Sie uns bitte bei der Buchung Bescheid. Auch externe Gäste sind nach Reservierung willkommen.',
       en: 'Yes, dinner is served from 18:30 to 21:00. Half-board guests (€35 per person) have a four-course menu with a vegetarian option every evening. For coeliac disease, allergies or intolerances, please let us know when you book. Non-residents are also welcome by reservation.',
     },
@@ -173,7 +173,7 @@ export const faq = [
   {
     id: 'apertura',
     domanda: {
-      it: 'In quali periodi è aperto l\'hotel?',
+      it: "In quali periodi è aperto l'hotel?",
       de: 'Wann hat das Hotel geöffnet?',
       en: 'When is the hotel open?',
     },

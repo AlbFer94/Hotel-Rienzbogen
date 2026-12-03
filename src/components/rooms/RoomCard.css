@@ -3,96 +3,98 @@
 /* Una sola card per Home e pagina Camere.
    Struttura prevista: .room-card > .media (.image, .badge) + .body (.name, .meta, .description, .price, .link) */
 .room-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    background-color: var(--color-surface-strong);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow);
-    overflow: hidden; /* la foto segue gli angoli arrotondati */
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-surface-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  overflow: hidden; /* la foto segue gli angoli arrotondati */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .room-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgb(0 0 0 / 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.1);
 }
 
 /* Contenitore della foto: serve da riferimento per il badge sopra la foto */
 .room-card .media {
-    position: relative;
-    overflow: hidden;
+  position: relative;
+  overflow: hidden;
 }
 
 /* Le foto sono 1600x900 (16:9): altezza fissa 256 px come da concept,
    object-fit: cover ritaglia senza deformare. In alternativa: aspect-ratio. */
 .room-card .image {
-    display: block; /* toglie lo spazio sotto l'immagine inline */
-    width: 100%;
-    height: 256px;
-    object-fit: cover;
-    transition: transform 0.4s ease;
+  display: block; /* toglie lo spazio sotto l'immagine inline */
+  width: 100%;
+  height: 256px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
 }
 
 .room-card:hover .image {
-    transform: scale(1.03);
+  transform: scale(1.03);
 }
 
 /* Badge crema sopra la foto (etichetta della camera) */
 .room-card .badge {
-    position: absolute;
-    top: var(--space-sm);
-    left: var(--space-sm);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg);
-    color: var(--color-accent);
-    font-size: var(--text-label);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .room-card .body {
-    flex: 1; /* le card della stessa riga finiscono alla stessa altezza */
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    padding: var(--space-lg);
+  flex: 1; /* le card della stessa riga finiscono alla stessa altezza */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
 }
 
 .room-card .name {
-    color: var(--color-primary);
-    font-size: var(--text-h3);
-    line-height: 1.25;
+  color: var(--color-primary);
+  font-size: var(--text-h3);
+  line-height: 1.25;
 }
 
 .room-card .meta {
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
 }
 
 .room-card .description {
-    line-height: 1.5;
+  line-height: 1.5;
 }
 
 .room-card .price {
-    font-weight: 500;
+  font-weight: 500;
 }
 
 /* margin-top: auto spinge il link in fondo alla card */
 .room-card .link {
-    margin-top: auto;
-    padding-top: var(--space-sm);
-    align-self: flex-start;
-    color: var(--color-primary-2);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s ease;
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  align-self: flex-start;
+  color: var(--color-primary-2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .room-card .link:hover {
-    color: var(--color-primary);
-    text-decoration: underline;
+  color: var(--color-primary);
+  text-decoration: underline;
 }

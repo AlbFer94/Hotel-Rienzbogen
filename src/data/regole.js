@@ -12,7 +12,8 @@ export const regole = {
     { daGiorni: 4, penale: 'caparra' }, // da 13 a 4 giorni prima
     { daGiorni: 0, penalePercentuale: 90 }, // da 3 giorni prima o mancato arrivo
   ],
-  riduzioniBambini: [ // nel letto aggiunto con 2 adulti
+  riduzioniBambini: [
+    // nel letto aggiunto con 2 adulti
     { etaMax: 2, sconto: 100 },
     { etaMax: 6, sconto: 50 },
     { etaMax: 12, sconto: 30 },

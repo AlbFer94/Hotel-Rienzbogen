@@ -1,90 +1,93 @@
 /* src/styles/base.css */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-body);
-    /* DM Sans per tutto */
+  font-family: var(--font-body);
+  /* DM Sans per tutto */
 }
 
 #root {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 
 main {
-    flex: 1;
-    background-color: var(--color-surface);
+  flex: 1;
+  background-color: var(--color-surface);
 }
 
 .page-section {
-    max-width: 1200px;
-    padding: var(--space-xl) var(--gutter);
-    margin: 0 auto;
+  max-width: 1200px;
+  padding: var(--space-xl) var(--gutter);
+  margin: 0 auto;
 }
 
 h1,
 h2,
 h3 {
-    font-family: var(--font-display);
-    /* Playfair Display solo qui */
+  font-family: var(--font-display);
+  /* Playfair Display solo qui */
 }
 
 button,
 input,
 select,
 textarea {
-    font: inherit;
+  font: inherit;
 }
 
 /* Pulsante CTA globale: --color-primary-2 con testo --color-on-primary */
 .btn-cta {
-    background-color: var(--color-primary-2);
-    color: var(--color-on-primary);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-sm);
-    border: none;
-    font-size: var(--text-small);
-    font-weight: 500;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
-    white-space: nowrap;
+  background-color: var(--color-primary-2);
+  color: var(--color-on-primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-cta:hover {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    text-decoration: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  text-decoration: none;
 }
 
 .btn-cta-secondary {
-    background-color: var(--color-on-primary);
-    color: var(--color-text);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-sm);
-    border: none;
-    font-size: var(--text-small);
-    font-weight: 500;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.2s ease, opacity 0.2s ease;
-    white-space: nowrap;
-
+  background-color: var(--color-on-primary);
+  color: var(--color-text);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-cta-secondary:hover {
-    background-color: var(--color-border);
-    color: var(--color-text);
-    text-decoration: none;
+  background-color: var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
 }

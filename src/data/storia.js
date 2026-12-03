@@ -14,7 +14,11 @@ export const storia = [
   },
   {
     anno: null,
-    titolo: { it: 'La seconda generazione', de: 'Die zweite Generation', en: 'The second generation' },
+    titolo: {
+      it: 'La seconda generazione',
+      de: 'Die zweite Generation',
+      en: 'The second generation',
+    },
     testo: {
       it: "Oggi l'hotel è guidato da Martina e Lukas, la seconda generazione della famiglia. Hanno portato le camere a 24, rinnovandole con il legno di cirmolo, e hanno aggiunto l'area wellness con la bio-sauna.",
       de: 'Heute führen Martina und Lukas das Hotel, die zweite Generation der Familie. Sie haben auf 24 Zimmer erweitert, sie mit Zirbenholz erneuert und den Wellnessbereich mit Zirben-Biosauna hinzugefügt.',

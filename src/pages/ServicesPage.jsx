@@ -1,10 +1,9 @@
-
 function ServicesPage() {
-    return (
-        <div>
-            <p>Breackfast and Sauna are displaied here.</p>
-        </div>
-    )
+  return (
+    <div>
+      <p>Breackfast and Sauna are displaied here.</p>
+    </div>
+  );
 }
 
 export default ServicesPage;

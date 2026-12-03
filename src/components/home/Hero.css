@@ -3,30 +3,29 @@
 /* Mobile first: tutta larghezza, alta almeno 580 px, testo in basso.
    min-height e non height: se il testo è più lungo (tedesco), la hero cresce invece di tagliarlo. */
 .hero {
-    position: relative;
-    /* crea un contesto di sovrapposizione: gli z-index negativi restano dentro la hero */
-    isolation: isolate;
-    min-height: 580px;
-    padding: var(--space-lg) var(--gutter);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    /* testo in basso, dove la velatura è più scura */
-    justify-content: flex-end;
-    color: var(--color-on-primary);
+  position: relative;
+  /* crea un contesto di sovrapposizione: gli z-index negativi restano dentro la hero */
+  isolation: isolate;
+  min-height: 580px;
+  padding: var(--space-lg) var(--gutter);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* testo in basso, dove la velatura è più scura */
+  justify-content: flex-end;
+  color: var(--color-on-primary);
 }
-
 
 /* La foto riempie la hero e sta sotto a tutto */
 .hero .image {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* stesso ritaglio da mobile a desktop */
-    object-position: 50% 55%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* stesso ritaglio da mobile a desktop */
+  object-position: 50% 55%;
 }
 
 /* Velatura verde: sopra la foto, sotto il testo.
@@ -34,63 +33,67 @@
    Caso peggiore, testo bianco su cielo bianco: al 70% il contrasto è circa 5.3:1 (ok per il sottotitolo),
    al 60% circa 3.9:1 (basta solo per l'h1, testo grande). */
 .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to top,
-            color-mix(in srgb, var(--color-primary) 80%, transparent) 0%,
-            color-mix(in srgb, var(--color-primary) 70%, transparent) 50%,
-            color-mix(in srgb, var(--color-primary) 30%, transparent) 100%);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-primary) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-primary) 70%, transparent) 50%,
+    color-mix(in srgb, var(--color-primary) 30%, transparent) 100%
+  );
 }
 
 .hero .content {
-    max-width: 40rem;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
 .hero .eyebrow {
-    font-size: var(--text-label);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .hero .title {
-    color: var(--color-on-primary);
-    font-size: var(--text-hero);
-    line-height: 1.2;
-    text-wrap: balance;
+  color: var(--color-on-primary);
+  font-size: var(--text-hero);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .hero .subtitle {
-    font-size: var(--text-body-lg);
-    line-height: 1.5;
+  font-size: var(--text-body-lg);
+  line-height: 1.5;
 }
 
 .hero .actions {
-    display: flex;
-    /* su schermi stretti il secondo pulsante va a capo */
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
+  display: flex;
+  /* su schermi stretti il secondo pulsante va a capo */
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
 }
 
 /* Desktop: alta almeno 620 px, testo a sinistra al centro in verticale */
 @media (min-width: 768px) {
-    .hero {
-        min-height: 620px;
-        padding: var(--space-xl) var(--gutter);
-        justify-content: center;
-    }
+  .hero {
+    min-height: 620px;
+    padding: var(--space-xl) var(--gutter);
+    justify-content: center;
+  }
 
-    /* Testo a sinistra: la velatura è più scura da quel lato */
-    .hero::before {
-        background: linear-gradient(to right,
-                color-mix(in srgb, var(--color-primary) 80%, transparent) 0%,
-                color-mix(in srgb, var(--color-primary) 70%, transparent) 45%,
-                color-mix(in srgb, var(--color-primary) 20%, transparent) 100%);
-    }
+  /* Testo a sinistra: la velatura è più scura da quel lato */
+  .hero::before {
+    background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--color-primary) 80%, transparent) 0%,
+      color-mix(in srgb, var(--color-primary) 70%, transparent) 45%,
+      color-mix(in srgb, var(--color-primary) 20%, transparent) 100%
+    );
+  }
 }

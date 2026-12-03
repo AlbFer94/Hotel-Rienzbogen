@@ -2,24 +2,24 @@
 
 /* Mobile first: una colonna di voci separate da una riga (la riga è in ServiceItem) */
 .service-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    list-style: none;
-    /* spazio tra griglia e pulsante «Tutti i servizi»; sopra collassa con il margine di SectionHeading */
-    margin-block: var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  list-style: none;
+  /* spazio tra griglia e pulsante «Tutti i servizi»; sopra collassa con il margine di SectionHeading */
+  margin-block: var(--space-lg);
 }
 
 /* Da 768 px: due colonne, spazio solo tra le colonne (tra le righe bastano le linee) */
 @media (min-width: 768px) {
-    .service-list {
-        grid-template-columns: repeat(2, 1fr);
-        column-gap: var(--space-lg);
-    }
+  .service-list {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-lg);
+  }
 }
 
 /* Da 1024 px: tre colonne, 6 servizi = due righe piene */
 @media (min-width: 1024px) {
-    .service-list {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .service-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

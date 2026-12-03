@@ -1,11 +1,11 @@
-import { BrowserRouter, Routes, Route } from "react-router";
-import HomePage from "./pages/HomePage";
-import RoomsPage from "./pages/RoomsPage";
-import ServicesPage from "./pages/ServicesPage";
-import ContactsPage from "./pages/ContactsPage";
-import AboutPage from "./pages/AboutPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import Layout from "./components/layout/Layout";
+import { BrowserRouter, Routes, Route } from 'react-router';
+import HomePage from './pages/HomePage';
+import RoomsPage from './pages/RoomsPage';
+import ServicesPage from './pages/ServicesPage';
+import ContactsPage from './pages/ContactsPage';
+import AboutPage from './pages/AboutPage';
+import NotFoundPage from './pages/NotFoundPage';
+import Layout from './components/layout/Layout';
 
 function App() {
   return (
@@ -21,7 +21,7 @@ function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
 export default App;

@@ -20,9 +20,7 @@ export const camere = [
     ospitiMax: 2,
     metriQuadri: 22,
     prezzi: { bassa: 79, alta: 119 },
-    dotazioni: [
-      'letto-matrimoniale', 'balcone', 'doccia', 'tv', 'cassaforte', 'bollitore', 'wifi',
-    ],
+    dotazioni: ['letto-matrimoniale', 'balcone', 'doccia', 'tv', 'cassaforte', 'bollitore', 'wifi'],
     animaliAmmessi: true, // solo in 2 delle 10 camere, su richiesta (servizi.js, voce «animali»)
     foto: [
       {
@@ -78,8 +76,15 @@ export const camere = [
     metriQuadri: 28,
     prezzi: { bassa: 92, alta: 139 },
     dotazioni: [
-      'letto-matrimoniale', 'divano-letto', 'balcone-sud', 'doccia-pioggia',
-      'tv', 'cassaforte', 'minibar', 'bollitore', 'wifi',
+      'letto-matrimoniale',
+      'divano-letto',
+      'balcone-sud',
+      'doccia-pioggia',
+      'tv',
+      'cassaforte',
+      'minibar',
+      'bollitore',
+      'wifi',
     ],
     animaliAmmessi: false,
     foto: [
@@ -136,8 +141,14 @@ export const camere = [
     metriQuadri: 42,
     prezzi: { bassa: 85, alta: 129 }, // tariffa per gli adulti; bambini con le riduzioni di regole.js
     dotazioni: [
-      'letto-matrimoniale', 'letto-castello', 'balcone', 'vasca-doccia',
-      'tv', 'cassaforte', 'lettino', 'wifi',
+      'letto-matrimoniale',
+      'letto-castello',
+      'balcone',
+      'vasca-doccia',
+      'tv',
+      'cassaforte',
+      'lettino',
+      'wifi',
     ],
     animaliAmmessi: false,
     foto: [
@@ -170,7 +181,7 @@ export const camere = [
         alt: {
           it: 'Bagno con vasca, doccia separata e sgabello in legno per i bambini',
           de: 'Bad mit Badewanne, separater Dusche und Holztritt für Kinder',
-          en: "Bathroom with a bathtub, separate shower and a wooden step stool for children",
+          en: 'Bathroom with a bathtub, separate shower and a wooden step stool for children',
         },
       },
     ],
@@ -194,8 +205,15 @@ export const camere = [
     metriQuadri: 35,
     prezzi: { bassa: 109, alta: 165 },
     dotazioni: [
-      'letto-king', 'stube', 'balcone', 'vasca-freestanding', 'accappatoi',
-      'macchina-caffe', 'minibar', 'tv', 'wifi',
+      'letto-king',
+      'stube',
+      'balcone',
+      'vasca-freestanding',
+      'accappatoi',
+      'macchina-caffe',
+      'minibar',
+      'tv',
+      'wifi',
     ],
     animaliAmmessi: false,
     foto: [

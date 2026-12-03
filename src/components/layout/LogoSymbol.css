@@ -1,26 +1,26 @@
 /* src/components/layout/LogoSymbol.css */
 .logo-symbol {
-    --logo-wood: var(--color-accent);
-    /* legno: arco e fiume */
-    --logo-green: var(--color-primary);
-    /* verde: montagne e rametto */
-    display: block;
-    flex-shrink: 0;
+  --logo-wood: var(--color-accent);
+  /* legno: arco e fiume */
+  --logo-green: var(--color-primary);
+  /* verde: montagne e rametto */
+  display: block;
+  flex-shrink: 0;
 }
 
 .logo-symbol.inverse {
-    --logo-wood: var(--color-accent-soft);
-    --logo-green: var(--color-bg);
+  --logo-wood: var(--color-accent-soft);
+  --logo-green: var(--color-bg);
 }
 
 .logo-symbol .wood-line {
-    stroke: var(--logo-wood);
+  stroke: var(--logo-wood);
 }
 
 .logo-symbol .wood-fill {
-    fill: var(--logo-wood);
+  fill: var(--logo-wood);
 }
 
 .logo-symbol .green-line {
-    stroke: var(--logo-green);
+  stroke: var(--logo-green);
 }

@@ -1,177 +1,179 @@
 /* src/components/layout/AppNavbar.css */
 /* --------Navbar---------------- */
 .app-navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-sm) var(--gutter);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--gutter);
 
-    /* Sfondo: --color-bg all'80% di opacità */
-    background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  /* Sfondo: --color-bg all'80% di opacità */
+  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
-    /* Ombra sotto l'header: --shadow */
-    box-shadow: var(--shadow);
+  /* Ombra sotto l'header: --shadow */
+  box-shadow: var(--shadow);
 }
 
 /* Nome dell'hotel: --color-primary */
 .app-navbar .brand {
-    order: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    color: var(--color-primary);
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
-    padding: var(--space-xs) 0;
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: var(--space-xs) 0;
 }
 
 /* Link del menu: --color-text-muted */
 .app-navbar .link {
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: var(--text-body);
-    padding: var(--space-sm) var(--space-md);
-    transition: color 0.2s ease;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: var(--text-body);
+  padding: var(--space-sm) var(--space-md);
+  transition: color 0.2s ease;
 }
 
 /* Link al passaggio del mouse: --color-text */
 .app-navbar .link:hover {
-    color: var(--color-text);
+  color: var(--color-text);
 }
 
 /* Link della pagina attiva: --color-primary, sottolineato */
 .app-navbar .link.active {
-    color: var(--color-primary);
-    text-decoration: underline;
+  color: var(--color-primary);
+  text-decoration: underline;
 }
 
 /* Contenitore azioni a destra (lingue + hamburger) */
 .app-navbar .actions {
-    order: 2;
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-left: auto;
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-left: auto;
 }
 
 /* Selettore lingua (segmented pill) */
 .app-navbar .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
-    border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
-    border-radius: 9999px;
-    padding: 2px;
-    gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
+  border-radius: 9999px;
+  padding: 2px;
+  gap: 2px;
 }
 
 .app-navbar .lang-switch button {
-    border: none;
-    background: transparent;
-    padding: 3px 7px;
-    border-radius: 9999px;
-    font-size: var(--text-label);
-    font-weight: 600;
-    color: var(--color-text-muted);
-    cursor: pointer;
-    line-height: 1.2;
-    transition: background-color 0.2s ease, color 0.2s ease;
+  border: none;
+  background: transparent;
+  padding: 3px 7px;
+  border-radius: 9999px;
+  font-size: var(--text-label);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  line-height: 1.2;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .app-navbar .lang-switch button:hover {
-    color: var(--color-text);
+  color: var(--color-text);
 }
 
-.app-navbar .lang-switch button[aria-pressed="true"] {
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
+.app-navbar .lang-switch button[aria-pressed='true'] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 /* Icona Hamburger (visibile su mobile) */
 .app-navbar .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    color: var(--color-primary);
-    font-size: 1.25rem;
-    padding: var(--space-xs) var(--space-sm);
-    cursor: pointer;
-    line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+  line-height: 1;
 }
 
 /* Menu links container (mobile-first: chiuso di base) */
 .app-navbar .menu {
-    order: 3;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    padding-top: var(--space-md);
-    margin-top: var(--space-sm);
-    border-top: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
-    gap: var(--space-xs);
+  order: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: var(--space-md);
+  margin-top: var(--space-sm);
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  gap: var(--space-xs);
 }
 
 .app-navbar .menu.is-open {
-    display: flex;
+  display: flex;
 }
 
 .app-navbar .menu .link {
-    padding: var(--space-sm) 0;
-    font-size: var(--text-title);
+  padding: var(--space-sm) 0;
+  font-size: var(--text-title);
 }
 
 .app-navbar .menu .btn-cta {
-    margin-top: var(--space-sm);
-    width: 100%;
-    text-align: center;
+  margin-top: var(--space-sm);
+  width: 100%;
+  text-align: center;
 }
 
 /* Responsive behavior: Desktop (>= 768px) */
 @media (min-width: 768px) {
-    .app-navbar .brand {
-        font-size: var(--text-title);
-    }
+  .app-navbar .brand {
+    font-size: var(--text-title);
+  }
 
-    .app-navbar .menu {
-        order: 2;
-        display: flex;
-        flex-direction: row;
-        width: auto;
-        padding-top: 0;
-        margin-top: 0;
-        margin-left: auto;
-        margin-right: var(--space-md);
-        border-top: none;
-    }
+  .app-navbar .menu {
+    order: 2;
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    padding-top: 0;
+    margin-top: 0;
+    margin-left: auto;
+    margin-right: var(--space-md);
+    border-top: none;
+  }
 
-    .app-navbar .menu .link {
-        padding: var(--space-sm) var(--space-md);
-        font-size: var(--text-body);
-    }
+  .app-navbar .menu .link {
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-body);
+  }
 
-    .app-navbar .menu .btn-cta {
-        margin-top: 0;
-        width: auto;
-    }
+  .app-navbar .menu .btn-cta {
+    margin-top: 0;
+    width: auto;
+  }
 
-    .app-navbar .actions {
-        order: 3;
-        margin-left: 0;
-    }
+  .app-navbar .actions {
+    order: 3;
+    margin-left: 0;
+  }
 
-    .app-navbar .menu-toggle {
-        display: none;
-    }
+  .app-navbar .menu-toggle {
+    display: none;
+  }
 }

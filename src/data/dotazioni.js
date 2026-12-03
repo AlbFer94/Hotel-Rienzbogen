@@ -72,7 +72,11 @@ export const dotazioni = {
   },
   accappatoi: {
     icona: 'spa', // nessuna icona dedicata tra le 44: spa è la più vicina
-    etichetta: { it: 'Accappatoi e ciabatte', de: 'Bademäntel und Hausschuhe', en: 'Bathrobes and slippers' },
+    etichetta: {
+      it: 'Accappatoi e ciabatte',
+      de: 'Bademäntel und Hausschuhe',
+      en: 'Bathrobes and slippers',
+    },
   },
   tv: {
     icona: 'tv',
@@ -88,11 +92,19 @@ export const dotazioni = {
   },
   bollitore: {
     icona: 'coffee_maker',
-    etichetta: { it: 'Bollitore con tè e tisane', de: 'Wasserkocher mit Tee', en: 'Kettle with tea and herbal teas' },
+    etichetta: {
+      it: 'Bollitore con tè e tisane',
+      de: 'Wasserkocher mit Tee',
+      en: 'Kettle with tea and herbal teas',
+    },
   },
   'macchina-caffe': {
     icona: 'coffee_maker',
-    etichetta: { it: 'Macchina per caffè a capsule', de: 'Kapselkaffeemaschine', en: 'Capsule coffee machine' },
+    etichetta: {
+      it: 'Macchina per caffè a capsule',
+      de: 'Kapselkaffeemaschine',
+      en: 'Capsule coffee machine',
+    },
   },
   wifi: {
     icona: 'wifi',

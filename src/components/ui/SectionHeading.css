@@ -4,45 +4,45 @@
    Struttura prevista: .section-heading > .heading (.eyebrow, .title) + .intro
    Mobile: tutto in colonna. Da 768 px: .heading a sinistra, .intro a destra. */
 .section-heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    margin-bottom: var(--space-lg); /* lo spazio tra intestazione e contenuto è dell'intestazione */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg); /* lo spazio tra intestazione e contenuto è dell'intestazione */
 }
 
 .section-heading .heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
 }
 
 /* Occhiello color legno, in maiuscolo (token --text-label) */
 .section-heading .eyebrow {
-    color: var(--color-accent);
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .section-heading .title {
-    color: var(--color-primary);
-    font-size: var(--text-h2);
-    line-height: 1.2;
+  color: var(--color-primary);
+  font-size: var(--text-h2);
+  line-height: 1.2;
 }
 
 .section-heading .intro {
-    max-width: 45ch; /* righe brevi, più facili da leggere */
-    color: var(--color-text-muted);
-    font-size: var(--text-small);
-    line-height: 1.5;
+  max-width: 45ch; /* righe brevi, più facili da leggere */
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
 }
 
 @media (min-width: 768px) {
-    .section-heading {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-end; /* l'introduzione si allinea alla base del titolo */
-        gap: var(--space-lg);
-    }
+  .section-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end; /* l'introduzione si allinea alla base del titolo */
+    gap: var(--space-lg);
+  }
 }

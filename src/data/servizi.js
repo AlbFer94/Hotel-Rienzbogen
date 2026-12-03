@@ -62,7 +62,7 @@ export const servizi = [
     icona: 'restaurant',
     nome: { it: 'Ristorante', de: 'Restaurant', en: 'Restaurant' },
     descrizione: {
-      it: 'Per gli ospiti in mezza pensione, menu serale di quattro portate con piatti sudtirolesi e mediterranei, sempre con un\'alternativa vegetariana. Il mercoledì è serata tirolese con canederli e strudel. Aperto anche agli esterni con menù à la carte, su prenotazione.',
+      it: "Per gli ospiti in mezza pensione, menu serale di quattro portate con piatti sudtirolesi e mediterranei, sempre con un'alternativa vegetariana. Il mercoledì è serata tirolese con canederli e strudel. Aperto anche agli esterni con menù à la carte, su prenotazione.",
       de: 'Für Halbpensionsgäste gibt es abends ein Vier-Gänge-Menü mit Südtiroler und mediterranen Gerichten, immer mit vegetarischer Alternative. Mittwochs ist Tiroler Abend mit Knödeln und Strudel. Auch externe Gäste sind à la carte willkommen, nach Reservierung.',
       en: 'Half-board guests enjoy a four-course dinner of South Tyrolean and Mediterranean dishes, always with a vegetarian option. Wednesday is Tyrolean night, with dumplings and strudel. Non-residents are welcome à la carte, by reservation.',
     },

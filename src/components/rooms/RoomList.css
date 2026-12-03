@@ -2,21 +2,21 @@
 
 /* Mobile first: una colonna */
 .room-list {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-lg);
-    list-style: none;
-    /* se usi ul/li */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  list-style: none;
+  /* se usi ul/li */
 }
 
-.room-list>li {
-    display: flex;
+.room-list > li {
+  display: flex;
 }
 
 /* Da 768 px: due colonne */
 @media (min-width: 768px) {
-    .room-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--space-xl) var(--space-lg);
-    }
+  .room-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl) var(--space-lg);
+  }
 }

@@ -1,10 +1,9 @@
-
 function ContactsPage() {
-    return (
-        <div>
-            <p>email, phone number and adress all stored here.</p>
-        </div>
-    )
+  return (
+    <div>
+      <p>email, phone number and adress all stored here.</p>
+    </div>
+  );
 }
 
 export default ContactsPage;
