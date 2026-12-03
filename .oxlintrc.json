@@ -1,11 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "react",
-    "jsx-a11y",
-    "import",
-    "oxc"
-  ],
+  "plugins": ["react", "jsx-a11y", "import", "oxc"],
   "rules": {
     "react/rules-of-hooks": "error",
     "react/exhaustive-deps": "warn",
@@ -39,10 +34,7 @@
     "no-else-return": "warn",
     "no-param-reassign": "error",
     "no-console": "warn",
-    "curly": [
-      "warn",
-      "multi-line"
-    ],
+    "curly": ["warn", "multi-line"],
     "default-param-last": "error",
     "no-plusplus": [
       "warn",
