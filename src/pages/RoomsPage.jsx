@@ -4,6 +4,8 @@ import { camere } from '@/data/camere';
 import { regole } from '@/data/regole';
 import { traduci } from '@/utils/traduci';
 import { formattaPrezzo } from '@/utils/formati';
+import { useState } from 'react';
+import RoomList from '@/components/rooms/RoomList';
 
 function RoomsPage() {
   const { lingua, traduzione } = useLanguage();
@@ -22,6 +24,16 @@ function RoomsPage() {
       })
     : '';
 
+  const [ospiti, setOspiti] = useState('');
+
+  function manageOption(event) {
+    const fieldValue = Number(event.target.value);
+
+    setOspiti(fieldValue);
+  }
+
+  const arrayFiltrato = camere.filter(item => item.ospitiMax >= ospiti);
+
   return (
     <>
       <SectionHeading
@@ -30,6 +42,18 @@ function RoomsPage() {
         title={traduzione.camere.titolo}
         intro={`${prezziInfo} ${cancellazione}`.trim()}
       />
+
+      <div className="selezione-ospiti">
+        <label htmlFor="filtro-ospiti">{traduzione.camere.selezionaOspiti}</label>
+        <select onChange={manageOption} name="ospiti" value={ospiti}>
+          <option value="">Nessuno</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </div>
+
+      <RoomList camere={ospiti ? arrayFiltrato : camere} />
     </>
   );
 }
