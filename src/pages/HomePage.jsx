@@ -5,9 +5,8 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { useLanguage } from '@/context/LanguageContext';
 import { camere } from '@/data/camere';
 import { hotel } from '@/data/hotel';
-import { regole } from '@/data/regole';
 import { servizi } from '@/data/servizi';
-import { formattaPrezzo } from '@/utils/formati';
+import { introCamere } from '@/utils/camere';
 import { traduci } from '@/utils/traduci';
 import { Link } from 'react-router';
 
@@ -18,16 +17,6 @@ function HomePage() {
   const tipologie = traduci(lingua, 'camere.tipologie', {
     numero: camere.length,
   });
-  const prezzoMezzaPensione = formattaPrezzo(lingua, regole.mezzaPensione);
-  const prezziInfo = traduci(lingua, 'camere.prezziInfo', {
-    prezzo: prezzoMezzaPensione,
-  });
-  const fasciaGratuita = regole.cancellazione.find(fascia => fascia.penale === 0);
-  const cancellazione = fasciaGratuita
-    ? traduci(lingua, 'camere.cancellazione', {
-        numero: fasciaGratuita.daGiorni,
-      })
-    : '';
   const serviziIntro = traduci(lingua, 'servizi.intro', {
     skibus: hotel.distanze.skibusMetri,
     impianti: hotel.distanze.impiantiKm,
@@ -47,7 +36,7 @@ function HomePage() {
         <SectionHeading
           eyebrow={tipologie}
           title={traduzione.camere.titolo}
-          intro={`${prezziInfo} ${cancellazione}`.trim()}
+          intro={introCamere(lingua)}
         />
         <RoomCarousel camere={camere} />
       </section>

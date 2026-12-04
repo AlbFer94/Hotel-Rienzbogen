@@ -38,6 +38,7 @@ export const dizionario = {
     camere: {
       titolo: 'Le nostre camere',
       selezionaOspiti: 'Seleziona il numero di ospiti',
+      tutte: 'Tutte',
       mostra: 'Mostra {nome}', // pallini del carosello: {nome} = nome della camera
       tipologie: { one: '{numero} tipologia', other: '{numero} tipologie' },
       daPrezzo: 'da {prezzo} a persona', // {prezzo} arriva già formattato, con €
@@ -118,6 +119,7 @@ export const dizionario = {
     camere: {
       titolo: 'Unsere Zimmer',
       selezionaOspiti: 'Anzahl der Gäste auswählen',
+      tutte: 'Alle',
       mostra: '{nome} anzeigen',
       tipologie: { one: '{numero} Zimmertyp', other: '{numero} Zimmertypen' },
       daPrezzo: 'ab {prezzo} pro Person',
@@ -197,6 +199,7 @@ export const dizionario = {
     camere: {
       titolo: 'Our rooms',
       selezionaOspiti: 'Select number of guests',
+      tutte: 'All',
       mostra: 'Show {nome}',
       tipologie: { one: '{numero} room type', other: '{numero} room types' },
       daPrezzo: 'from {prezzo} per person',
