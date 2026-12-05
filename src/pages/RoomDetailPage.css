@@ -1,0 +1,146 @@
+/* src/pages/RoomDetailPage.css */
+
+/* Scheda camera (/rooms/:id).
+   Struttura: .room-detail > .header (.eyebrow, .name, .facts > .meta + .price)
+              + .gallery (.main-photo, .thumbs > .thumb[aria-pressed])
+              + .description + .back-link
+   Mobile: tutto in colonna, miniature su 4 colonne strette.
+   Da 768 px: dati affiancati sotto il nome, foto più alta, testo più grande. */
+.room-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Intestazione: occhiello come in SectionHeading, nome come titolo di pagina */
+.room-detail .header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.room-detail .eyebrow {
+  color: var(--color-accent);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.room-detail .name {
+  color: var(--color-primary);
+  font-size: var(--text-hero);
+  line-height: 1.15;
+}
+
+.room-detail .facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.room-detail .meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.room-detail .price {
+  font-weight: 500;
+}
+
+/* Galleria: foto grande 16:9 e, sotto, tutte le miniature (anche quella aperta) */
+.room-detail .gallery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.room-detail .main-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.room-detail .thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.room-detail .thumb {
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.room-detail .thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.room-detail .thumb:hover {
+  opacity: 1;
+}
+
+/* Miniatura della foto aperta: lo stesso attributo che legge lo screen reader */
+.room-detail .thumb[aria-pressed='true'] {
+  border-color: var(--color-primary-2);
+  opacity: 1;
+}
+
+.room-detail .thumb:focus-visible {
+  outline: 2px solid var(--color-primary-2);
+  outline-offset: 2px;
+}
+
+.room-detail .description {
+  max-width: 65ch; /* righe leggibili anche su schermi larghi */
+  line-height: 1.6;
+}
+
+.room-detail .back-link {
+  align-self: flex-start;
+  color: var(--color-primary-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.room-detail .back-link:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .room-detail .facts {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-md);
+  }
+
+  .room-detail .main-photo {
+    aspect-ratio: 2 / 1; /* un po' più bassa, così le miniature restano visibili */
+  }
+
+  .room-detail .thumbs {
+    gap: var(--space-md);
+  }
+
+  .room-detail .description {
+    font-size: var(--text-body-lg);
+  }
+}

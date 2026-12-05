@@ -48,6 +48,7 @@ export const dizionario = {
       },
       nessunRisultato: 'Nessuna camera per {ospiti} ospiti. Scriveteci: troviamo una soluzione.',
       nonTrovata: 'Camera non trovata',
+      fotoDi: 'Foto {numero} di {totale}', // nome dei pulsanti delle miniature nella scheda camera
       prezziInfo:
         'Prezzi a persona a notte, colazione dei masi inclusa. Mezza pensione: +{prezzo}.', // {prezzo} da regole.mezzaPensione, già formattato
       cancellazione: {
@@ -129,6 +130,7 @@ export const dizionario = {
       },
       nessunRisultato: 'Kein Zimmer für {ospiti} Gäste. Schreiben Sie uns: Wir finden eine Lösung.',
       nonTrovata: 'Zimmer nicht gefunden',
+      fotoDi: 'Foto {numero} von {totale}',
       prezziInfo:
         'Preise pro Person und Nacht, Frühstück mit Produkten von den Höfen inklusive. Halbpension: +{prezzo}.',
       cancellazione: {
@@ -209,6 +211,7 @@ export const dizionario = {
       },
       nessunRisultato: 'No room for {ospiti} guests. Write to us and we will find a solution.',
       nonTrovata: 'Room not found',
+      fotoDi: 'Photo {numero} of {totale}',
       prezziInfo:
         'Prices per person per night, farmhouse breakfast included. Half board: +{prezzo}.',
       cancellazione: {
