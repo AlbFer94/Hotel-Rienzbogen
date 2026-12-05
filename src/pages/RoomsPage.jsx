@@ -5,6 +5,7 @@ import { introCamere } from '@/utils/camere';
 import { traduci } from '@/utils/traduci';
 import { useState } from 'react';
 import RoomList from '@/components/rooms/RoomList';
+import './RoomsPage.css';
 
 function RoomsPage() {
   const { lingua, traduzione } = useLanguage();
@@ -28,22 +29,30 @@ function RoomsPage() {
   return (
     <section className="page-section">
       <SectionHeading as="h1" title={traduzione.camere.titolo} intro={introCamere(lingua)} />
-      <div className="selezione-ospiti">
-        <label htmlFor="filtro-ospiti">{traduzione.camere.selezionaOspiti}</label>
-        <select onChange={cambiaOspiti} name="ospiti" value={ospiti} id="filtro-ospiti">
-          <option value="">{traduzione.camere.tutte}</option>
+      <div className="room-filter">
+        <label className="label" htmlFor="filtro-ospiti">
+          {traduzione.camere.selezionaOspiti}
+        </label>
+        <select
+          className="select"
+          onChange={cambiaOspiti}
+          name="ospiti"
+          value={ospiti}
+          id="filtro-ospiti"
+        >
+          <option value="0">{traduzione.camere.tutte}</option>
           {opzioniOspiti.map(numero => (
             <option key={numero} value={numero}>
               {numero}
             </option>
           ))}
         </select>
+        <p className="count" aria-live="polite">
+          {ospiti ? tipologie : ''}
+        </p>
       </div>
 
-      <p className="eyebrow" aria-live="polite">
-        {ospiti ? tipologie : ''}
-      </p>
-      <RoomList camere={ospiti ? camereFiltrate : camere} />
+      <RoomList camere={camereFiltrate} />
     </section>
   );
 }
