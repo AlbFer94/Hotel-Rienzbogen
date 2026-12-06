@@ -5,6 +5,7 @@ import { traduci } from '@/utils/traduci';
 import { formattaPrezzo } from '@/utils/formati';
 import { useState } from 'react';
 import { dotazioni } from '@/data/dotazioni';
+import { stagioni } from '@/data/stagioni';
 import './RoomDetailPage.css';
 
 function RoomDetailPage() {
@@ -27,6 +28,21 @@ function RoomDetailPage() {
   }
 
   const prezzo = formattaPrezzo(lingua, Math.min(...Object.values(camera.prezzi)));
+
+  const mmddLocale = new Date()
+    .toLocaleDateString('en-US', {
+      month: '2-digit',
+      day: '2-digit',
+    })
+    .replace('/', '-');
+
+  function ottieniStagione() {
+    const isAlta = stagioni.alta.some(({ da, a }) =>
+      da <= a ? mmddLocale >= da && mmddLocale <= a : mmddLocale >= da || mmddLocale <= a,
+    );
+
+    return isAlta ? 'alta' : 'bassa';
+  }
 
   return (
     <section className="page-section room-detail">
@@ -84,6 +100,22 @@ function RoomDetailPage() {
           </li>
         ))}
       </ul>
+
+      <h2 className="section-title">{traduzione.camere.prezzi}</h2>
+      <div className="prices">
+        {Object.entries(camera.prezzi).map(([chiave, valore]) => {
+          const isCurrent = chiave === ottieniStagione();
+          return (
+            <div className={`price-col${isCurrent ? ' is-current' : ''}`} key={chiave}>
+              <span>{traduzione.camere.stagioni[chiave]}</span>
+              <p className="price">{formattaPrezzo(lingua, valore)}</p>
+              {isCurrent && (
+                <span className="current-badge">{traduzione.camere.stagioneInCorso}</span>
+              )}
+            </div>
+          );
+        })}
+      </div>
 
       <Link className="back-link" to="/rooms">
         {traduzione.camere.titolo}

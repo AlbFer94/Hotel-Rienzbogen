@@ -50,6 +50,9 @@ export const dizionario = {
       nonTrovata: 'Camera non trovata',
       fotoDi: 'Foto {numero} di {totale}', // nome dei pulsanti delle miniature nella scheda camera
       inCamera: 'In camera', // titolo della sezione dotazioni nella scheda camera
+      prezzi: 'Prezzi', // titolo della tabella prezzi nella scheda camera
+      stagioni: { bassa: 'Bassa stagione', alta: 'Alta stagione' }, // stesse chiavi di camera.prezzi
+      stagioneInCorso: 'In corso', // etichetta della colonna della stagione attuale
       prezziInfo:
         'Prezzi a persona a notte, colazione dei masi inclusa. Mezza pensione: +{prezzo}.', // {prezzo} da regole.mezzaPensione, già formattato
       cancellazione: {
@@ -133,6 +136,9 @@ export const dizionario = {
       nonTrovata: 'Zimmer nicht gefunden',
       fotoDi: 'Foto {numero} von {totale}',
       inCamera: 'Ausstattung',
+      prezzi: 'Preise',
+      stagioni: { bassa: 'Nebensaison', alta: 'Hochsaison' },
+      stagioneInCorso: 'Aktuell',
       prezziInfo:
         'Preise pro Person und Nacht, Frühstück mit Produkten von den Höfen inklusive. Halbpension: +{prezzo}.',
       cancellazione: {
@@ -215,6 +221,9 @@ export const dizionario = {
       nonTrovata: 'Room not found',
       fotoDi: 'Photo {numero} of {totale}',
       inCamera: 'In the room',
+      prezzi: 'Prices',
+      stagioni: { bassa: 'Low season', alta: 'High season' },
+      stagioneInCorso: 'Current',
       prezziInfo:
         'Prices per person per night, farmhouse breakfast included. Half board: +{prezzo}.',
       cancellazione: {

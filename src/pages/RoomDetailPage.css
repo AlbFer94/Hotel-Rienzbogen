@@ -5,6 +5,7 @@
               + .gallery (.main-photo, .thumbs > .thumb[aria-pressed])
               + .description
               + .section-title + .amenities > .amenity (.icon + etichetta)
+              + titolo prezzi + .prices > .price-col[.is-current] (span, .price, .current-badge)
               + .back-link
    Mobile: tutto in colonna, miniature su 4 colonne strette.
    Da 768 px: dati affiancati sotto il nome, foto più alta, testo più grande. */
@@ -144,6 +145,52 @@
   color: var(--color-accent);
 }
 
+/* Prezzi: due riquadri affiancati anche su mobile (testi brevi).
+   La stagione in corso ha bordo e fondo di evidenza, più l'etichetta «In corso»
+   che dice la stessa cosa a chi non vede il colore. */
+.room-detail .prices {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+  margin-top: calc(var(--space-sm) - var(--space-lg)); /* vicino al suo titolo */
+}
+
+.room-detail .price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.room-detail .price-col .price {
+  color: var(--color-primary);
+  font-size: var(--text-title);
+  font-weight: 600;
+}
+
+.room-detail .price-col.is-current {
+  border: 2px solid var(--color-primary-2);
+  background-color: var(--color-accent-soft);
+  color: var(--color-text);
+}
+
+.room-detail .current-badge {
+  padding: 2px var(--space-sm);
+  border-radius: 999px;
+  background-color: var(--color-primary-2);
+  color: var(--color-on-primary);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
 .room-detail .back-link {
   align-self: flex-start;
   color: var(--color-primary-2);
@@ -179,5 +226,10 @@
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--space-lg);
     max-width: 65ch; /* stessa larghezza della descrizione */
+  }
+
+  .room-detail .prices {
+    max-width: 65ch;
+    gap: var(--space-md);
   }
 }
