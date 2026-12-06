@@ -191,6 +191,14 @@
   text-transform: uppercase;
 }
 
+.room-detail .prices-note {
+  max-width: 65ch;
+  margin-top: calc(var(--space-sm) - var(--space-lg));
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
 .room-detail .back-link {
   align-self: flex-start;
   color: var(--color-primary-2);

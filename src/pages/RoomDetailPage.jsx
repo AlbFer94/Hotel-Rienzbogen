@@ -5,6 +5,7 @@ import { traduci } from '@/utils/traduci';
 import { formattaPrezzo } from '@/utils/formati';
 import { useState } from 'react';
 import { dotazioni } from '@/data/dotazioni';
+import { regole } from '@/data/regole';
 import { stagioni } from '@/data/stagioni';
 import './RoomDetailPage.css';
 
@@ -116,6 +117,11 @@ function RoomDetailPage() {
           );
         })}
       </div>
+      <p className="prices-note">
+        {traduci(lingua, 'camere.prezziInfo', {
+          prezzo: formattaPrezzo(lingua, regole.mezzaPensione),
+        })}
+      </p>
 
       <Link className="back-link" to="/rooms">
         {traduzione.camere.titolo}
