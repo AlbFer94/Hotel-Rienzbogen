@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { traduci } from '@/utils/traduci';
 import { formattaPrezzo } from '@/utils/formati';
 import { useState } from 'react';
+import { dotazioni } from '@/data/dotazioni';
 import './RoomDetailPage.css';
 
 function RoomDetailPage() {
@@ -71,6 +72,18 @@ function RoomDetailPage() {
       </div>
 
       <p className="description">{camera.descrizione[lingua]}</p>
+
+      <h2 className="section-title">{traduzione.camere.inCamera}</h2>
+      <ul className="amenities">
+        {camera.dotazioni.map(dotazione => (
+          <li className="amenity" key={dotazione}>
+            <span className="icon material-symbols-outlined" aria-hidden="true">
+              {dotazioni[dotazione].icona}
+            </span>
+            {dotazioni[dotazione].etichetta[lingua]}
+          </li>
+        ))}
+      </ul>
 
       <Link className="back-link" to="/rooms">
         {traduzione.camere.titolo}
