@@ -1,0 +1,100 @@
+/* src/components/services/FeaturedService.css */
+
+/* Servizio in evidenza della pagina Servizi (colazione, wellness): foto grande e testo.
+   Struttura: .featured-service > .media (.photo) + .body (.name (.icon), .description, .facts > .fact (.icon + testo))
+   Ogni .fact contiene un'etichetta (.label) e un valore: orario e costo.
+   Mobile: foto sopra, testo sotto.
+   Da 768 px: foto e testo affiancati; il secondo servizio ha la foto a destra (lati alterni). */
+.featured-service {
+  display: grid;
+  gap: var(--space-md);
+}
+
+/* Spazio tra un servizio in evidenza e il successivo */
+.featured-service + .featured-service {
+  margin-top: var(--space-xl);
+}
+
+.featured-service .media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+/* Le foto dei servizi sono 16:9 (1200×675): con width e height nel JSX
+   il browser tiene lo spazio prima che l'immagine arrivi */
+.featured-service .photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.featured-service .body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.featured-service .name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-primary);
+  font-size: var(--text-h3);
+  line-height: 1.2;
+}
+
+/* Icona del servizio accanto al nome, color legno */
+.featured-service .name .icon {
+  color: var(--color-accent);
+  font-size: 1em;
+}
+
+.featured-service .description {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+/* Orario e costo: due righe con icona, etichetta e valore */
+.featured-service .facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+
+.featured-service .fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-small);
+}
+
+.featured-service .fact .icon {
+  color: var(--color-accent);
+  font-size: 20px;
+}
+
+.featured-service .fact .label {
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .featured-service {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .featured-service .name {
+    font-size: var(--text-h2);
+  }
+
+  /* Lati alterni. nth-of-type conta solo gli <article> fratelli:
+     l'intestazione della pagina (un <div>) non sposta il conteggio */
+  .featured-service:nth-of-type(even) .media {
+    order: 2;
+  }
+}

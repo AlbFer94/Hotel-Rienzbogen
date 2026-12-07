@@ -65,6 +65,8 @@ export const dizionario = {
       titolo: 'Servizi curati nei dettagli, per il vostro relax',
       intro:
         'Di giorno sulle piste o sui sentieri, la sera sauna e cucina sudtirolese. Skibus a {skibus} m, impianti a {impianti} km.', // valori da hotel.distanze
+      orario: 'Orario', // etichetta dell'orario nella pagina Servizi
+      costo: 'Costo',
     },
     regole: {
       checkIn: 'Check-in',
@@ -150,6 +152,8 @@ export const dizionario = {
       titolo: 'Sorgfältige Leistungen für Ihre Erholung',
       intro:
         'Tagsüber auf der Piste oder auf dem Wanderweg, abends Sauna und Südtiroler Küche. Skibushaltestelle in {skibus} m, Lifte in {impianti} km.',
+      orario: 'Öffnungszeiten',
+      costo: 'Preis',
     },
     regole: {
       checkIn: 'Check-in',
@@ -235,6 +239,8 @@ export const dizionario = {
       titolo: 'Quality services, crafted for you to unwind',
       intro:
         'Slopes or trails by day, sauna and South Tyrolean cooking in the evening. Ski bus stop {skibus} m away, lifts {impianti} km away.',
+      orario: 'Opening hours',
+      costo: 'Price',
     },
     regole: {
       checkIn: 'Check-in',
