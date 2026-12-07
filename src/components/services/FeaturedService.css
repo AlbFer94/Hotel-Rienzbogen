@@ -10,9 +10,10 @@
   gap: var(--space-md);
 }
 
-/* Spazio tra un servizio in evidenza e il successivo */
-.featured-service + .featured-service {
-  margin-top: var(--space-xl);
+/* Spazio sotto ogni servizio in evidenza: lo separa dal successivo
+   e dal titolo «Altri servizi» che segue */
+.featured-service {
+  margin-bottom: var(--space-xl);
 }
 
 .featured-service .media {

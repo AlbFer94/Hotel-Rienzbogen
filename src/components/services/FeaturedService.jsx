@@ -12,8 +12,8 @@ function FeaturedService({ servizio }) {
           className="photo"
           src={servizio.foto.src}
           alt={servizio.foto.alt[lingua]}
-          width={1600}
-          height={900}
+          width={1200}
+          height={675}
         />
       </div>
 

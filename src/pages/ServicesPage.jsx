@@ -4,6 +4,7 @@ import { traduci } from '@/utils/traduci';
 import { useLanguage } from '@/context/LanguageContext';
 import FeaturedService from '@/components/services/FeaturedService';
 import SectionHeading from '@/components/ui/SectionHeading';
+import ServicesList from '@/components/services/ServicesList';
 
 function ServicesPage() {
   const { lingua, traduzione } = useLanguage();
@@ -21,6 +22,8 @@ function ServicesPage() {
       {serviziInEvidenza.map(element => (
         <FeaturedService key={element.id} servizio={element} />
       ))}
+      <SectionHeading as="h2" title={traduzione.servizi.altri} />
+      <ServicesList servizi={altriServizi} dettaglio />
     </section>
   );
 }

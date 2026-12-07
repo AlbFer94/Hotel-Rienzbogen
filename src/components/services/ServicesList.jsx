@@ -1,12 +1,12 @@
 import ServiceItem from './ServiceItem';
 import './ServicesList.css';
 
-function ServicesList({ servizi }) {
+function ServicesList({ servizi, dettaglio = false }) {
   return (
     <ul className="service-list">
       {servizi.map(element => (
         <li key={element.id}>
-          <ServiceItem servizio={element} />
+          <ServiceItem servizio={element} dettaglio={dettaglio} />
         </li>
       ))}
     </ul>

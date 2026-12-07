@@ -5,13 +5,13 @@
    Niente riquadro né ombra: le camere sono "oggetti" fotografici, i servizi sono informazione.
    Una riga sottile sopra ogni voce le separa. */
 .service-item {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-md);
-  /* le voci della stessa riga finiscono alla stessa altezza */
-  height: 100%;
-  padding-block: var(--space-md);
-  border-top: 1px solid var(--color-border);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    /* le voci della stessa riga finiscono alla stessa altezza */
+    height: 100%;
+    padding-block: var(--space-md);
+    border-top: 1px solid var(--color-border);
 }
 
 /* Cerchio crema con l'icona al centro.
@@ -19,30 +19,65 @@
    La classe material-symbols-outlined (font e dimensione 24 px) arriva da Google Fonts:
    qui si aggiungono solo colore e contenitore. */
 .service-item .icon {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background-color: var(--color-accent-soft);
-  color: var(--color-accent);
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
 }
 
 .service-item .body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
 }
 
 .service-item .name {
-  color: var(--color-primary);
-  font-size: var(--text-title);
-  line-height: 1.3;
+    color: var(--color-primary);
+    font-size: var(--text-title);
+    line-height: 1.3;
 }
 
 .service-item .description {
-  color: var(--color-text-muted);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+/* Versione estesa (prop dettaglio, pagina Servizi): orario e costo sotto la descrizione,
+   come in FeaturedService: icona, etichetta e valore.
+   Struttura: .body > ... + .facts > .fact (.fact-icon + .label + valore)
+   .fact-icon e non .icon: .service-item .icon è già il cerchio crema del servizio */
+.service-item .facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+/* In alto e non al centro: quando il costo va a capo, icona ed etichetta restano sulla prima riga */
+.service-item .fact {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
   font-size: var(--text-small);
   line-height: 1.5;
+}
+
+.service-item .fact-icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  font-size: 18px;
+  /* alta quanto una riga di testo, così il simbolo resta centrato sulla prima riga */
+  line-height: calc(var(--text-small) * 1.5);
+}
+
+.service-item .fact .label {
+  flex-shrink: 0;
+  font-weight: 500;
 }
