@@ -69,6 +69,10 @@ export const dizionario = {
       costo: 'Costo',
       altri: 'Altri servizi', // titolo della lista sotto i servizi in evidenza
     },
+    about: {
+      intro:
+        "Da piccola pensione sull'ansa della Rienza all'hotel di oggi, sempre guidato dalla stessa famiglia.",
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -157,6 +161,10 @@ export const dizionario = {
       costo: 'Preis',
       altri: 'Weitere Leistungen',
     },
+    about: {
+      intro:
+        'Von der kleinen Pension am Rienzbogen zum Hotel von heute, immer in den Händen derselben Familie.',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -244,6 +252,10 @@ export const dizionario = {
       orario: 'Opening hours',
       costo: 'Price',
       altri: 'More services',
+    },
+    about: {
+      intro:
+        'From a small guesthouse on the bend of the River Rienz to the hotel of today, always run by the same family.',
     },
     regole: {
       checkIn: 'Check-in',

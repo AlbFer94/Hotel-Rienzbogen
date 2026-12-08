@@ -1,0 +1,81 @@
+/* src/pages/AboutPage.css */
+
+/* Pagina «La nostra storia» (/about): intestazione, tappe della storia, pulsanti finali.
+   Struttura: .about > .story (ol) > .step (li) > .media (.photo) + .body (SectionHeading)
+              .about > .actions (due .btn-cta)
+   Stesso schema dei servizi in evidenza (FeaturedService).
+   Mobile: foto sopra, testo sotto.
+   Da 768 px: foto e testo affiancati, con i lati che si alternano. */
+
+/* Le tappe: niente numeri automatici, l'anno sta nell'occhiello */
+.about .story {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.about .step {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.about .step .media {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+/* Foto 16:9 (1200×675): width e height nel JSX tengono lo spazio
+   prima che l'immagine arrivi */
+.about .step .photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* SectionHeading dentro una tappa: sempre in colonna, titolo più piccolo
+   dell'h1 della pagina (anche su desktop) e testo alla misura normale di lettura */
+.about .step .section-heading {
+  margin-bottom: 0;
+}
+
+.about .step .section-heading .title {
+  font-size: var(--text-h3);
+}
+
+.about .step .section-heading .intro {
+  max-width: 60ch;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+/* Pulsanti in fondo: vanno a capo su schermi stretti */
+.about .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .about .step {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  /* In SectionHeading da 768 px titolo e intro si affiancano:
+     dentro una tappa la colonna è stretta, quindi restano uno sotto l'altro */
+  .about .step .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  /* Lati alterni: nelle tappe pari la foto va a destra */
+  .about .step:nth-child(even) .media {
+    order: 2;
+  }
+}
