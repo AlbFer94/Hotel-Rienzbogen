@@ -73,6 +73,15 @@ export const dizionario = {
       intro:
         "Da piccola pensione sull'ansa della Rienza all'hotel di oggi, sempre guidato dalla stessa famiglia.",
     },
+    contatti: {
+      intro: 'Per domande, richieste particolari o una prenotazione, scriveteci o chiamateci.',
+      indirizzo: 'Indirizzo', // etichette del riquadro contatti
+      telefono: 'Telefono',
+      email: 'Email',
+      comeArrivare: 'Come arrivare',
+      mappa: 'Mappa di {comune}', // title dell'iframe: {comune} da hotel.indirizzo.comune
+      faq: 'Domande frequenti',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -165,6 +174,16 @@ export const dizionario = {
       intro:
         'Von der kleinen Pension am Rienzbogen zum Hotel von heute, immer in den Händen derselben Familie.',
     },
+    contatti: {
+      intro:
+        'Für Fragen, besondere Wünsche oder eine Buchung schreiben Sie uns oder rufen Sie uns an.',
+      indirizzo: 'Adresse',
+      telefono: 'Telefon',
+      email: 'E-Mail',
+      comeArrivare: 'Anreise',
+      mappa: 'Karte von {comune}',
+      faq: 'Häufige Fragen',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -256,6 +275,15 @@ export const dizionario = {
     about: {
       intro:
         'From a small guesthouse on the bend of the River Rienz to the hotel of today, always run by the same family.',
+    },
+    contatti: {
+      intro: 'For questions, special requests or a booking, write to us or give us a call.',
+      indirizzo: 'Address',
+      telefono: 'Phone',
+      email: 'Email',
+      comeArrivare: 'Getting here',
+      mappa: 'Map of {comune}',
+      faq: 'Frequently asked questions',
     },
     regole: {
       checkIn: 'Check-in',

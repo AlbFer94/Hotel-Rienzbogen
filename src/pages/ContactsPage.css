@@ -1,0 +1,131 @@
+/* src/pages/ContactsPage.css */
+
+/* Pagina Contatti (/contacts): intestazione, riquadro contatti, come arrivare.
+   Mappa e FAQ hanno i loro componenti (ContactMap, FaqList) e il loro CSS.
+   Struttura: .contacts > SectionHeading (h1)
+              .contacts > .main > .box (address) > .info (ul) > .info-item (.icon + .label + .value)
+                                + .directions (section) > .section-title (h2) + .routes (ul)
+                                                        > .route (li) > .icon + .body (.name h3, .text)
+   Mobile: tutto in colonna.
+   Da 768 px: riquadro a sinistra, come arrivare a destra. */
+
+.contacts .main {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* Riquadro verde dei contatti (concept: ContactBox).
+   address di base è in corsivo: qui torna normale */
+.contacts .box {
+  align-self: start;
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-2);
+  color: var(--color-on-primary);
+  font-style: normal;
+}
+
+.contacts .info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: 0;
+  list-style: none;
+}
+
+/* Icona a sinistra, etichetta e valore uno sotto l'altro */
+.contacts .info-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-sm);
+  line-height: 1.5;
+}
+
+/* La classe material-symbols-outlined dà font e 24 px: qui colore e posizione.
+   Occupa le due righe (etichetta e valore) restando in alto */
+.contacts .info-item .icon {
+  grid-row: span 2;
+  color: var(--color-accent-soft);
+}
+
+.contacts .info-item .label {
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Valore: testo semplice o link tel:/mailto: */
+.contacts .info-item .value {
+  color: inherit;
+  overflow-wrap: anywhere; /* l'email non esce dal riquadro su schermi stretti */
+}
+
+.contacts .info-item a.value {
+  text-underline-offset: 3px;
+}
+
+.contacts .info-item a.value:hover {
+  color: var(--color-accent-soft);
+}
+
+/* Come arrivare */
+.contacts .directions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contacts .section-title {
+  color: var(--color-primary);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.contacts .routes {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+/* Stesso schema delle voci dei servizi: riga sottile sopra, icona accanto al testo */
+.contacts .route {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.contacts .route .icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.contacts .route .body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.contacts .route .name {
+  color: var(--color-primary);
+  font-size: var(--text-title);
+  line-height: 1.3;
+}
+
+.contacts .route .text {
+  max-width: 65ch;
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .contacts .main {
+    grid-template-columns: minmax(260px, 1fr) 2fr;
+    gap: var(--space-lg);
+  }
+}
