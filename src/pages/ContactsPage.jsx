@@ -3,6 +3,7 @@ import { useLanguage } from '@/context/LanguageContext';
 import { hotel } from '@/data/hotel';
 import { regole } from '@/data/regole';
 import { formattaOra } from '@/utils/formati';
+import ContactMap from '@/components/contact/ContactMap';
 import './ContactsPage.css';
 
 function ContactsPage() {
@@ -70,6 +71,7 @@ function ContactsPage() {
           </ul>
         </section>
       </div>
+      <ContactMap />
     </section>
   );
 }
