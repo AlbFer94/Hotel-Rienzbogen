@@ -10,11 +10,7 @@ function ContactsPage() {
 
   return (
     <section className="page-section contacts">
-      <SectionHeading
-        as="h1"
-        title={traduzione.footer.contatti}
-        intro={traduzione.contatti.intro}
-      />
+      <SectionHeading as="h1" title={traduzione.nav.contatti} intro={traduzione.contatti.intro} />
 
       <div className="main">
         <address className="box">
@@ -39,7 +35,7 @@ function ContactsPage() {
               <span className="material-symbols-outlined icon" aria-hidden="true">
                 mail
               </span>
-              <span className="label">Email</span>
+              <span className="label">{traduzione.contatti.email}</span>
               <a className="value" href={`mailto:${hotel.email}`}>
                 {hotel.email}
               </a>
@@ -50,10 +46,8 @@ function ContactsPage() {
               </span>
               <span className="label">{traduzione.regole.reception}</span>
               <span className="value">
-                {traduzione.regole.checkIn}: {formattaOra(lingua, regole.checkIn.da)} –{' '}
-                {formattaOra(lingua, regole.checkIn.a)}
-                <br />
-                {traduzione.regole.checkOut}: {formattaOra(lingua, regole.checkOut)}
+                {formattaOra(lingua, regole.reception.da)} –{' '}
+                {formattaOra(lingua, regole.reception.a)}
               </span>
             </li>
           </ul>
