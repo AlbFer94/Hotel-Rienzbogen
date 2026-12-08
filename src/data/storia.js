@@ -14,9 +14,9 @@ export const storia = [
     foto: {
       src: '/img/storia/a1-inizi.webp',
       alt: {
-        it: 'Piccola pensione alpina tradizionale vicino al fiume Rienza tra prati e montagne',
-        de: 'Kleine traditionelle Alpenpension nahe der Rienz inmitten von Wiesen und Bergen',
-        en: 'Small traditional Alpine guesthouse near the River Rienz surrounded by meadows and mountains',
+        it: 'La piccola pensione di famiglia nel 1974: casa in legno e muratura con gerani, orto e la strada della valle',
+        de: 'Die kleine Familienpension im Jahr 1974: Haus aus Holz und Mauerwerk mit Geranien, Gemüsegarten und der Talstraße',
+        en: 'The small family guesthouse in 1974: a wood and stone house with geraniums, a vegetable garden and the valley road',
       },
     },
   },
@@ -35,9 +35,9 @@ export const storia = [
     foto: {
       src: '/img/storia/a2-generazione.webp',
       alt: {
-        it: 'Camera rinnovata in legno di cirmolo con ampia finestra sui boschi e sulle montagne',
-        de: 'Mit Zirbenholz renoviertes Zimmer mit großem Fenster zu Wald und Bergen',
-        en: 'Room renovated in Swiss stone pine with a large window overlooking forest and mountains',
+        it: "Il cantiere del 2009: la pensione ampliata a quattro piani tra i ponteggi, con il guscio dell'ala wellness",
+        de: 'Die Baustelle 2009: die auf vier Stockwerke erweiterte Pension im Gerüst, mit dem Rohbau des Wellnessbereichs',
+        en: 'The 2009 building site: the guesthouse enlarged to four storeys behind scaffolding, with the shell of the wellness wing',
       },
     },
   },
@@ -52,9 +52,9 @@ export const storia = [
     foto: {
       src: '/img/storia/a3-oggi.webp',
       alt: {
-        it: 'Tavolo in legno nella Stube serale con piatto di schlutzkrapfen, pane rustico e lume di candela',
-        de: 'Holztisch in der abendlichen Stube mit Schlutzkrapfen, Bauernbrot und Kerzenschein',
-        en: 'Wooden table in the evening Stube with a plate of schlutzkrapfen, farmhouse bread and candlelight',
+        it: "Martina e Lukas, i titolari, sulla terrazza dell'hotel",
+        de: 'Martina und Lukas, die Gastgeber, auf der Hotelterrasse',
+        en: 'Martina and Lukas, the owners, on the hotel terrace',
       },
     },
   },
