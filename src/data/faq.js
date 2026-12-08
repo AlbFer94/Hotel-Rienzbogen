@@ -24,7 +24,7 @@ export const faq = [
     risposta: {
       it: 'Sì, la colazione è sempre inclusa. È un buffet dalle 7:30 alle 10:30 con prodotti dei masi della valle; uova e omelette si preparano al momento. Opzioni senza glutine e senza lattosio su richiesta.',
       de: 'Ja, das Frühstück ist immer inklusive. Das Buffet gibt es von 7:30 bis 10:30 Uhr, mit Produkten von Höfen aus dem Tal; Eier und Omeletts werden frisch zubereitet. Glutenfreie und laktosefreie Alternativen auf Anfrage.',
-      en: "Yes, breakfast is always included. The buffet is served from 7:30 to 10:30 with produce from the valley's farms; eggs and omelettes are cooked to order. Gluten-free and lactose-free options on request.",
+      en: "Yes, breakfast is always included. The buffet is served from 7:30 AM to 10:30 AM with produce from the valley's farms; eggs and omelettes are cooked to order. Gluten-free and lactose-free options on request.",
     },
   },
   {
@@ -37,7 +37,7 @@ export const faq = [
     risposta: {
       it: 'Il check-in è dalle 14:00 alle 20:00, il check-out entro le 10:30. Se arrivate dopo le 20:00 avvisate la reception: vi lasciamo le chiavi in una cassetta con codice. Il giorno della partenza potete usare wellness e deposito sci fino alle 17:00.',
       de: 'Check-in ist von 14:00 bis 20:00 Uhr, Check-out bis 10:30 Uhr. Wenn Sie nach 20:00 Uhr ankommen, geben Sie bitte der Rezeption Bescheid: Wir hinterlegen Ihren Schlüssel in einer Box mit Code. Am Abreisetag können Sie Wellnessbereich und Skiraum bis 17:00 Uhr nutzen.',
-      en: 'Check-in is from 14:00 to 20:00 and check-out is by 10:30. If you arrive after 20:00, please let reception know and we will leave your keys in a code box. On your departure day you can use the wellness area and ski room until 17:00.',
+      en: 'Check-in is from 2:00 PM to 8:00 PM and check-out is by 10:30 AM. If you arrive after 8:00 PM, please let reception know and we will leave your keys in a code box. On your departure day you can use the wellness area and ski room until 5:00 PM.',
     },
   },
   {
@@ -102,7 +102,7 @@ export const faq = [
     risposta: {
       it: "Sì, l'area wellness è aperta dalle 15:00 alle 19:30 ed è inclusa nel prezzo. Ci sono sauna finlandese, bio-sauna al cirmolo, bagno turco, doccia emozionale e sala relax. Le saune sono accessibili dai 14 anni. Non abbiamo una piscina.",
       de: 'Ja, der Wellnessbereich ist von 15:00 bis 19:30 Uhr geöffnet und im Preis inbegriffen. Es gibt eine finnische Sauna, eine Zirben-Biosauna, ein Dampfbad, eine Erlebnisdusche und einen Ruheraum. Die Saunen sind ab 14 Jahren zugänglich. Ein Schwimmbad haben wir nicht.',
-      en: 'Yes, the wellness area is open from 15:00 to 19:30 and is included in the price. There is a Finnish sauna, a Swiss stone pine bio-sauna, a steam bath, an experience shower and a relaxation room. Saunas are open to guests aged 14 and over. We do not have a swimming pool.',
+      en: 'Yes, the wellness area is open from 3:00 PM to 7:30 PM and is included in the price. There is a Finnish sauna, a Swiss stone pine bio-sauna, a steam bath, an experience shower and a relaxation room. Saunas are open to guests aged 14 and over. We do not have a swimming pool.',
     },
   },
   {
@@ -167,7 +167,7 @@ export const faq = [
     risposta: {
       it: "Sì, la cena si serve dalle 18:30 alle 21:00. Gli ospiti in mezza pensione (35 € a persona) hanno un menu di quattro portate con un'alternativa vegetariana ogni sera. Per celiachia, allergie o intolleranze avvisateci al momento della prenotazione. Il ristorante è aperto anche agli esterni su prenotazione.",
       de: 'Ja, das Abendessen wird von 18:30 bis 21:00 Uhr serviert. Halbpensionsgäste (35 € pro Person) erhalten ein Vier-Gänge-Menü mit täglich einer vegetarischen Alternative. Bei Zöliakie, Allergien oder Unverträglichkeiten geben Sie uns bitte bei der Buchung Bescheid. Auch externe Gäste sind nach Reservierung willkommen.',
-      en: 'Yes, dinner is served from 18:30 to 21:00. Half-board guests (€35 per person) have a four-course menu with a vegetarian option every evening. For coeliac disease, allergies or intolerances, please let us know when you book. Non-residents are also welcome by reservation.',
+      en: 'Yes, dinner is served from 6:30 PM to 9:00 PM. Half-board guests (€35 per person) have a four-course menu with a vegetarian option every evening. For coeliac disease, allergies or intolerances, please let us know when you book. Non-residents are also welcome by reservation.',
     },
   },
   {

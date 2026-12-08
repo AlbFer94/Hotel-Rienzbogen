@@ -1,0 +1,82 @@
+/* src/components/contact/FaqList.css */
+
+/* Domande frequenti della pagina Contatti, con <details> e <summary>:
+   si aprono e si chiudono senza JavaScript.
+   Struttura: .faq-list > .title (h2)
+              .faq-list > .item (details) > .question (summary: testo + .icon)
+                                          + .answer (p)
+   Mobile e desktop uguali: una colonna, larghezza di lettura limitata. */
+
+.faq-list {
+  max-width: 75ch;
+  margin-top: var(--space-xl);
+}
+
+.faq-list .title {
+  margin-bottom: var(--space-md);
+  color: var(--color-primary);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+/* Riga sottile tra le domande, come in «Come arrivare» */
+.faq-list .item {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-list .item:last-of-type {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* summary: via il triangolino del browser, al suo posto l'icona a destra.
+   ::-webkit-details-marker serve per Safari */
+.faq-list .question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  color: var(--color-primary);
+  font-weight: 500;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq-list .question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list .question:hover {
+  color: var(--color-primary-2);
+}
+
+.faq-list .question:focus-visible {
+  outline: 2px solid var(--color-primary-2);
+  outline-offset: 2px;
+}
+
+/* La classe material-symbols-outlined dà font e 24 px: qui colore e rotazione.
+   La freccia gira quando la domanda è aperta (attributo open sul details) */
+.faq-list .question .icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+  transition: transform 0.2s ease;
+}
+
+.faq-list .item[open] .question .icon {
+  transform: rotate(180deg);
+}
+
+.faq-list .answer {
+  padding-bottom: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-list .question .icon {
+    transition: none;
+  }
+}

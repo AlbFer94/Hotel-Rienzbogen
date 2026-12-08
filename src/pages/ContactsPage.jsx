@@ -2,8 +2,10 @@ import SectionHeading from '@/components/ui/SectionHeading';
 import { useLanguage } from '@/context/LanguageContext';
 import { hotel } from '@/data/hotel';
 import { regole } from '@/data/regole';
+import { faq } from '@/data/faq';
 import { formattaOra } from '@/utils/formati';
 import ContactMap from '@/components/contact/ContactMap';
+import FaqList from '@/components/contact/FaqList';
 import './ContactsPage.css';
 
 function ContactsPage() {
@@ -72,6 +74,7 @@ function ContactsPage() {
         </section>
       </div>
       <ContactMap />
+      <FaqList faqItems={faq} />
     </section>
   );
 }
