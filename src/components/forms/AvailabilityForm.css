@@ -1,0 +1,128 @@
+/* Form di richiesta disponibilità (AvailabilityForm).
+   Struttura: .availability > .title + .intro
+              + .form > .field (.label + .input + .error) … + .hint + .actions
+              + .result (.result-title, .result-note)
+   Mobile: un campo per riga. Da 768 px: due colonne (nome/email, arrivo/partenza,
+   camera/ospiti); .field-wide occupa la riga intera. */
+.availability {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--gutter);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  scroll-margin-top: var(--space-xl);
+}
+
+.availability .title {
+  color: var(--color-primary);
+  font-size: var(--text-h3);
+  line-height: 1.3;
+}
+
+.availability .intro {
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.availability .form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.availability .field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.availability .label {
+  color: var(--color-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+/* Input e select con lo stesso aspetto del filtro della pagina Camere */
+.availability .input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-strong);
+  color: var(--color-text);
+}
+
+.availability select.input {
+  cursor: pointer;
+}
+
+.availability .input:focus-visible {
+  outline: 2px solid var(--color-primary-2);
+  outline-offset: 2px;
+}
+
+.availability .input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.availability .error {
+  color: var(--color-error);
+  font-size: var(--text-small);
+}
+
+/* Regola del soggiorno minimo, sotto le date */
+.availability .hint {
+  margin-top: calc(var(--space-sm) * -1);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+.availability .actions .btn-cta {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Esito dopo l'invio */
+.availability .result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-left: 4px solid var(--color-primary-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-strong);
+}
+
+.availability .result-title {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+}
+
+.availability .result-note {
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}
+
+@media (min-width: 768px) {
+  .availability {
+    padding: var(--space-lg);
+  }
+
+  .availability .form {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-lg);
+  }
+
+  .availability .field-wide {
+    grid-column: 1 / -1;
+  }
+
+  .availability .actions .btn-cta {
+    width: auto;
+  }
+}

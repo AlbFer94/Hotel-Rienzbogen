@@ -20,6 +20,8 @@
   /* occhielli, accenti */
   --color-accent-soft: #ffdcc3;
   /* badge, callout */
+  --color-error: #a3261b;
+  /* errori dei form */
 
   /* Font */
   --font-display: 'Playfair Display', Georgia, serif;

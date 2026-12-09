@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { dotazioni } from '@/data/dotazioni';
 import { regole } from '@/data/regole';
 import { stagioni } from '@/data/stagioni';
+import AvailabilityForm from '@/components/forms/AvailabilityForm';
 import './RoomDetailPage.css';
 
 function RoomDetailPage() {
@@ -126,6 +127,7 @@ function RoomDetailPage() {
       <Link className="back-link" to="/rooms">
         {traduzione.camere.titolo}
       </Link>
+      <AvailabilityForm idCamera={camera.id} />
     </section>
   );
 }

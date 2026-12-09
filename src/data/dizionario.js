@@ -82,6 +82,41 @@ export const dizionario = {
       mappa: 'Mappa di {comune}', // title dell'iframe: {comune} da hotel.indirizzo.comune
       faq: 'Domande frequenti',
     },
+    richiesta: {
+      // form di richiesta disponibilità (AvailabilityForm); il titolo è cta.richiediDisponibilita
+      intro:
+        'Scegliete date e camera: vi rispondiamo via email con disponibilità e prezzo. La richiesta non è una prenotazione.',
+      nome: 'Nome e cognome',
+      email: 'Email',
+      arrivo: 'Arrivo',
+      partenza: 'Partenza',
+      ospiti: 'Ospiti',
+      camera: 'Camera',
+      scegliCamera: 'Scegliete una camera', // prima opzione vuota, quando la camera non è preselezionata
+      soggiornoMinimo: 'Soggiorno minimo: {bassa} notti, {alta} in alta stagione.', // valori da regole.soggiornoMinimo
+      invia: 'Invia la richiesta',
+      errori: {
+        obbligatorio: 'Campo obbligatorio.',
+        email: 'Inserite un indirizzo email valido.',
+        arrivoPassato: 'La data di arrivo non può essere nel passato.',
+        partenzaPrimaArrivo: "La partenza deve essere dopo l'arrivo.",
+        chiuso:
+          "In queste date l'hotel è chiuso: le stagioni di apertura sono in fondo alla pagina.",
+        soggiornoMinimo: {
+          one: 'In questo periodo il soggiorno minimo è di {numero} notte.',
+          other: 'In questo periodo il soggiorno minimo è di {numero} notti.',
+        },
+        troppiOspiti: {
+          one: 'Questa camera ospita al massimo {numero} persona.',
+          other: 'Questa camera ospita al massimo {numero} persone.',
+        },
+      },
+      esito: {
+        titolo: 'Grazie, {nome}!',
+        notti: { one: '{numero} notte', other: '{numero} notti' },
+        demo: 'Sito dimostrativo: la richiesta non viene inviata davvero.',
+      },
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -184,6 +219,40 @@ export const dizionario = {
       mappa: 'Karte von {comune}',
       faq: 'Häufige Fragen',
     },
+    richiesta: {
+      intro:
+        'Wählen Sie Reisedaten und Zimmer: Wir antworten Ihnen per E-Mail mit Verfügbarkeit und Preis. Die Anfrage ist keine Buchung.',
+      nome: 'Vor- und Nachname',
+      email: 'E-Mail',
+      arrivo: 'Anreise',
+      partenza: 'Abreise',
+      ospiti: 'Gäste',
+      camera: 'Zimmer',
+      scegliCamera: 'Bitte wählen Sie ein Zimmer',
+      soggiornoMinimo: 'Mindestaufenthalt: {bassa} Nächte, in der Hochsaison {alta}.',
+      invia: 'Anfrage senden',
+      errori: {
+        obbligatorio: 'Pflichtfeld.',
+        email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        arrivoPassato: 'Das Anreisedatum darf nicht in der Vergangenheit liegen.',
+        partenzaPrimaArrivo: 'Die Abreise muss nach der Anreise liegen.',
+        chiuso:
+          'In diesem Zeitraum ist das Hotel geschlossen: Die Saisonzeiten finden Sie unten auf der Seite.',
+        soggiornoMinimo: {
+          one: 'In diesem Zeitraum beträgt der Mindestaufenthalt {numero} Nacht.',
+          other: 'In diesem Zeitraum beträgt der Mindestaufenthalt {numero} Nächte.',
+        },
+        troppiOspiti: {
+          one: 'Dieses Zimmer ist für höchstens {numero} Person.',
+          other: 'Dieses Zimmer ist für höchstens {numero} Personen.',
+        },
+      },
+      esito: {
+        titolo: 'Danke, {nome}!',
+        notti: { one: '{numero} Nacht', other: '{numero} Nächte' },
+        demo: 'Demo-Website: Die Anfrage wird nicht wirklich gesendet.',
+      },
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -284,6 +353,39 @@ export const dizionario = {
       comeArrivare: 'Getting here',
       mappa: 'Map of {comune}',
       faq: 'Frequently asked questions',
+    },
+    richiesta: {
+      intro:
+        'Choose your dates and room: we will reply by email with availability and price. A request is not a booking.',
+      nome: 'Full name',
+      email: 'Email',
+      arrivo: 'Arrival',
+      partenza: 'Departure',
+      ospiti: 'Guests',
+      camera: 'Room',
+      scegliCamera: 'Choose a room',
+      soggiornoMinimo: 'Minimum stay: {bassa} nights, {alta} in high season.',
+      invia: 'Send request',
+      errori: {
+        obbligatorio: 'This field is required.',
+        email: 'Please enter a valid email address.',
+        arrivoPassato: 'The arrival date cannot be in the past.',
+        partenzaPrimaArrivo: 'Departure must be after arrival.',
+        chiuso: 'The hotel is closed on these dates: see our seasons at the bottom of the page.',
+        soggiornoMinimo: {
+          one: 'The minimum stay for these dates is {numero} night.',
+          other: 'The minimum stay for these dates is {numero} nights.',
+        },
+        troppiOspiti: {
+          one: 'This room sleeps up to {numero} guest.',
+          other: 'This room sleeps up to {numero} guests.',
+        },
+      },
+      esito: {
+        titolo: 'Thank you, {nome}!',
+        notti: { one: '{numero} night', other: '{numero} nights' },
+        demo: 'Demo website: your request is not actually sent.',
+      },
     },
     regole: {
       checkIn: 'Check-in',
