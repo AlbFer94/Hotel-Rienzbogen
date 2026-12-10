@@ -4,7 +4,7 @@ import { regole } from '@/data/regole';
 import { traduci } from '@/utils/traduci';
 import { normalizeEmail } from '@/utils/formati';
 import './AvailabilityForm.css';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 // Form di richiesta disponibilità: markup e classi pronti, la logica è da scrivere.
 // idCamera: la camera preselezionata (dalla scheda /rooms/:id); vuota in Contatti.
@@ -24,9 +24,19 @@ function AvailabilityForm({ idCamera = '' }) {
 
   const [formData, setFormData] = useState(formDefault);
   const [richieste, setRichieste] = useState([]);
+  const [dataSelezionata, setDataSelezionata] = useState('');
 
   const cameraSelezionata = camere.find(camera => camera.id === (formData.camera || idCamera));
   const ospitiMax = cameraSelezionata?.ospitiMax || 0;
+
+  /* Calcola la data locale attuale in formato YYY-MM-DD */
+  const dataMinima = useMemo(() => {
+    const oggi = new Date();
+    const anno = oggi.getFullYear();
+    const mese = String(oggi.getMonth() + 1).padStart(2, '0');
+    const giorno = String(oggi.getDate()).padStart(2, '0');
+    return `${anno}-${mese}-${giorno}`;
+  }, []);
 
   function handleChange(event) {
     const nomeCampo = event.target.name;
@@ -37,6 +47,15 @@ function AvailabilityForm({ idCamera = '' }) {
     };
 
     oggettoAggiornato[nomeCampo] = nuovoValore;
+
+    if (nomeCampo === 'email') {
+      oggettoAggiornato[nomeCampo] = normalizeEmail(nuovoValore);
+    } else if (nomeCampo === 'arrivo' && nuovoValore < dataMinima) {
+      setDataSelezionata('errore arrivo');
+    } else if (nomeCampo === 'partenza' && nuovoValore < oggettoAggiornato.arrivo) {
+      setDataSelezionata('errore partenza');
+    } else if (nomeCampo === 'ospiti' && nuovoValore > cameraSelezionata.ospitiMax) {
+    }
 
     setFormData(oggettoAggiornato);
   }
@@ -71,6 +90,9 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.nome}
             onChange={handleChange}
           />
+          {formData.nome.trim() == '' && (
+            <p className="error">{traduzione.richiesta.errori.obbligatorio}</p>
+          )}
         </div>
 
         <div className="field">
@@ -86,16 +108,26 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.email}
             onChange={handleChange}
           />
+          {formData.email.trim() == '' && (
+            <p className="error">{traduzione.richiesta.errori.email}</p>
+          )}
         </div>
 
         <div className="field">
           <label className="label" htmlFor="richiesta-arrivo">
             {traduzione.richiesta.arrivo}
           </label>
-          {/* Con un errore: aria-invalid="true" e aria-describedby="richiesta-arrivo-errore"
+          {
+            /* Con un errore: aria-invalid="true" e aria-describedby="richiesta-arrivo-errore"
               sull'input, poi sotto
               <p className="error" id="richiesta-arrivo-errore">…</p>
-              Stesso schema per tutti i campi. */}
+              Stesso schema per tutti i campi. */
+            dataSelezionata === 'errore arrivo' && (
+              <p className="error" id="richiesta-arrivo-errore">
+                {traduzione.richiesta.errori.arrivoPassato}
+              </p>
+            )
+          }
           <input
             className="input"
             id="richiesta-arrivo"
@@ -118,6 +150,11 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.partenza}
             onChange={handleChange}
           />
+          {dataSelezionata === 'errore partenza' && (
+            <p className="error" id="richiesta-partenza-errore">
+              {traduzione.richiesta.errori.partenzaPrimaArrivo}
+            </p>
+          )}
         </div>
 
         <p className="hint field-wide">
