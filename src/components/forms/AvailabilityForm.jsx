@@ -3,6 +3,7 @@ import { camere } from '@/data/camere';
 import { regole } from '@/data/regole';
 import { traduci } from '@/utils/traduci';
 import { normalizeEmail } from '@/utils/formati';
+import { formattaEmail } from '@/utils/formati';
 import './AvailabilityForm.css';
 import { useMemo, useState } from 'react';
 
@@ -22,9 +23,16 @@ function AvailabilityForm({ idCamera = '' }) {
     ospiti: '',
   };
 
+  const erroriDefault = {
+    arrivo: '',
+    partenza: '',
+    ospiti: '',
+  };
+
   const [formData, setFormData] = useState(formDefault);
   const [richieste, setRichieste] = useState([]);
   const [dataSelezionata, setDataSelezionata] = useState('');
+  const [errori, setErrori] = useState(erroriDefault);
 
   const cameraSelezionata = camere.find(camera => camera.id === (formData.camera || idCamera));
   const ospitiMax = cameraSelezionata?.ospitiMax || 0;
@@ -51,13 +59,18 @@ function AvailabilityForm({ idCamera = '' }) {
     if (nomeCampo === 'email') {
       oggettoAggiornato[nomeCampo] = normalizeEmail(nuovoValore);
     } else if (nomeCampo === 'arrivo' && nuovoValore < dataMinima) {
-      setDataSelezionata('errore arrivo');
+      setErrori({ ...errori, arrivo: 'errore arrivo' });
     } else if (nomeCampo === 'partenza' && nuovoValore < oggettoAggiornato.arrivo) {
-      setDataSelezionata('errore partenza');
-    } else if (nomeCampo === 'ospiti' && nuovoValore > cameraSelezionata.ospitiMax) {
+      setErrori({ ...errori, partenza: 'errore partenza' });
+    } else if (nomeCampo === 'ospiti' && Number(nuovoValore) > cameraSelezionata?.ospitiMax) {
+      setErrori({ ...errori, ospiti: 'errore ospiti' });
+    } else {
+      setErrori(erroriDefault);
+      setDataSelezionata(nuovoValore);
     }
 
     setFormData(oggettoAggiornato);
+    console.log(oggettoAggiornato);
   }
 
   function addRequest(event) {
@@ -108,7 +121,7 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.email}
             onChange={handleChange}
           />
-          {formData.email.trim() == '' && (
+          {formattaEmail(formData.email.trim()) == '' && (
             <p className="error">{traduzione.richiesta.errori.email}</p>
           )}
         </div>
@@ -122,7 +135,7 @@ function AvailabilityForm({ idCamera = '' }) {
               sull'input, poi sotto
               <p className="error" id="richiesta-arrivo-errore">…</p>
               Stesso schema per tutti i campi. */
-            dataSelezionata === 'errore arrivo' && (
+            errori.arrivo === 'errore arrivo' && (
               <p className="error" id="richiesta-arrivo-errore">
                 {traduzione.richiesta.errori.arrivoPassato}
               </p>
@@ -150,7 +163,7 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.partenza}
             onChange={handleChange}
           />
-          {dataSelezionata === 'errore partenza' && (
+          {errori.partenza === 'errore partenza' && (
             <p className="error" id="richiesta-partenza-errore">
               {traduzione.richiesta.errori.partenzaPrimaArrivo}
             </p>
@@ -201,6 +214,11 @@ function AvailabilityForm({ idCamera = '' }) {
               </option>
             ))}
           </select>
+          {errori.ospiti === 'errore ospiti' && (
+            <p className="error" id="richiesta-ospiti-errore">
+              {traduzione.richiesta.errori.troppiOspiti}
+            </p>
+          )}
         </div>
 
         <div className="actions field-wide">

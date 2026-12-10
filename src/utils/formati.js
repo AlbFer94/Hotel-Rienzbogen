@@ -38,3 +38,10 @@ export function normalizeEmail(email) {
 
   return email;
 }
+
+export function formattaEmail(email) {
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const isValid = emailRegex.test(email.trim());
+
+  return isValid;
+}
