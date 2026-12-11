@@ -27,11 +27,12 @@ function AvailabilityForm({ idCamera = '' }) {
     arrivo: '',
     partenza: '',
     ospiti: '',
+    nome: '',
+    email: '',
   };
 
   const [formData, setFormData] = useState(formDefault);
   const [richieste, setRichieste] = useState([]);
-  const [dataSelezionata, setDataSelezionata] = useState('');
   const [errori, setErrori] = useState(erroriDefault);
 
   const cameraSelezionata = camere.find(camera => camera.id === (formData.camera || idCamera));
@@ -54,20 +55,34 @@ function AvailabilityForm({ idCamera = '' }) {
       ...formData,
     };
 
+    const nuoviErrori = {
+      ...errori,
+      [nomeCampo]: '',
+    };
+
     oggettoAggiornato[nomeCampo] = nuovoValore;
 
-    if (nomeCampo === 'email') {
-      oggettoAggiornato[nomeCampo] = normalizeEmail(nuovoValore);
-    } else if (nomeCampo === 'arrivo' && nuovoValore < dataMinima) {
-      setErrori({ ...errori, arrivo: 'errore arrivo' });
-    } else if (nomeCampo === 'partenza' && nuovoValore < oggettoAggiornato.arrivo) {
-      setErrori({ ...errori, partenza: 'errore partenza' });
-    } else if (nomeCampo === 'ospiti' && Number(nuovoValore) > cameraSelezionata?.ospitiMax) {
-      setErrori({ ...errori, ospiti: 'errore ospiti' });
-    } else {
-      setErrori(erroriDefault);
-      setDataSelezionata(nuovoValore);
+    if (nomeCampo === 'arrivo' && nuovoValore < dataMinima) {
+      nuoviErrori.arrivo = 'errore arrivo';
     }
+
+    if (
+      nomeCampo === 'arrivo' ||
+      (nomeCampo === 'partenza' &&
+        oggettoAggiornato.arrivo &&
+        oggettoAggiornato.partenza &&
+        oggettoAggiornato.partenza < oggettoAggiornato.arrivo)
+    ) {
+      nuoviErrori.partenza = 'errore partenza';
+    } else if (nomeCampo === 'arrivo' || nomeCampo === 'partenza') {
+      nuoviErrori.partenza = '';
+    }
+
+    if (nomeCampo === 'ospiti' && Number(nuovoValore) > ospitiMax) {
+      nuoviErrori.ospiti = 'errore ospiti';
+    }
+
+    setErrori(nuoviErrori);
 
     setFormData(oggettoAggiornato);
     console.log(oggettoAggiornato);
@@ -76,10 +91,37 @@ function AvailabilityForm({ idCamera = '' }) {
   function addRequest(event) {
     event.preventDefault();
 
+    const isValidEmail = formattaEmail(formData.email);
+    const nuoviErrori = { ...errori };
+
+    if (!formData.nome) {
+      nuoviErrori.nome = 'errore nome';
+    }
+    if (!isValidEmail) {
+      nuoviErrori.email = 'errore email';
+    }
+    if (!formData.arrivo) {
+      nuoviErrori.arrivo = 'arrivo mancante';
+    }
+    if (!formData.partenza) {
+      nuoviErrori.partenza = 'partenza mancante';
+    }
+    if (!formData.ospiti) {
+      nuoviErrori.ospiti = 'ospiti mancante';
+    }
+
+    const haErrori = Object.values(nuoviErrori).some(valore => Boolean(valore));
+
+    if (haErrori) {
+      setErrori(nuoviErrori);
+      return;
+    }
+
     setRichieste([...richieste, formData]);
+
     setFormData(formDefault);
 
-    console.log(formData);
+    setErrori(erroriDefault);
   }
 
   return (
@@ -101,11 +143,10 @@ function AvailabilityForm({ idCamera = '' }) {
             type="text"
             autoComplete="name"
             value={formData.nome}
+            placeholder={traduzione.richiesta.placeholders.nome}
             onChange={handleChange}
           />
-          {formData.nome.trim() == '' && (
-            <p className="error">{traduzione.richiesta.errori.obbligatorio}</p>
-          )}
+          {errori.nome && <p className="error">{traduzione.richiesta.errori.obbligatorio}</p>}
         </div>
 
         <div className="field">
@@ -119,11 +160,10 @@ function AvailabilityForm({ idCamera = '' }) {
             type="email"
             autoComplete="email"
             value={formData.email}
+            placeholder={traduzione.richiesta.placeholders.email}
             onChange={handleChange}
           />
-          {formattaEmail(formData.email.trim()) == '' && (
-            <p className="error">{traduzione.richiesta.errori.email}</p>
-          )}
+          {errori.email && <p className="error">{traduzione.richiesta.errori.email}</p>}
         </div>
 
         <div className="field">
@@ -135,11 +175,16 @@ function AvailabilityForm({ idCamera = '' }) {
               sull'input, poi sotto
               <p className="error" id="richiesta-arrivo-errore">…</p>
               Stesso schema per tutti i campi. */
-            errori.arrivo === 'errore arrivo' && (
+            (errori.arrivo === 'errore arrivo' && (
               <p className="error" id="richiesta-arrivo-errore">
                 {traduzione.richiesta.errori.arrivoPassato}
               </p>
-            )
+            )) ||
+              (errori.arrivo === 'arrivo mancante' && (
+                <p className="error" id="richiesta-arrivo-errore">
+                  {traduzione.richiesta.errori.obbligatorio}
+                </p>
+              ))
           }
           <input
             className="input"
@@ -163,11 +208,16 @@ function AvailabilityForm({ idCamera = '' }) {
             value={formData.partenza}
             onChange={handleChange}
           />
-          {errori.partenza === 'errore partenza' && (
+          {(errori.partenza === 'errore partenza' && (
             <p className="error" id="richiesta-partenza-errore">
               {traduzione.richiesta.errori.partenzaPrimaArrivo}
             </p>
-          )}
+          )) ||
+            (errori.partenza === 'partenza mancante' && (
+              <p className="error" id="richiesta-partenza-errore">
+                {traduzione.richiesta.errori.obbligatorio}
+              </p>
+            ))}
         </div>
 
         <p className="hint field-wide">
@@ -182,7 +232,6 @@ function AvailabilityForm({ idCamera = '' }) {
             className="input"
             id="richiesta-camera"
             name="camera"
-            defaultValue={idCamera}
             value={formData.camera}
             onChange={handleChange}
           >
@@ -214,11 +263,16 @@ function AvailabilityForm({ idCamera = '' }) {
               </option>
             ))}
           </select>
-          {errori.ospiti === 'errore ospiti' && (
+          {(errori.ospiti === 'errore ospiti' && (
             <p className="error" id="richiesta-ospiti-errore">
               {traduzione.richiesta.errori.troppiOspiti}
             </p>
-          )}
+          )) ||
+            (errori.ospiti === 'ospiti mancante' && (
+              <p className="error" id="richiesta-ospiti-errore">
+                {traduzione.richiesta.errori.obbligatorio}
+              </p>
+            ))}
         </div>
 
         <div className="actions field-wide">

@@ -116,6 +116,10 @@ export const dizionario = {
         notti: { one: '{numero} notte', other: '{numero} notti' },
         demo: 'Sito dimostrativo: la richiesta non viene inviata davvero.',
       },
+      placeholders: {
+        nome: 'Es. Mario Rossi',
+        email: 'nome@esempio.it',
+      },
     },
     regole: {
       checkIn: 'Check-in',
@@ -252,6 +256,10 @@ export const dizionario = {
         notti: { one: '{numero} Nacht', other: '{numero} Nächte' },
         demo: 'Demo-Website: Die Anfrage wird nicht wirklich gesendet.',
       },
+      placeholders: {
+        nome: 'z. B. Max Mustermann',
+        email: 'name@beispiel.de',
+      },
     },
     regole: {
       checkIn: 'Check-in',
@@ -385,6 +393,10 @@ export const dizionario = {
         titolo: 'Thank you, {nome}!',
         notti: { one: '{numero} night', other: '{numero} nights' },
         demo: 'Demo website: your request is not actually sent.',
+      },
+      placeholders: {
+        nome: 'e.g. Jane Doe',
+        email: 'name@example.com',
       },
     },
     regole: {
