@@ -34,9 +34,23 @@ function AvailabilityForm({ idCamera = '' }) {
   const [formData, setFormData] = useState(formDefault);
   const [richieste, setRichieste] = useState([]);
   const [errori, setErrori] = useState(erroriDefault);
+  const [esito, setEsito] = useState(false);
 
   const cameraSelezionata = camere.find(camera => camera.id === (formData.camera || idCamera));
   const ospitiMax = cameraSelezionata?.ospitiMax || 0;
+
+  const ultimaRichiesta = richieste[richieste.length - 1];
+  const cameraRichiesta =
+    camere.find(camera => camera.id === (ultimaRichiesta?.camera || idCamera)) ?? camere[0];
+  const notti = ultimaRichiesta
+    ? Math.max(
+        0,
+        Math.round(
+          (new Date(ultimaRichiesta.partenza) - new Date(ultimaRichiesta.arrivo)) /
+            (1000 * 60 * 60 * 24),
+        ),
+      )
+    : 0;
 
   /* Calcola la data locale attuale in formato YYY-MM-DD */
   const dataMinima = useMemo(() => {
@@ -85,7 +99,6 @@ function AvailabilityForm({ idCamera = '' }) {
     setErrori(nuoviErrori);
 
     setFormData(oggettoAggiornato);
-    console.log(oggettoAggiornato);
   }
 
   function addRequest(event) {
@@ -110,6 +123,12 @@ function AvailabilityForm({ idCamera = '' }) {
       nuoviErrori.ospiti = 'ospiti mancante';
     }
 
+    /* Object.values(nuoviErrori) estrae l'array dei valori, ad esempio:
+    ['', 'errore email', '', '', ''] 
+    con .some controllo il valore di ogni stringa, se è vuota (' ') sarà false o qualunque stringa non vuota darà true.
+    se Almeno una stringa è true ovvero se c'è almeno un errore nel form,
+    allora il blocco esce con return e il form non viene inviato.
+    */
     const haErrori = Object.values(nuoviErrori).some(valore => Boolean(valore));
 
     if (haErrori) {
@@ -122,16 +141,33 @@ function AvailabilityForm({ idCamera = '' }) {
     setFormData(formDefault);
 
     setErrori(erroriDefault);
+
+    setEsito(true);
   }
 
   return (
     <section className="availability" id="richiesta" aria-labelledby="richiesta-titolo">
-      <h2 className="title" id="richiesta-titolo">
-        {traduzione.cta.richiediDisponibilita}
-      </h2>
-      <p className="intro">{traduzione.richiesta.intro}</p>
+      {esito ? (
+        <div className="result" role="status">
+          <p className="result-title">
+            {traduci(lingua, 'richiesta.esito.titolo', { nome: ultimaRichiesta?.nome ?? '' })}
+          </p>
+          <p>
+            {cameraRichiesta?.nome[lingua]} · {ultimaRichiesta?.arrivo} →{' '}
+            {ultimaRichiesta?.partenza} (
+            {traduci(lingua, 'richiesta.esito.notti', { numero: notti })}) ·{' '}
+            {traduzione.richiesta.ospiti}: {ultimaRichiesta?.ospiti}
+          </p>
+          <p className="result-note">{traduzione.richiesta.esito.demo}</p>
+        </div>
+      ) : (
+        <>
+          <h2 className="title" id="richiesta-titolo">
+            {traduzione.cta.richiediDisponibilita}
+          </h2>
+          <p className="intro">{traduzione.richiesta.intro}</p>
 
-      <form className="form" noValidate onSubmit={addRequest}>
+          <form className="form" noValidate onSubmit={addRequest}>
         <div className="field">
           <label className="label" htmlFor="richiesta-nome">
             {traduzione.richiesta.nome}
@@ -275,19 +311,14 @@ function AvailabilityForm({ idCamera = '' }) {
             ))}
         </div>
 
-        <div className="actions field-wide">
-          <button className="btn-cta" type="submit">
-            {traduzione.richiesta.invia}
-          </button>
-        </div>
-      </form>
-
-      {/* Esito dopo l'invio, al posto del form o sotto:
-          <div className="result" role="status">
-            <p className="result-title">…</p>
-            <p>…riepilogo…</p>
-            <p className="result-note">{traduzione.richiesta.esito.demo}</p>
-          </div> */}
+            <div className="actions field-wide">
+              <button className="btn-cta" type="submit">
+                {traduzione.richiesta.invia}
+              </button>
+            </div>
+          </form>
+        </>
+      )}
     </section>
   );
 }
