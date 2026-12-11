@@ -16,12 +16,16 @@
   --color-primary-2: #2f4a3a;
   /* pulsanti, bolle della chat */
   --color-on-primary: #ffffff;
+  --color-on-primary-muted: #e0d9cc;
+  /* testo secondario su fondo verde (6.9:1 su --color-primary-2) */
   --color-accent: #81542e;
   /* occhielli, accenti */
   --color-accent-soft: #ffdcc3;
   /* badge, callout */
   --color-error: #a3261b;
   /* errori dei form */
+  --color-error-on-primary: #ffb4ab;
+  /* errori su fondo verde (5.7:1 su --color-primary-2) */
 
   /* Font */
   --font-display: 'Playfair Display', Georgia, serif;

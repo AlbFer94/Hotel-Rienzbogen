@@ -81,11 +81,10 @@ function AvailabilityForm({ idCamera = '' }) {
     }
 
     if (
-      nomeCampo === 'arrivo' ||
-      (nomeCampo === 'partenza' &&
-        oggettoAggiornato.arrivo &&
-        oggettoAggiornato.partenza &&
-        oggettoAggiornato.partenza < oggettoAggiornato.arrivo)
+      nomeCampo === 'partenza' &&
+      oggettoAggiornato.arrivo &&
+      oggettoAggiornato.partenza &&
+      oggettoAggiornato.partenza < oggettoAggiornato.arrivo
     ) {
       nuoviErrori.partenza = 'errore partenza';
     } else if (nomeCampo === 'arrivo' || nomeCampo === 'partenza') {
@@ -168,148 +167,148 @@ function AvailabilityForm({ idCamera = '' }) {
           <p className="intro">{traduzione.richiesta.intro}</p>
 
           <form className="form" noValidate onSubmit={addRequest}>
-        <div className="field">
-          <label className="label" htmlFor="richiesta-nome">
-            {traduzione.richiesta.nome}
-          </label>
-          <input
-            className="input"
-            id="richiesta-nome"
-            name="nome"
-            type="text"
-            autoComplete="name"
-            value={formData.nome}
-            placeholder={traduzione.richiesta.placeholders.nome}
-            onChange={handleChange}
-          />
-          {errori.nome && <p className="error">{traduzione.richiesta.errori.obbligatorio}</p>}
-        </div>
+            <div className="field">
+              <label className="label" htmlFor="richiesta-nome">
+                {traduzione.richiesta.nome}
+              </label>
+              <input
+                className="input"
+                id="richiesta-nome"
+                name="nome"
+                type="text"
+                autoComplete="name"
+                value={formData.nome}
+                placeholder={traduzione.richiesta.placeholders.nome}
+                onChange={handleChange}
+              />
+              {errori.nome && <p className="error">{traduzione.richiesta.errori.obbligatorio}</p>}
+            </div>
 
-        <div className="field">
-          <label className="label" htmlFor="richiesta-email">
-            {traduzione.richiesta.email}
-          </label>
-          <input
-            className="input"
-            id="richiesta-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={formData.email}
-            placeholder={traduzione.richiesta.placeholders.email}
-            onChange={handleChange}
-          />
-          {errori.email && <p className="error">{traduzione.richiesta.errori.email}</p>}
-        </div>
+            <div className="field">
+              <label className="label" htmlFor="richiesta-email">
+                {traduzione.richiesta.email}
+              </label>
+              <input
+                className="input"
+                id="richiesta-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={formData.email}
+                placeholder={traduzione.richiesta.placeholders.email}
+                onChange={handleChange}
+              />
+              {errori.email && <p className="error">{traduzione.richiesta.errori.email}</p>}
+            </div>
 
-        <div className="field">
-          <label className="label" htmlFor="richiesta-arrivo">
-            {traduzione.richiesta.arrivo}
-          </label>
-          {
-            /* Con un errore: aria-invalid="true" e aria-describedby="richiesta-arrivo-errore"
+            <div className="field">
+              <label className="label" htmlFor="richiesta-arrivo">
+                {traduzione.richiesta.arrivo}
+              </label>
+              {
+                /* Con un errore: aria-invalid="true" e aria-describedby="richiesta-arrivo-errore"
               sull'input, poi sotto
               <p className="error" id="richiesta-arrivo-errore">…</p>
               Stesso schema per tutti i campi. */
-            (errori.arrivo === 'errore arrivo' && (
-              <p className="error" id="richiesta-arrivo-errore">
-                {traduzione.richiesta.errori.arrivoPassato}
-              </p>
-            )) ||
-              (errori.arrivo === 'arrivo mancante' && (
-                <p className="error" id="richiesta-arrivo-errore">
-                  {traduzione.richiesta.errori.obbligatorio}
+                (errori.arrivo === 'errore arrivo' && (
+                  <p className="error" id="richiesta-arrivo-errore">
+                    {traduzione.richiesta.errori.arrivoPassato}
+                  </p>
+                )) ||
+                  (errori.arrivo === 'arrivo mancante' && (
+                    <p className="error" id="richiesta-arrivo-errore">
+                      {traduzione.richiesta.errori.obbligatorio}
+                    </p>
+                  ))
+              }
+              <input
+                className="input"
+                id="richiesta-arrivo"
+                name="arrivo"
+                type="date"
+                value={formData.arrivo}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="field">
+              <label className="label" htmlFor="richiesta-partenza">
+                {traduzione.richiesta.partenza}
+              </label>
+              <input
+                className="input"
+                id="richiesta-partenza"
+                name="partenza"
+                type="date"
+                value={formData.partenza}
+                onChange={handleChange}
+              />
+              {(errori.partenza === 'errore partenza' && (
+                <p className="error" id="richiesta-partenza-errore">
+                  {traduzione.richiesta.errori.partenzaPrimaArrivo}
                 </p>
-              ))
-          }
-          <input
-            className="input"
-            id="richiesta-arrivo"
-            name="arrivo"
-            type="date"
-            value={formData.arrivo}
-            onChange={handleChange}
-          />
-        </div>
+              )) ||
+                (errori.partenza === 'partenza mancante' && (
+                  <p className="error" id="richiesta-partenza-errore">
+                    {traduzione.richiesta.errori.obbligatorio}
+                  </p>
+                ))}
+            </div>
 
-        <div className="field">
-          <label className="label" htmlFor="richiesta-partenza">
-            {traduzione.richiesta.partenza}
-          </label>
-          <input
-            className="input"
-            id="richiesta-partenza"
-            name="partenza"
-            type="date"
-            value={formData.partenza}
-            onChange={handleChange}
-          />
-          {(errori.partenza === 'errore partenza' && (
-            <p className="error" id="richiesta-partenza-errore">
-              {traduzione.richiesta.errori.partenzaPrimaArrivo}
+            <p className="hint field-wide">
+              {traduci(lingua, 'richiesta.soggiornoMinimo', regole.soggiornoMinimo)}
             </p>
-          )) ||
-            (errori.partenza === 'partenza mancante' && (
-              <p className="error" id="richiesta-partenza-errore">
-                {traduzione.richiesta.errori.obbligatorio}
-              </p>
-            ))}
-        </div>
 
-        <p className="hint field-wide">
-          {traduci(lingua, 'richiesta.soggiornoMinimo', regole.soggiornoMinimo)}
-        </p>
+            <div className="field">
+              <label className="label" htmlFor="richiesta-camera">
+                {traduzione.richiesta.camera}
+              </label>
+              <select
+                className="input"
+                id="richiesta-camera"
+                name="camera"
+                value={formData.camera}
+                onChange={handleChange}
+              >
+                {camere.map(camera => (
+                  <option key={camera.id} value={camera.id}>
+                    {camera.nome[lingua]}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-        <div className="field">
-          <label className="label" htmlFor="richiesta-camera">
-            {traduzione.richiesta.camera}
-          </label>
-          <select
-            className="input"
-            id="richiesta-camera"
-            name="camera"
-            value={formData.camera}
-            onChange={handleChange}
-          >
-            {camere.map(camera => (
-              <option key={camera.id} value={camera.id}>
-                {camera.nome[lingua]}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="field">
-          <label className="label" htmlFor="richiesta-ospiti">
-            {traduzione.richiesta.ospiti}
-          </label>
-          <select
-            className="input"
-            id="richiesta-ospiti"
-            name="ospiti"
-            value={formData.ospiti}
-            onChange={handleChange}
-          >
-            <option value="" disabled>
-              {traduzione.richiesta.ospiti}
-            </option>
-            {Array.from({ length: ospitiMax }, (_, index) => index + 1).map(numero => (
-              <option key={numero} value={numero}>
-                {numero}
-              </option>
-            ))}
-          </select>
-          {(errori.ospiti === 'errore ospiti' && (
-            <p className="error" id="richiesta-ospiti-errore">
-              {traduzione.richiesta.errori.troppiOspiti}
-            </p>
-          )) ||
-            (errori.ospiti === 'ospiti mancante' && (
-              <p className="error" id="richiesta-ospiti-errore">
-                {traduzione.richiesta.errori.obbligatorio}
-              </p>
-            ))}
-        </div>
+            <div className="field">
+              <label className="label" htmlFor="richiesta-ospiti">
+                {traduzione.richiesta.ospiti}
+              </label>
+              <select
+                className="input"
+                id="richiesta-ospiti"
+                name="ospiti"
+                value={formData.ospiti}
+                onChange={handleChange}
+              >
+                <option value="" disabled>
+                  {traduzione.richiesta.ospiti}
+                </option>
+                {Array.from({ length: ospitiMax }, (_, index) => index + 1).map(numero => (
+                  <option key={numero} value={numero}>
+                    {numero}
+                  </option>
+                ))}
+              </select>
+              {(errori.ospiti === 'errore ospiti' && (
+                <p className="error" id="richiesta-ospiti-errore">
+                  {traduzione.richiesta.errori.troppiOspiti}
+                </p>
+              )) ||
+                (errori.ospiti === 'ospiti mancante' && (
+                  <p className="error" id="richiesta-ospiti-errore">
+                    {traduzione.richiesta.errori.obbligatorio}
+                  </p>
+                ))}
+            </div>
 
             <div className="actions field-wide">
               <button className="btn-cta" type="submit">
