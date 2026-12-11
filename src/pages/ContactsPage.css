@@ -6,6 +6,7 @@
               .contacts > .main > .box (address) > .info (ul) > .info-item (.icon + .label + .value)
                                 + .directions (section) > .section-title (h2) + .routes (ul)
                                                         > .route (li) > .icon + .body (.name h3, .text)
+              .contacts > .availability (form di richiesta, CSS suo)
    Mobile: tutto in colonna.
    Da 768 px: riquadro a sinistra, come arrivare a destra. */
 
@@ -121,6 +122,12 @@
   color: var(--color-text-muted);
   font-size: var(--text-small);
   line-height: 1.6;
+}
+
+/* Form di richiesta (AvailabilityForm) tra «Come arrivare» e la mappa:
+   stessa distanza che ContactMap e FaqList hanno dal blocco sopra */
+.contacts .availability {
+  margin-top: var(--space-xl);
 }
 
 @media (min-width: 768px) {

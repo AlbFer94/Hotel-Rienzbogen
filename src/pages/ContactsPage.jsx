@@ -6,6 +6,7 @@ import { faq } from '@/data/faq';
 import { formattaOra } from '@/utils/formati';
 import ContactMap from '@/components/contact/ContactMap';
 import FaqList from '@/components/contact/FaqList';
+import AvailabilityForm from '@/components/forms/AvailabilityForm';
 import './ContactsPage.css';
 
 function ContactsPage() {
@@ -73,6 +74,7 @@ function ContactsPage() {
           </ul>
         </section>
       </div>
+      <AvailabilityForm />
       <ContactMap />
       <FaqList faqItems={faq} />
     </section>

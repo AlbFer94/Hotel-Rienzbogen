@@ -270,6 +270,9 @@ function AvailabilityForm({ idCamera = '' }) {
                 value={formData.camera}
                 onChange={handleChange}
               >
+                <option value="" disabled>
+                  {traduzione.richiesta.scegliCamera}
+                </option>
                 {camere.map(camera => (
                   <option key={camera.id} value={camera.id}>
                     {camera.nome[lingua]}
