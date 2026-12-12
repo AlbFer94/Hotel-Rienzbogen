@@ -123,6 +123,11 @@ export const dizionario = {
         email: 'nome@esempio.it',
       },
     },
+    notFound: {
+      titolo: 'Pagina non trovata',
+      testo: "L'indirizzo che hai cercato non esiste o è stato spostato.",
+      cta: 'Torna alla home',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -264,6 +269,11 @@ export const dizionario = {
         email: 'name@beispiel.de',
       },
     },
+    notFound: {
+      titolo: 'Seite nicht gefunden',
+      testo: 'Die gesuchte Adresse existiert nicht oder wurde verschoben.',
+      cta: 'Zurück zur Startseite',
+    },
     regole: {
       checkIn: 'Check-in',
       checkOut: 'Check-out',
@@ -402,6 +412,11 @@ export const dizionario = {
         nome: 'e.g. Jane Doe',
         email: 'name@example.com',
       },
+    },
+    notFound: {
+      titolo: 'Page not found',
+      testo: "The address you were looking for doesn't exist or has moved.",
+      cta: 'Back to home',
     },
     regole: {
       checkIn: 'Check-in',

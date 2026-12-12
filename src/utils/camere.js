@@ -1,7 +1,7 @@
 import { regole } from '@/data/regole';
-import { formattaPrezzo } from '@/utils/formati';
 import { traduci } from '@/utils/traduci';
 import { stagioni } from '@/data/stagioni';
+import { formattaPrezzo } from '@/utils/formati';
 
 export function introCamere(lingua) {
   const prezzoMezzaPensione = formattaPrezzo(lingua, regole.mezzaPensione);
@@ -24,4 +24,9 @@ export function ottieniStagione(meseGiorno) {
   );
 
   return isAlta ? 'alta' : 'bassa';
+}
+
+export function prezzoMinimoFormattato(camera, lingua) {
+  const prezzo = formattaPrezzo(lingua, Math.min(...Object.values(camera.prezzi)));
+  return prezzo;
 }

@@ -1,16 +1,86 @@
-# React + Vite
+# Hotel Rienzbogen
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sito trilingue (italiano, tedesco, inglese) di un hotel a conduzione familiare a Valdaora, in Val Pusteria, costruito in React.
 
-Currently, two official plugins are available:
+> **Progetto da portfolio.** L'hotel, i titolari, i prezzi e i contatti sono inventati. Le richieste di disponibilità non vengono inviate a nessuno.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- TODO Alberto: aggiungere uno screenshot della Home (es. docs/screenshot-home.webp) e, alla tappa 6, il link al sito online -->
 
-## React Compiler
+## Cosa si può fare sul sito
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Cambiare lingua** in ogni pagina: testi, date, orari e prezzi si adattano a italiano, tedesco e inglese.
+- **Sfogliare le camere** in Home con un carosello, e nella pagina Camere **filtrarle per numero di ospiti**.
+- **Aprire la scheda di ogni camera** (`/rooms/:id`): galleria di foto, dotazioni, prezzi per stagione con la stagione in corso evidenziata.
+- **Richiedere disponibilità** con un form validato (date, soggiorno minimo per stagione, ospiti massimi della camera) e ricevere un preventivo indicativo.
+- **Scoprire i servizi**, la **storia della famiglia** e la pagina **Contatti** con mappa OpenStreetMap e FAQ.
 
-## Expanding the Oxlint configuration
+## Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Cosa                       | Strumento                                   |
+| -------------------------- | ------------------------------------------- |
+| Interfaccia                | React 19                                    |
+| Rotte                      | React Router 8                              |
+| Build e server di sviluppo | Vite 8                                      |
+| Lint                       | oxlint                                      |
+| Formattazione              | Prettier 3.10                               |
+| Stile                      | CSS con token (variabili CSS), mobile first |
+
+Nessuna libreria per le traduzioni o per i form: lingua, testi e validazione sono scritti a mano per imparare come funzionano.
+
+## Come è fatto
+
+- **Lingua con Context.** Un `LanguageProvider` tiene la lingua scelta; ogni componente la legge con l'hook `useLanguage()`, che restituisce anche il dizionario della lingua corrente.
+- **Testi e dati separati dai componenti.** I testi stanno in `src/data/dizionario.js`, una voce per lingua; camere, servizi, regole, stagioni e FAQ stanno negli altri file di `src/data/`. Nei componenti non c'è testo scritto a mano.
+- **Funzioni pure in `src/utils/`.** `traduci` gestisce segnaposto e plurali con `Intl.PluralRules`; `formati.js` formatta prezzi, date e orari con `Intl` nella lingua scelta; `camere.js` calcola stagione e prezzo di partenza.
+- **Rotte in inglese** dentro un `Layout` comune con `<Outlet />`: `/`, `/rooms`, `/rooms/:id`, `/services`, `/about`, `/contacts` e una pagina 404 tradotta.
+- **Accessibilità di base:** HTML semantico, testi alternativi tradotti, `aria-pressed` e `aria-expanded` sui pulsanti, contrasto verificato sulla Hero, `lang` della pagina aggiornato al cambio lingua.
+
+## Struttura
+
+```
+src/
+├── components/   componenti divisi per area (layout, home, rooms, services, contact, forms, ui)
+├── context/      LanguageContext (provider e hook useLanguage)
+├── data/         dati dell'hotel e dizionario dei testi
+├── pages/        una pagina per rotta, con il suo CSS quando serve
+├── styles/       token e stili di base
+└── utils/        funzioni pure (traduzioni, formati, camere)
+```
+
+## Avviarlo in locale
+
+Serve Node.js 20.19+ o 22.12+.
+
+```bash
+git clone https://github.com/AlbFer94/Hotel-Rienzbogen.git
+cd Hotel-Rienzbogen
+npm install
+npm run dev
+```
+
+| Comando                           | Cosa fa                                     |
+| --------------------------------- | ------------------------------------------- |
+| `npm run dev`                     | server di sviluppo                          |
+| `npm run build`                   | build di produzione in `dist/`              |
+| `npm run preview`                 | anteprima della build                       |
+| `npm run lint`                    | controllo con oxlint                        |
+| `npm run format` / `format:check` | formatta o controlla il codice con Prettier |
+
+## Tappe
+
+| Tappa                    | Contenuto                                                         | Stato    |
+| ------------------------ | ----------------------------------------------------------------- | -------- |
+| 1. Fondamenta            | Layout, rotte, dizionario e dati, Home, cambio lingua con Context | fatta    |
+| 2. Pagine                | Camere con filtro, scheda camera, Servizi, About, Contatti, 404   | fatta    |
+| 3. Form di disponibilità | Form controllato, validazione, preventivo                         | in corso |
+| 4. Mini backend          | Express con `POST /api/chat`                                      | da fare  |
+| 5. Assistente AI         | Chat che risponde solo con i dati dell'hotel                      | da fare  |
+| 6. Pubblicazione         | Sito online                                                       | da fare  |
+
+## Crediti
+
+- Foto generate con AI (Nano Banana Pro) per un hotel che non esiste.
+- Mappa © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Font DM Sans e Playfair Display e icone Material Symbols da Google Fonts.
+
+<!-- TODO Alberto: nota sincera sull'uso dell'AI nello sviluppo, con le tue parole -->

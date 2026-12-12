@@ -8,7 +8,7 @@ import { dotazioni } from '@/data/dotazioni';
 import { regole } from '@/data/regole';
 import AvailabilityForm from '@/components/forms/AvailabilityForm';
 import './RoomDetailPage.css';
-import { ottieniStagione } from '@/utils/camere';
+import { ottieniStagione, prezzoMinimoFormattato } from '@/utils/camere';
 
 function RoomDetailPage() {
   const { lingua, traduzione } = useLanguage();
@@ -29,7 +29,7 @@ function RoomDetailPage() {
     );
   }
 
-  const prezzo = formattaPrezzo(lingua, Math.min(...Object.values(camera.prezzi)));
+  const prezzo = prezzoMinimoFormattato(camera, lingua);
 
   const mmddLocale = new Date()
     .toLocaleDateString('en-US', {

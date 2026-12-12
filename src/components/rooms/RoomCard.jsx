@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 import { useLanguage } from '@/context/LanguageContext';
-import { formattaPrezzo } from '@/utils/formati';
 import { traduci } from '@/utils/traduci';
+import { prezzoMinimoFormattato } from '@/utils/camere';
 import './RoomCard.css';
 
 function RoomCard({ camera }) {
   const { lingua, traduzione } = useLanguage();
-  const prezzo = formattaPrezzo(lingua, Math.min(...Object.values(camera.prezzi)));
+  const prezzo = prezzoMinimoFormattato(camera, lingua);
 
   return (
     <article className="room-card">
