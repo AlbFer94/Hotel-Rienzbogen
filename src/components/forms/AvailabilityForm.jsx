@@ -118,6 +118,9 @@ function AvailabilityForm({ idCamera = '' }) {
     if (!formData.arrivo) {
       nuoviErrori.arrivo = 'arrivo mancante';
     }
+    if (formData.arrivo >= formData.partenza) {
+      nuoviErrori.partenza = 'errore partenza';
+    }
     if (!formData.partenza) {
       nuoviErrori.partenza = 'partenza mancante';
     }
