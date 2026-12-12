@@ -25,7 +25,7 @@ function Hero() {
         <p className="subtitle">{traduzione.home.sottotitolo}</p>
 
         <div className="actions">
-          <Link to="/contacts" className="btn-cta-secondary">
+          <Link to="/contacts#richiesta" className="btn-cta-secondary">
             {traduzione.cta.richiediDisponibilita}
           </Link>
           <Link to="/rooms" className="btn-cta">

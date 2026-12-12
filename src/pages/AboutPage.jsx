@@ -36,7 +36,7 @@ function AboutPage() {
         <Link to="/rooms" className="btn-cta">
           {traduzione.cta.scopriCamere}
         </Link>
-        <Link to="/contacts" className="btn-cta">
+        <Link to="/contacts#richiesta" className="btn-cta">
           {traduzione.cta.richiediDisponibilita}
         </Link>
       </div>

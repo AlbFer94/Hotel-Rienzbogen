@@ -38,7 +38,7 @@ function AppNavbar() {
         <NavLink to="/about" className="link" onClick={closeMenu}>
           {traduzione.nav.about}
         </NavLink>
-        <NavLink to="/contacts" className="btn-cta" onClick={closeMenu}>
+        <NavLink to="/contacts#richiesta" className="btn-cta" onClick={closeMenu}>
           {traduzione.cta.richiediDisponibilita}
         </NavLink>
       </nav>
