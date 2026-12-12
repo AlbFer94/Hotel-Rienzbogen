@@ -114,6 +114,8 @@ export const dizionario = {
       esito: {
         titolo: 'Grazie, {nome}!',
         notti: { one: '{numero} notte', other: '{numero} notti' },
+        // {prezzo} già formattato: prezzo della stagione d'arrivo × ospiti × notti
+        preventivo: 'Preventivo indicativo: {prezzo}, colazione inclusa.',
         demo: 'Sito dimostrativo: la richiesta non viene inviata davvero.',
       },
       placeholders: {
@@ -254,6 +256,7 @@ export const dizionario = {
       esito: {
         titolo: 'Danke, {nome}!',
         notti: { one: '{numero} Nacht', other: '{numero} Nächte' },
+        preventivo: 'Unverbindlicher Richtpreis: {prezzo}, Frühstück inklusive.',
         demo: 'Demo-Website: Die Anfrage wird nicht wirklich gesendet.',
       },
       placeholders: {
@@ -392,6 +395,7 @@ export const dizionario = {
       esito: {
         titolo: 'Thank you, {nome}!',
         notti: { one: '{numero} night', other: '{numero} nights' },
+        preventivo: 'Estimated price: {prezzo}, breakfast included.',
         demo: 'Demo website: your request is not actually sent.',
       },
       placeholders: {

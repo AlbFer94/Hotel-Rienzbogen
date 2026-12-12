@@ -25,20 +25,6 @@ export function formattaPrezzo(lingua, valore) {
   return new Intl.NumberFormat(lingua, opzioni).format(valore);
 }
 
-export function normalizeEmail(email) {
-  if (!email || typeof email !== 'string') {
-    return '';
-  }
-
-  /* rimuove gli spazi vuoti */
-  email = email.trim();
-
-  /* converte l'intero indirizzo in minuscolo */
-  email = email.toLowerCase();
-
-  return email;
-}
-
 export function formattaEmail(email) {
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
   const isValid = emailRegex.test(email.trim());

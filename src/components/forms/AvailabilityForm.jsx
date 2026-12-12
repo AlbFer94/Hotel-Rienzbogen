@@ -2,17 +2,15 @@ import { useLanguage } from '@/context/LanguageContext';
 import { camere } from '@/data/camere';
 import { regole } from '@/data/regole';
 import { traduci } from '@/utils/traduci';
-import { normalizeEmail } from '@/utils/formati';
-import { formattaEmail } from '@/utils/formati';
+import { formattaPrezzo, formattaEmail } from '@/utils/formati';
 import './AvailabilityForm.css';
 import { useMemo, useState } from 'react';
+import { ottieniStagione } from '@/utils/camere';
 
-// Form di richiesta disponibilità: markup e classi pronti, la logica è da scrivere.
+// Form di richiesta disponibilità, con esito e preventivo indicativo dopo l'invio.
 // idCamera: la camera preselezionata (dalla scheda /rooms/:id); vuota in Contatti.
 function AvailabilityForm({ idCamera = '' }) {
   const { lingua, traduzione } = useLanguage();
-
-  // TODO (Alberto): stato dei campi, onChange, validazione, onSubmit, esito.
 
   const formDefault = {
     nome: '',
@@ -51,6 +49,11 @@ function AvailabilityForm({ idCamera = '' }) {
         ),
       )
     : 0;
+
+  /* calcola che stagione è in vigore partendo dalla data di arrivo */
+  const qualeStagione = ottieniStagione(ultimaRichiesta?.arrivo.slice(5));
+
+  const prezzo = cameraRichiesta.prezzi[qualeStagione] * notti * Number(ultimaRichiesta?.ospiti);
 
   /* Calcola la data locale attuale in formato YYY-MM-DD */
   const dataMinima = useMemo(() => {
@@ -156,6 +159,11 @@ function AvailabilityForm({ idCamera = '' }) {
             {ultimaRichiesta?.partenza} (
             {traduci(lingua, 'richiesta.esito.notti', { numero: notti })}) ·{' '}
             {traduzione.richiesta.ospiti}: {ultimaRichiesta?.ospiti}
+          </p>
+          <p className="result-price">
+            {traduci(lingua, 'richiesta.esito.preventivo', {
+              prezzo: formattaPrezzo(lingua, prezzo),
+            })}
           </p>
           <p className="result-note">{traduzione.richiesta.esito.demo}</p>
         </div>

@@ -6,9 +6,9 @@ import { formattaPrezzo } from '@/utils/formati';
 import { useState } from 'react';
 import { dotazioni } from '@/data/dotazioni';
 import { regole } from '@/data/regole';
-import { stagioni } from '@/data/stagioni';
 import AvailabilityForm from '@/components/forms/AvailabilityForm';
 import './RoomDetailPage.css';
+import { ottieniStagione } from '@/utils/camere';
 
 function RoomDetailPage() {
   const { lingua, traduzione } = useLanguage();
@@ -37,14 +37,6 @@ function RoomDetailPage() {
       day: '2-digit',
     })
     .replace('/', '-');
-
-  function ottieniStagione() {
-    const isAlta = stagioni.alta.some(({ da, a }) =>
-      da <= a ? mmddLocale >= da && mmddLocale <= a : mmddLocale >= da || mmddLocale <= a,
-    );
-
-    return isAlta ? 'alta' : 'bassa';
-  }
 
   return (
     <section className="page-section room-detail">
@@ -106,7 +98,7 @@ function RoomDetailPage() {
       <h2 className="section-title">{traduzione.camere.prezzi}</h2>
       <div className="prices">
         {Object.entries(camera.prezzi).map(([chiave, valore]) => {
-          const isCurrent = chiave === ottieniStagione();
+          const isCurrent = chiave === ottieniStagione(mmddLocale);
           return (
             <div className={`price-col${isCurrent ? ' is-current' : ''}`} key={chiave}>
               <span>{traduzione.camere.stagioni[chiave]}</span>
