@@ -140,6 +140,8 @@ export const dizionario = {
       stagioneEstiva: 'Stagione estiva',
       notaDemo:
         "Progetto dimostrativo: l'Hotel Rienzbogen, i prezzi e le persone sono inventati. Le immagini sono generate con AI.",
+      sviluppatoDa: 'Sito sviluppato da',
+      codiceGithub: 'codice su GitHub',
     },
     chat: {
       apri: "Chatta con l'assistente",
@@ -286,6 +288,8 @@ export const dizionario = {
       stagioneEstiva: 'Sommersaison',
       notaDemo:
         'Demo-Projekt: Das Hotel Rienzbogen, die Preise und die Personen sind frei erfunden. Die Bilder wurden mit KI erstellt.',
+      sviluppatoDa: 'Website entwickelt von',
+      codiceGithub: 'Code auf GitHub',
     },
     chat: {
       apri: 'Mit dem Assistenten chatten',
@@ -430,6 +434,8 @@ export const dizionario = {
       stagioneEstiva: 'Summer season',
       notaDemo:
         'Demo project: Hotel Rienzbogen, its prices and the people mentioned are fictional. Images are AI-generated.',
+      sviluppatoDa: 'Website developed by',
+      codiceGithub: 'code on GitHub',
     },
     chat: {
       apri: 'Chat with the assistant',

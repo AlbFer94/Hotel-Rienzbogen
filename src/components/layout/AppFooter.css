@@ -71,6 +71,27 @@
   font-size: var(--text-label);
 }
 
+.app-footer .credit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-footer .credit:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.app-footer .credit-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
 @media (min-width: 768px) {
   .app-footer .grid {
     grid-template-columns: repeat(3, 1fr);

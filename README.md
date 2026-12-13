@@ -77,7 +77,7 @@ npm run dev
 | 3. Form di disponibilità | Form controllato, validazione, preventivo                         | fatta   |
 | 4. Mini backend          | Express con `POST /api/chat`                                      | da fare |
 | 5. Assistente AI         | Chat che risponde solo con i dati dell'hotel                      | da fare |
-| 6. Pubblicazione         | Sito online                                                       | da fare |
+| 6. Pubblicazione         | Sito online                                                       | fatta   |
 
 ## Crediti
 
