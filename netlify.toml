@@ -1,0 +1,16 @@
+# Configurazione di Netlify (letta a ogni deploy dalla radice del repo)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 8 richiede Node 20.19+ o 22.12+
+  NODE_VERSION = "22"
+
+# SPA: ogni URL che non corrisponde a un file reale riceve index.html,
+# così React Router può mostrare la pagina giusta (rewrite, non redirect).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
