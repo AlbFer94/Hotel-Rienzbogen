@@ -1,3 +1,2 @@
-/* src/index.css: punto d'ingresso degli stili globali */
 @import './styles/tokens.css';
 @import './styles/base.css';

@@ -1,14 +1,3 @@
-/* src/pages/RoomDetailPage.css */
-
-/* Scheda camera (/rooms/:id).
-   Struttura: .room-detail > .header (.eyebrow, .name, .facts > .meta + .price)
-              + .gallery (.main-photo, .thumbs > .thumb[aria-pressed])
-              + .description
-              + .section-title + .amenities > .amenity (.icon + etichetta)
-              + titolo prezzi + .prices > .price-col[.is-current] (span, .price, .current-badge)
-              + .back-link
-   Mobile: tutto in colonna, miniature su 4 colonne strette.
-   Da 768 px: dati affiancati sotto il nome, foto più alta, testo più grande. */
 .room-detail {
   display: flex;
   flex-direction: column;
@@ -112,7 +101,7 @@
 }
 
 .room-detail .description {
-  max-width: 65ch; /* righe leggibili anche su schermi larghi */
+  max-width: 65ch;
   line-height: 1.6;
 }
 
@@ -152,7 +141,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-sm);
-  margin-top: calc(var(--space-sm) - var(--space-lg)); /* vicino al suo titolo */
+  margin-top: calc(var(--space-sm) - var(--space-lg));
 }
 
 .room-detail .price-col {
@@ -219,7 +208,7 @@
   }
 
   .room-detail .main-photo {
-    aspect-ratio: 2 / 1; /* un po' più bassa, così le miniature restano visibili */
+    aspect-ratio: 2 / 1;
   }
 
   .room-detail .thumbs {
@@ -233,7 +222,7 @@
   .room-detail .amenities {
     grid-template-columns: repeat(2, 1fr);
     column-gap: var(--space-lg);
-    max-width: 65ch; /* stessa larghezza della descrizione */
+    max-width: 65ch;
   }
 
   .room-detail .prices {

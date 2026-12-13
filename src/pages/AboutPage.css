@@ -1,12 +1,3 @@
-/* src/pages/AboutPage.css */
-
-/* Pagina «La nostra storia» (/about): intestazione, tappe della storia, pulsanti finali.
-   Struttura: .about > .story (ol) > .step (li) > .media (.photo) + .body (SectionHeading)
-              .about > .actions (due .btn-cta)
-   Stesso schema dei servizi in evidenza (FeaturedService).
-   Mobile: foto sopra, testo sotto.
-   Da 768 px: foto e testo affiancati, con i lati che si alternano. */
-
 /* Le tappe: niente numeri automatici, l'anno sta nell'occhiello */
 .about .story {
   display: flex;

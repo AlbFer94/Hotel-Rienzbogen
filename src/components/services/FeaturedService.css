@@ -1,10 +1,3 @@
-/* src/components/services/FeaturedService.css */
-
-/* Servizio in evidenza della pagina Servizi (colazione, wellness): foto grande e testo.
-   Struttura: .featured-service > .media (.photo) + .body (.name (.icon), .description, .facts > .fact (.icon + testo))
-   Ogni .fact contiene un'etichetta (.label) e un valore: orario e costo.
-   Mobile: foto sopra, testo sotto.
-   Da 768 px: foto e testo affiancati; il secondo servizio ha la foto a destra (lati alterni). */
 .featured-service {
   display: grid;
   gap: var(--space-md);

@@ -1,11 +1,8 @@
-/* src/components/services/ServicesList.css */
-
 /* Mobile first: una colonna di voci separate da una riga (la riga è in ServiceItem) */
 .service-list {
   display: grid;
   grid-template-columns: 1fr;
   list-style: none;
-  /* spazio tra griglia e pulsante «Tutti i servizi»; sopra collassa con il margine di SectionHeading */
   margin-block: var(--space-lg);
 }
 

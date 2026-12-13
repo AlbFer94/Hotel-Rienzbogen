@@ -1,17 +1,13 @@
-/* src/components/home/Hero.css */
-
 /* Mobile first: tutta larghezza, alta almeno 580 px, testo in basso.
    min-height e non height: se il testo è più lungo (tedesco), la hero cresce invece di tagliarlo. */
 .hero {
   position: relative;
-  /* crea un contesto di sovrapposizione: gli z-index negativi restano dentro la hero */
   isolation: isolate;
   min-height: 580px;
   padding: var(--space-lg) var(--gutter);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  /* testo in basso, dove la velatura è più scura */
   justify-content: flex-end;
   color: var(--color-on-primary);
 }
@@ -24,7 +20,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* stesso ritaglio da mobile a desktop */
   object-position: 50% 55%;
 }
 
@@ -73,7 +68,6 @@
 
 .hero .actions {
   display: flex;
-  /* su schermi stretti il secondo pulsante va a capo */
   flex-wrap: wrap;
   gap: var(--space-sm);
   margin-top: var(--space-md);

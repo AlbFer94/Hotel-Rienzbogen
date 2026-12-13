@@ -1,9 +1,3 @@
-/* src/pages/RoomsPage.css */
-
-/* Filtro per numero di ospiti della pagina Camere.
-   Struttura: .room-filter > .label + .select + .count
-   Mobile: etichetta sopra, select a tutta larghezza, contatore sotto.
-   Da 768 px: tutto su una riga, contatore spinto a destra. */
 .room-filter {
   display: flex;
   flex-direction: column;
@@ -20,7 +14,7 @@
 }
 
 .room-filter .select {
-  min-height: 44px; /* area di tocco minima consigliata */
+  min-height: 44px;
   padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -37,7 +31,7 @@
 /* Contatore: stesso stile dell'occhiello delle sezioni (legno, maiuscolo).
    Resta nel DOM anche vuoto, così aria-live annuncia i cambi. */
 .room-filter .count {
-  min-height: 1lh; /* niente salto di layout quando compare il testo */
+  min-height: 1lh;
   color: var(--color-accent);
   font-size: var(--text-label);
   font-weight: 500;

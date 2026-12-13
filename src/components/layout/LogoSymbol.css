@@ -1,9 +1,6 @@
-/* src/components/layout/LogoSymbol.css */
 .logo-symbol {
   --logo-wood: var(--color-accent);
-  /* legno: arco e fiume */
   --logo-green: var(--color-primary);
-  /* verde: montagne e rametto */
   display: block;
   flex-shrink: 0;
 }

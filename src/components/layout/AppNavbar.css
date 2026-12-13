@@ -1,4 +1,3 @@
-/* src/components/layout/AppNavbar.css */
 /* --------Navbar---------------- */
 .app-navbar {
   position: sticky;
@@ -10,12 +9,10 @@
   justify-content: space-between;
   padding: var(--space-sm) var(--gutter);
 
-  /* Sfondo: --color-bg all'80% di opacità */
   background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
-  /* Ombra sotto l'header: --shadow */
   box-shadow: var(--shadow);
 }
 

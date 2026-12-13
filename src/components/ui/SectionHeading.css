@@ -1,13 +1,8 @@
-/* src/components/ui/SectionHeading.css */
-
-/* Intestazione di sezione: occhiello e titolo, introduzione facoltativa.
-   Struttura prevista: .section-heading > .heading (.eyebrow, .title) + .intro
-   Mobile: tutto in colonna. Da 768 px: .heading a sinistra, .intro a destra. */
 .section-heading {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  margin-bottom: var(--space-lg); /* lo spazio tra intestazione e contenuto è dell'intestazione */
+  margin-bottom: var(--space-lg);
 }
 
 .section-heading .heading {
@@ -32,7 +27,7 @@
 }
 
 .section-heading .intro {
-  max-width: 45ch; /* righe brevi, più facili da leggere */
+  max-width: 45ch;
   color: var(--color-text-muted);
   font-size: var(--text-small);
   line-height: 1.5;
@@ -42,7 +37,7 @@
   .section-heading {
     flex-direction: row;
     justify-content: space-between;
-    align-items: flex-end; /* l'introduzione si allinea alla base del titolo */
+    align-items: flex-end;
     gap: var(--space-lg);
   }
 }

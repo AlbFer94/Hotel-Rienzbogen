@@ -1,15 +1,3 @@
-/* src/pages/ContactsPage.css */
-
-/* Pagina Contatti (/contacts): intestazione, riquadro contatti, come arrivare.
-   Mappa e FAQ hanno i loro componenti (ContactMap, FaqList) e il loro CSS.
-   Struttura: .contacts > SectionHeading (h1)
-              .contacts > .main > .box (address) > .info (ul) > .info-item (.icon + .label + .value)
-                                + .directions (section) > .section-title (h2) + .routes (ul)
-                                                        > .route (li) > .icon + .body (.name h3, .text)
-              .contacts > .availability (form di richiesta, CSS suo)
-   Mobile: tutto in colonna.
-   Da 768 px: riquadro a sinistra, come arrivare a destra. */
-
 .contacts .main {
   display: grid;
   gap: var(--space-xl);
@@ -60,7 +48,7 @@
 /* Valore: testo semplice o link tel:/mailto: */
 .contacts .info-item .value {
   color: inherit;
-  overflow-wrap: anywhere; /* l'email non esce dal riquadro su schermi stretti */
+  overflow-wrap: anywhere;
 }
 
 .contacts .info-item a.value {

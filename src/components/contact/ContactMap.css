@@ -1,11 +1,3 @@
-/* src/components/contact/ContactMap.css */
-
-/* Mappa OpenStreetMap incorporata, centrata su Valdaora, senza segnaposto
-   (l'hotel non esiste). L'attribuzione «© OpenStreetMap» la mostra la mappa stessa.
-   Struttura: .contact-map > .frame (iframe)
-   Mobile: riquadro basso a tutta larghezza.
-   Da 768 px: più alto. */
-
 .contact-map {
   margin-top: var(--space-xl);
   overflow: hidden;
