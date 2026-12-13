@@ -7,6 +7,11 @@ import './AvailabilityForm.css';
 import { useMemo, useState } from 'react';
 import { ottieniStagione } from '@/utils/camere';
 
+function calcolaNotti(arrivo, partenza) {
+  if (!arrivo || !partenza) return 0;
+  return Math.max(0, Math.round((new Date(partenza) - new Date(arrivo)) / (1000 * 60 * 60 * 24)));
+}
+
 // Form di richiesta disponibilità, con esito e preventivo indicativo dopo l'invio.
 // idCamera: la camera preselezionata (dalla scheda /rooms/:id); vuota in Contatti.
 function AvailabilityForm({ idCamera = '' }) {
@@ -41,19 +46,18 @@ function AvailabilityForm({ idCamera = '' }) {
   const cameraRichiesta =
     camere.find(camera => camera.id === (ultimaRichiesta?.camera || idCamera)) ?? camere[0];
   const notti = ultimaRichiesta
-    ? Math.max(
-        0,
-        Math.round(
-          (new Date(ultimaRichiesta.partenza) - new Date(ultimaRichiesta.arrivo)) /
-            (1000 * 60 * 60 * 24),
-        ),
-      )
+    ? calcolaNotti(ultimaRichiesta.arrivo, ultimaRichiesta.partenza)
     : 0;
 
   /* calcola che stagione è in vigore partendo dalla data di arrivo */
-  const qualeStagione = ottieniStagione(ultimaRichiesta?.arrivo.slice(5));
+  const stagioneForm = formData.arrivo ? ottieniStagione(formData.arrivo.slice(5)) : 'bassa';
+  const minimoNotti = regole.soggiornoMinimo[stagioneForm];
 
-  const prezzo = cameraRichiesta.prezzi[qualeStagione] * notti * Number(ultimaRichiesta?.ospiti);
+  const stagioneRichiesta = ultimaRichiesta?.arrivo
+    ? ottieniStagione(ultimaRichiesta.arrivo.slice(5))
+    : 'bassa';
+  const prezzo =
+    cameraRichiesta.prezzi[stagioneRichiesta] * notti * Number(ultimaRichiesta?.ospiti);
 
   /* Calcola la data locale attuale in formato YYY-MM-DD */
   const dataMinima = useMemo(() => {
@@ -108,6 +112,7 @@ function AvailabilityForm({ idCamera = '' }) {
 
     const isValidEmail = formattaEmail(formData.email);
     const nuoviErrori = { ...errori };
+    const nottiSelezionate = calcolaNotti(formData.arrivo, formData.partenza);
 
     if (!formData.nome) {
       nuoviErrori.nome = 'errore nome';
@@ -115,14 +120,16 @@ function AvailabilityForm({ idCamera = '' }) {
     if (!isValidEmail) {
       nuoviErrori.email = 'errore email';
     }
+
     if (!formData.arrivo) {
       nuoviErrori.arrivo = 'arrivo mancante';
     }
-    if (formData.arrivo >= formData.partenza) {
-      nuoviErrori.partenza = 'errore partenza';
-    }
     if (!formData.partenza) {
       nuoviErrori.partenza = 'partenza mancante';
+    } else if (formData.arrivo && formData.partenza <= formData.arrivo) {
+      nuoviErrori.partenza = 'errore partenza';
+    } else if (formData.arrivo && nottiSelezionate < minimoNotti) {
+      nuoviErrori.partenza = 'errore minimo notti';
     }
     if (!formData.ospiti) {
       nuoviErrori.ospiti = 'ospiti mancante';
@@ -216,22 +223,16 @@ function AvailabilityForm({ idCamera = '' }) {
               <label className="label" htmlFor="richiesta-arrivo">
                 {traduzione.richiesta.arrivo}
               </label>
-              {
-                /* Con un errore: aria-invalid="true" e aria-describedby="richiesta-arrivo-errore"
-              sull'input, poi sotto
-              <p className="error" id="richiesta-arrivo-errore">…</p>
-              Stesso schema per tutti i campi. */
-                (errori.arrivo === 'errore arrivo' && (
+              {(errori.arrivo === 'errore arrivo' && (
+                <p className="error" id="richiesta-arrivo-errore">
+                  {traduzione.richiesta.errori.arrivoPassato}
+                </p>
+              )) ||
+                (errori.arrivo === 'arrivo mancante' && (
                   <p className="error" id="richiesta-arrivo-errore">
-                    {traduzione.richiesta.errori.arrivoPassato}
+                    {traduzione.richiesta.errori.obbligatorio}
                   </p>
-                )) ||
-                  (errori.arrivo === 'arrivo mancante' && (
-                    <p className="error" id="richiesta-arrivo-errore">
-                      {traduzione.richiesta.errori.obbligatorio}
-                    </p>
-                  ))
-              }
+                ))}
               <input
                 className="input"
                 id="richiesta-arrivo"
@@ -262,6 +263,13 @@ function AvailabilityForm({ idCamera = '' }) {
                 (errori.partenza === 'partenza mancante' && (
                   <p className="error" id="richiesta-partenza-errore">
                     {traduzione.richiesta.errori.obbligatorio}
+                  </p>
+                )) ||
+                (errori.partenza === 'errore minimo notti' && (
+                  <p className="error" id="richiesta-partenza-errore">
+                    {traduci(lingua, 'richiesta.errori.soggiornoMinimo', {
+                      numero: minimoNotti,
+                    })}
                   </p>
                 ))}
             </div>
