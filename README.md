@@ -4,7 +4,9 @@ Sito trilingue (italiano, tedesco, inglese) di un hotel a conduzione familiare a
 
 > **Progetto da portfolio.** L'hotel, i titolari, i prezzi e i contatti sono inventati. Le richieste di disponibilità non vengono inviate a nessuno.
 
-<!-- TODO Alberto: aggiungere uno screenshot della Home (es. docs/screenshot-home.webp) e, alla tappa 6, il link al sito online -->
+**[Apri il sito](https://hotel-rienzbogen.netlify.app/)**
+
+![Home page di Hotel Rienzbogen vista da computer e da telefono](public/og-preview.jpg)
 
 ## Cosa si può fare sul sito
 
