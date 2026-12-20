@@ -91,7 +91,10 @@ app.post('/api/chat', async (req, res) => {
   fetch(URL_API, requestConfig)
     .then(response => {
       if (!response.ok) {
-        console.log('errore durante la chiamata API');
+        console.log({
+          errore: 'errore durante la chiamata API',
+          status: response.status,
+        });
         throw new Error(CODICE_DI_ERRORE[response.status] ?? 'temporaneo');
       }
       return response.json();
