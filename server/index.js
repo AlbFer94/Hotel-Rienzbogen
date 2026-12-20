@@ -1,5 +1,6 @@
 import express from 'express';
 import { LINGUE } from '../src/data/lingue.js';
+import { componiAgentPrompt } from './prompt.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -9,6 +10,18 @@ const MAX_CARATTERI = 500;
 const MAX_MESSAGGI = 20;
 const MAX_PATH = 30;
 const RUOLI_AMMESSI = ['assistant', 'user'];
+const URL_API = 'https://openrouter.ai/api/v1/chat/completions';
+const FETCH_TIMEOUT_MS = 30 * 1000; // 30 sec.
+const CODICE_DI_ERRORE = {
+  400: 'permanente',
+  401: 'permanente',
+  402: 'permanente',
+  403: 'moderazione',
+  408: 'temporaneo',
+  429: 'temporaneo',
+  502: 'temporaneo',
+  503: 'temporaneo',
+};
 
 app.use(express.json());
 
@@ -16,7 +29,7 @@ app.get('/api/health', (_req, res) => {
   res.status(200).json({ message: 'connessione healthy' });
 });
 
-app.post('/api/chat', (req, res) => {
+app.post('/api/chat', async (req, res) => {
   const { pagina, lingua, messaggi } = req.body;
 
   if (!pagina || !lingua) {
@@ -51,10 +64,77 @@ app.post('/api/chat', (req, res) => {
   }
 
   if (messaggi[messaggi.length - 1].role !== 'user') {
-    return res.status(400).json({ errore: 'erroree ultimo messaggio, non è user' });
+    return res.status(400).json({ errore: 'errore ultimo messaggio, non è user' });
   }
 
-  return res.status(200).json({ risposta: 'risposta di prova' });
+  const datiDeiMessaggi = [
+    {
+      role: 'system',
+      content: componiAgentPrompt(lingua, pagina),
+    },
+    ...messaggi,
+  ];
+
+  const requestConfig = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+    },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    body: JSON.stringify({
+      model: process.env.OPENROUTER_MODEL,
+      messages: datiDeiMessaggi,
+    }),
+  };
+
+  fetch(URL_API, requestConfig)
+    .then(response => {
+      if (!response.ok) {
+        console.log('errore durante la chiamata API');
+        throw new Error(CODICE_DI_ERRORE[response.status] ?? 'temporaneo');
+      }
+      return response.json();
+    })
+    .then(data => {
+      if (data.error) {
+        console.log("L'API ha risposto con un errore");
+        throw new Error('temporaneo');
+      }
+
+      if (data.choices.length === 0) {
+        console.log('risposta mancante o parziale');
+        throw new Error('temporaneo');
+      }
+
+      const risposta = data.choices[0].message.content;
+
+      if (!risposta) {
+        console.log('risposta vuota o mancante');
+        throw new Error('temporaneo');
+      }
+
+      return res.status(200).json({ risposta });
+    })
+    .catch(error => {
+      console.log('richiesta fallita:', error.message);
+
+      let errorStatus;
+      let errorCode;
+
+      if (error.message === 'permanente') {
+        errorStatus = 502;
+        errorCode = 'permanente';
+      } else if (error.message === 'moderazione') {
+        errorStatus = 422;
+        errorCode = 'moderazione';
+      } else {
+        errorStatus = 503;
+        errorCode = 'temporaneo';
+      }
+
+      res.status(errorStatus).json({ errore: errorCode });
+    });
 });
 
 app.listen(PORT, errore => {
