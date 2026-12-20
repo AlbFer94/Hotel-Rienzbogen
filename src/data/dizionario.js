@@ -149,9 +149,16 @@ export const dizionario = {
       segnaposto: 'Scrivi una domanda…',
       invia: 'Invia',
       benvenuto:
-        "Ciao, sono l'assistente dell'Hotel Rienzbogen. Posso rispondere a domande su camere, prezzi, servizi, orari e su come arrivare. Cosa vorreste sapere?",
+        "Buongiorno, sono l'assistente dell'Hotel Rienzbogen. Posso rispondere a domande su camere, prezzi, servizi, orari e su come arrivare. Cosa desidera sapere?",
       errore:
-        'Scusate, non ho capito la domanda. Provate a riformularla, per esempio: «Quanto costa una camera?» o «A che ora è il check-in?». Per richieste particolari scrivete alla reception.',
+        'Mi scusi, non ho capito la domanda. Provi a riformularla, per esempio: «Quanto costa una camera?» o «A che ora è il check-in?». Per richieste particolari scriva alla reception.',
+      errori: {
+        temporaneo: 'Al momento non riesco a rispondere. Riprovi tra qualche istante.',
+        permanente:
+          "L'assistente non è disponibile in questo momento. Per informazioni scriva alla reception o usi il modulo di richiesta nella pagina Contatti.",
+        moderazione:
+          "Non posso rispondere a questo messaggio. Provi a riformulare la domanda sull'hotel.",
+      },
     },
   },
 
@@ -300,6 +307,14 @@ export const dizionario = {
         'Grüß Gott, ich bin der digitale Assistent des Hotel Rienzbogen. Ich beantworte gerne Ihre Fragen zu Zimmern, Preisen, Leistungen, Zeiten und Anreise. Was möchten Sie wissen?',
       errore:
         'Entschuldigung, das habe ich leider nicht verstanden. Formulieren Sie Ihre Frage bitte anders, zum Beispiel: „Was kostet ein Zimmer?“ oder „Wann ist Check-in?“. Für besondere Anliegen schreiben Sie bitte der Rezeption.',
+      errori: {
+        temporaneo:
+          'Im Moment kann ich leider nicht antworten. Bitte versuchen Sie es gleich noch einmal.',
+        permanente:
+          'Der Assistent ist derzeit nicht verfügbar. Für Auskünfte schreiben Sie bitte der Rezeption oder nutzen Sie das Anfrageformular auf der Kontaktseite.',
+        moderazione:
+          'Auf diese Nachricht kann ich leider nicht antworten. Bitte formulieren Sie Ihre Frage zum Hotel anders.',
+      },
     },
   },
 
@@ -446,6 +461,13 @@ export const dizionario = {
         "Hello, I'm the Hotel Rienzbogen assistant. I can answer questions about rooms, prices, services, opening times and how to get here. What would you like to know?",
       errore:
         'Sorry, I didn\'t understand the question. Try rephrasing it, for example: "How much is a room?" or "What time is check-in?". For special requests, please write to reception.',
+      errori: {
+        temporaneo: "I can't answer right now. Please try again in a moment.",
+        permanente:
+          'The assistant is currently unavailable. For information, please write to reception or use the request form on the Contacts page.',
+        moderazione:
+          "I can't reply to that message. Please try rephrasing your question about the hotel.",
+      },
     },
   },
 };
