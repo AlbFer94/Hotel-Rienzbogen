@@ -12,6 +12,8 @@ const MAX_PATH = 30;
 const RUOLI_AMMESSI = ['assistant', 'user'];
 const URL_API = 'https://openrouter.ai/api/v1/chat/completions';
 const FETCH_TIMEOUT_MS = 30 * 1000; // 30 sec.
+const MAX_TOKENS_DISPONIBILI = 1000;
+const MODELS = process.env.OPENROUTER_MODELS.split(',').map(s => s.trim());
 const CODICE_DI_ERRORE = {
   400: 'permanente',
   401: 'permanente',
@@ -83,8 +85,10 @@ app.post('/api/chat', async (req, res) => {
     },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     body: JSON.stringify({
-      model: process.env.OPENROUTER_MODEL,
+      models: MODELS,
       messages: datiDeiMessaggi,
+      max_tokens: MAX_TOKENS_DISPONIBILI,
+      reasoning: { effort: 'low' },
     }),
   };
 
@@ -112,10 +116,14 @@ app.post('/api/chat', async (req, res) => {
 
       const risposta = data.choices[0].message.content;
 
+      console.log(data.choices[0].finish_reason);
+
       if (!risposta) {
         console.log('risposta vuota o mancante');
         throw new Error('temporaneo');
       }
+
+      console.log(data.model, data.usage);
 
       return res.status(200).json({ risposta });
     })
