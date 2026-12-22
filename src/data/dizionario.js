@@ -158,6 +158,8 @@ export const dizionario = {
           "L'assistente non è disponibile in questo momento. Per informazioni scriva alla reception o usi il modulo di richiesta nella pagina Contatti.",
         moderazione:
           "Non posso rispondere a questo messaggio. Provi a riformulare la domanda sull'hotel.",
+        limite:
+          'Ha fatto molte domande in poco tempo. Riprovi tra qualche minuto oppure usi il modulo di richiesta nella pagina Contatti.',
       },
     },
   },
@@ -314,6 +316,8 @@ export const dizionario = {
           'Der Assistent ist derzeit nicht verfügbar. Für Auskünfte schreiben Sie bitte der Rezeption oder nutzen Sie das Anfrageformular auf der Kontaktseite.',
         moderazione:
           'Auf diese Nachricht kann ich leider nicht antworten. Bitte formulieren Sie Ihre Frage zum Hotel anders.',
+        limite:
+          'Sie haben in kurzer Zeit viele Fragen gestellt. Bitte versuchen Sie es in einigen Minuten erneut oder nutzen Sie das Anfrageformular auf der Kontaktseite.',
       },
     },
   },
@@ -467,6 +471,8 @@ export const dizionario = {
           'The assistant is currently unavailable. For information, please write to reception or use the request form on the Contacts page.',
         moderazione:
           "I can't reply to that message. Please try rephrasing your question about the hotel.",
+        limite:
+          "You've asked a lot of questions in a short time. Please try again in a few minutes or use the request form on the Contacts page.",
       },
     },
   },
