@@ -1,4 +1,5 @@
 import express from 'express';
+import { limitatore } from './middlewares/limiti-express.js';
 import { LINGUE } from '../src/data/lingue.js';
 import { componiAgentPrompt } from './prompt.js';
 
@@ -13,6 +14,7 @@ const RUOLI_AMMESSI = ['assistant', 'user'];
 const URL_API = 'https://openrouter.ai/api/v1/chat/completions';
 const FETCH_TIMEOUT_MS = 30 * 1000; // 30 sec.
 const MAX_TOKENS_DISPONIBILI = 1000;
+const MAX_TOKENS_REASONING = 300;
 const MODELS = process.env.OPENROUTER_MODELS.split(',').map(s => s.trim());
 const CODICE_DI_ERRORE = {
   400: 'permanente',
@@ -25,13 +27,13 @@ const CODICE_DI_ERRORE = {
   503: 'temporaneo',
 };
 
-app.use(express.json());
+app.use(express.json({ limit: '20kb' }));
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({ message: 'connessione healthy' });
 });
 
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat', limitatore, async (req, res) => {
   const { pagina, lingua, messaggi } = req.body;
 
   if (!pagina || !lingua) {
@@ -88,7 +90,7 @@ app.post('/api/chat', async (req, res) => {
       models: MODELS,
       messages: datiDeiMessaggi,
       max_tokens: MAX_TOKENS_DISPONIBILI,
-      reasoning: { effort: 'low' },
+      reasoning: { max_tokens: MAX_TOKENS_REASONING },
     }),
   };
 
@@ -146,6 +148,22 @@ app.post('/api/chat', async (req, res) => {
 
       res.status(errorStatus).json({ errore: errorCode });
     });
+});
+
+app.use((err, _req, res, _next) => {
+  //log per il debug in console
+
+  console.error('Errore intercettato:', {
+    status: err.status,
+    type: err.type,
+    message: err.message,
+  });
+
+  //recupero lo status dell'errore che viene intercettato
+  const status = err.status || err.statusCode || 500;
+
+  //risposta in json per il frontend
+  res.status(status).json({ errore: 'permanente' });
 });
 
 app.listen(PORT, errore => {
