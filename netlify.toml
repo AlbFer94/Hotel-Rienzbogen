@@ -1,12 +1,17 @@
 # Configurazione di Netlify (letta a ogni deploy dalla radice del repo)
 
 [build]
-  command = "npm run build"
+  # Il secondo comando installa i pacchetti di server/, usati dalla function
+  command = "npm run build && npm ci --prefix server"
   publish = "dist"
 
 [build.environment]
   # Vite 8 richiede Node 20.19+ o 22.12+
   NODE_VERSION = "22"
+
+# Backend: ogni file di questa cartella diventa una function (api.js risponde a /api/*)
+[functions]
+  directory = "server/functions"
 
 # SPA: ogni URL che non corrisponde a un file reale riceve index.html,
 # così React Router può mostrare la pagina giusta (rewrite, non redirect).
