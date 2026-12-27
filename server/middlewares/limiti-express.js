@@ -1,6 +1,12 @@
-import { rateLimit } from 'express-rate-limit';
+import { ipKeyGenerator, rateLimit } from 'express-rate-limit';
 
 const errore = 'limite';
+
+function ottieniIpVisitatore(req) {
+  const ip = req.get('x-nf-client-connection-ip') ?? req.ip;
+
+  return ipKeyGenerator(ip);
+}
 
 const limiteAlMinuto = rateLimit({
   windowMs: 1 * 60 * 1000, //1 minuto
@@ -8,6 +14,7 @@ const limiteAlMinuto = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { errore },
+  keyGenerator: ottieniIpVisitatore,
 });
 
 const limiteOrario = rateLimit({
@@ -16,6 +23,7 @@ const limiteOrario = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { errore },
+  keyGenerator: ottieniIpVisitatore,
 });
 
 export const limitatore = [limiteAlMinuto, limiteOrario];
