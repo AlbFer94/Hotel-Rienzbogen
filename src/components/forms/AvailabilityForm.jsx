@@ -83,6 +83,10 @@ function AvailabilityForm({ idCamera = '' }) {
 
     oggettoAggiornato[nomeCampo] = nuovoValore;
 
+    if (nomeCampo === 'camera') {
+      oggettoAggiornato.ospiti = formDefault.ospiti;
+    }
+
     if (nomeCampo === 'arrivo' && nuovoValore < dataMinima) {
       nuoviErrori.arrivo = 'errore arrivo';
     }
