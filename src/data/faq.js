@@ -10,7 +10,7 @@ export const faq = [
     },
     risposta: {
       it: "Le tariffe vanno da 79 € a 165 € a persona a notte, colazione inclusa, in base a camera e stagione. La Doppia Cirmolo costa 79 € in bassa stagione e 119 € in alta. La mezza pensione costa 35 € in più a persona; l'imposta di soggiorno non è inclusa.",
-      de: 'Die Preise liegen je nach Zimmer und Saison zwischen 79 € und 165 € pro Person und Nacht, inklusive Frühstück. Das Doppelzimmer Zirbe kostet in der Nebensaison 79 € und in der Hauptsaison 119 €. Halbpension kostet 35 € pro Person zusätzlich; die Ortstaxe ist nicht inbegriffen.',
+      de: 'Die Preise liegen je nach Zimmer und Saison zwischen 79 € und 165 € pro Person und Nacht, inklusive Frühstück. Das Doppelzimmer Zirbe kostet in der Nebensaison 79 € und in der Hochsaison 119 €. Halbpension kostet 35 € pro Person zusätzlich; die Ortstaxe ist nicht inbegriffen.',
       en: 'Rates range from €79 to €165 per person per night, breakfast included, depending on the room and season. The Swiss Pine Double Room costs €79 in low season and €119 in high season. Half board is €35 extra per person; the tourist tax is not included.',
     },
   },
@@ -191,9 +191,9 @@ export const faq = [
       en: 'How can I book and pay?',
     },
     risposta: {
-      it: 'Potete prenotare dal sito, per email o per telefono. Alla conferma chiediamo una caparra del 30%; il saldo si paga in hotel con carta di credito, bancomat o contanti. In alta stagione il soggiorno minimo è di 3 notti, negli altri periodi di 2.',
-      de: 'Sie können über die Website, per E-Mail oder telefonisch buchen. Bei der Bestätigung bitten wir um eine Anzahlung von 30 %; den Restbetrag zahlen Sie im Hotel mit Kreditkarte, Bankomatkarte oder bar. In der Hauptsaison beträgt der Mindestaufenthalt 3 Nächte, sonst 2.',
-      en: 'You can book through the website, by email or by phone. We ask for a 30% deposit on confirmation; the balance is paid at the hotel by credit card, debit card or cash. The minimum stay is 3 nights in high season and 2 nights at other times.',
+      it: 'Potete inviare una richiesta dal sito oppure prenotare per email o per telefono. Alla conferma chiediamo una caparra del 30%; il saldo si paga in hotel con carta di credito, bancomat o contanti. In alta stagione il soggiorno minimo è di 3 notti, negli altri periodi di 2.',
+      de: 'Sie können über die Website eine Anfrage senden oder per E-Mail oder telefonisch buchen. Bei der Bestätigung bitten wir um eine Anzahlung von 30 %; den Restbetrag zahlen Sie im Hotel mit Kreditkarte, Bankomatkarte oder bar. In der Hochsaison beträgt der Mindestaufenthalt 3 Nächte, sonst 2.',
+      en: 'You can send a request through the website, or book by email or by phone. We ask for a 30% deposit on confirmation; the balance is paid at the hotel by credit card, debit card or cash. The minimum stay is 3 nights in high season and 2 nights at other times.',
     },
   },
 ];
