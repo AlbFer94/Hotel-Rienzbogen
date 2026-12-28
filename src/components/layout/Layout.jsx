@@ -10,7 +10,7 @@ function Layout() {
   useEffect(() => {
     if (hash) {
       /* metodo del DOM per cercare l'elemento che serve con hash (es. #richiesta) */
-      const elemento = document.querySelector(hash);
+      const elemento = document.getElementById(hash.slice(1));
 
       if (elemento) {
         /* porta l'elemento in vista nella pagina */
