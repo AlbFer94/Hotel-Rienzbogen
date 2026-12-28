@@ -59,7 +59,7 @@ app.post('/api/chat', limitatore, async (req, res) => {
     element =>
       RUOLI_AMMESSI.includes(element.role) &&
       typeof element.content === 'string' &&
-      element.content.length <= MAX_CARATTERI,
+      (element.role !== 'user' || element.content.length <= MAX_CARATTERI),
   );
 
   if (!isValidMessage) {
