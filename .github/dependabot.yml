@@ -12,3 +12,16 @@ updates:
         dependency-type: 'development'
     # Limita il numero massimo di PR aperte contemporaneamente
     open-pull-requests-limit: 5
+
+  # Backend: server/ ha il suo package.json, quindi va controllato a parte
+  - package-ecosystem: 'npm'
+    directory: '/server'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+    # Tutti gli aggiornamenti del server in un'unica PR
+    groups:
+      server-dependencies:
+        patterns:
+          - '*'
+    open-pull-requests-limit: 5
