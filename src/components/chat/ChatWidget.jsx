@@ -27,9 +27,11 @@ function ChatWidget() {
     ];
 
     const rispostaFinta = { role: 'assistant', content: 'Questa è una risposta di prova' };
-    nuovoArray.push(rispostaFinta);
 
     setMessaggi(nuovoArray);
+    setTimeout(() => {
+      setMessaggi([...nuovoArray, rispostaFinta]);
+    }, 2000);
   }
 
   return (
