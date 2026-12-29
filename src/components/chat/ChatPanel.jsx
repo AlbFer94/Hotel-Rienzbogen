@@ -1,10 +1,21 @@
 import './ChatPanel.css';
 import { useLanguage } from '@/context/LanguageContext';
 import ChatMessage from './ChatMessage';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
-function ChatPanel({ onClose, messaggi, onSend }) {
+function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
   const { traduzione } = useLanguage();
+  const messaggiRef = useRef(null);
+
+  useEffect(() => {
+    const lista = messaggiRef.current;
+    if (lista) {
+      lista.scrollTo({
+        top: lista.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
+  }, [messaggi, inAttesa]);
 
   const messaggiVisibili = [{ content: traduzione.chat.benvenuto, role: 'assistant' }, ...messaggi];
   const [testo, setTesto] = useState('');
@@ -20,7 +31,7 @@ function ChatPanel({ onClose, messaggi, onSend }) {
 
     const inputText = testo.trim();
 
-    if (inputText === '') {
+    if (inputText === '' || inAttesa) {
       return;
     }
 
@@ -38,12 +49,17 @@ function ChatPanel({ onClose, messaggi, onSend }) {
           close
         </span>
       </button>
-      <ul className="messages">
+      <ul className="messages" ref={messaggiRef}>
         {messaggiVisibili.map((element, index) => (
           <li key={index}>
             <ChatMessage messaggio={element} />
           </li>
         ))}
+        {inAttesa && (
+          <li>
+            <ChatMessage messaggio={{ role: 'assistant', content: '...' }} />
+          </li>
+        )}
       </ul>
       <form className="form" onSubmit={handleSubmit}>
         <input
@@ -56,7 +72,7 @@ function ChatPanel({ onClose, messaggi, onSend }) {
           value={testo}
           onChange={handleChange}
         />
-        <button className="btn-cta" type="submit">
+        <button className="btn-cta" type="submit" disabled={inAttesa}>
           {traduzione.chat.invia}
         </button>
       </form>

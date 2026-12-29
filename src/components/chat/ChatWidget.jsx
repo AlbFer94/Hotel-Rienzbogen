@@ -11,6 +11,7 @@ function ChatWidget() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [messaggi, setMessaggi] = useState([]);
+  const [isWriting, setIsWriting] = useState(false);
 
   function toggle() {
     setIsOpen(!isOpen);
@@ -48,6 +49,8 @@ function ChatWidget() {
       body: JSON.stringify(datiPerApi),
     };
 
+    setIsWriting(true);
+
     fetch(apiUrl, requestConfig)
       .then(response => {
         if (!response.ok) {
@@ -63,12 +66,22 @@ function ChatWidget() {
 
         setMessaggi([...cronologia, nuovoMessaggio]);
       })
-      .catch(error => console.log('Richiesta fallita:', error.message));
+      .catch(error => console.log('Richiesta fallita:', error.message))
+      .finally(() => {
+        setIsWriting(false);
+      });
   }
 
   return (
     <div className="chat-widget">
-      {isOpen && <ChatPanel onClose={closeChat} messaggi={messaggi} onSend={addMessage} />}
+      {isOpen && (
+        <ChatPanel
+          onClose={closeChat}
+          messaggi={messaggi}
+          onSend={addMessage}
+          inAttesa={isWriting}
+        />
+      )}
       <button
         type="button"
         onClick={toggle}
