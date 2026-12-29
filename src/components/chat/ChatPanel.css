@@ -2,7 +2,7 @@
 .chat-panel {
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   width: calc(100vw - 2 * var(--space-md));
   max-width: 24rem;
   height: min(34rem, calc(100svh - 10rem));
@@ -60,10 +60,22 @@
 
 .chat-panel .form {
   grid-column: 1 / -1;
+  grid-row: 4;
   display: flex;
   gap: var(--space-sm);
   padding: var(--space-sm) var(--space-md) var(--space-md);
   border-top: 1px solid var(--color-border);
+}
+
+/* Avviso d'errore tra la conversazione e il form */
+.chat-panel .error {
+  grid-column: 1 / -1;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 1px solid var(--color-error);
+  background-color: var(--color-surface-strong);
+  color: var(--color-error);
+  font-size: var(--text-small);
+  line-height: 1.4;
 }
 
 /* 16px nel campo: sotto questa misura iOS ingrandisce la pagina al tocco */

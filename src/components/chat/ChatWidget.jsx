@@ -12,6 +12,7 @@ function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messaggi, setMessaggi] = useState([]);
   const [isWriting, setIsWriting] = useState(false);
+  const [errore, setErrore] = useState(null);
 
   function toggle() {
     setIsOpen(!isOpen);
@@ -50,11 +51,17 @@ function ChatWidget() {
     };
 
     setIsWriting(true);
+    setErrore(null);
 
     fetch(apiUrl, requestConfig)
       .then(response => {
         if (!response.ok) {
-          throw new Error(`Errore del server:${response.status}`);
+          if (response.status === 429) {
+            throw new Error('limite');
+          }
+          return response.json().then(data => {
+            throw new Error(data.errore);
+          });
         }
         return response.json();
       })
@@ -66,7 +73,23 @@ function ChatWidget() {
 
         setMessaggi([...cronologia, nuovoMessaggio]);
       })
-      .catch(error => console.log('Richiesta fallita:', error.message))
+      .catch(error => {
+        console.log('Richiesta fallita:', error.message);
+
+        let errorCode;
+
+        if (error.message === 'permanente') {
+          errorCode = 'permanente';
+        } else if (error.message === 'moderazione') {
+          errorCode = 'moderazione';
+        } else if (error.message === 'limite') {
+          errorCode = 'limite';
+        } else {
+          errorCode = 'temporaneo';
+        }
+
+        setErrore(errorCode);
+      })
       .finally(() => {
         setIsWriting(false);
       });
@@ -80,6 +103,7 @@ function ChatWidget() {
           messaggi={messaggi}
           onSend={addMessage}
           inAttesa={isWriting}
+          codiceErrore={errore}
         />
       )}
       <button

@@ -4,7 +4,7 @@ import ChatMessage from './ChatMessage';
 import TypingBubble from './TypingBubble';
 import { useState, useRef, useEffect } from 'react';
 
-function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
+function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
   const { traduzione } = useLanguage();
   const messaggiRef = useRef(null);
 
@@ -16,7 +16,7 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
         behavior: 'smooth',
       });
     }
-  }, [messaggi, inAttesa]);
+  }, [messaggi, inAttesa, codiceErrore]);
 
   const messaggiVisibili = [{ content: traduzione.chat.benvenuto, role: 'assistant' }, ...messaggi];
   const [testo, setTesto] = useState('');
@@ -62,6 +62,11 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
           </li>
         )}
       </ul>
+      {codiceErrore && (
+        <p className="error" role="alert">
+          {traduzione.chat.errori[codiceErrore]}
+        </p>
+      )}
       <form className="form" onSubmit={handleSubmit}>
         <input
           aria-label={traduzione.chat.segnaposto}
