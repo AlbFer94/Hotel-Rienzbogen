@@ -7,6 +7,17 @@ function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const { traduzione } = useLanguage();
 
+  const messaggi = [
+    {
+      content: 'Ciao come va?',
+      role: 'assistant',
+    },
+    {
+      content: 'Tutto bene e tu?',
+      role: 'user',
+    },
+  ];
+
   function toggle() {
     setIsOpen(!isOpen);
   }
@@ -17,7 +28,7 @@ function ChatWidget() {
 
   return (
     <div className="chat-widget">
-      {isOpen && <ChatPanel onClose={closeChat} />}
+      {isOpen && <ChatPanel onClose={closeChat} messaggi={messaggi} />}
       <button
         type="button"
         onClick={toggle}

@@ -1,8 +1,11 @@
 import './ChatPanel.css';
 import { useLanguage } from '@/context/LanguageContext';
+import ChatMessage from './ChatMessage';
 
-function ChatPanel({ onClose }) {
+function ChatPanel({ onClose, messaggi }) {
   const { traduzione } = useLanguage();
+
+  const messaggiVisibili = [{ content: traduzione.chat.benvenuto, role: 'assistant' }, ...messaggi];
 
   return (
     <section className="chat-panel" aria-labelledby="chat-title">
@@ -14,6 +17,13 @@ function ChatPanel({ onClose }) {
           close
         </span>
       </button>
+      <ul>
+        {messaggiVisibili.map((element, index) => (
+          <li key={index}>
+            <ChatMessage messaggio={element} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
