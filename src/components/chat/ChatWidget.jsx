@@ -1,10 +1,13 @@
 import './ChatWidget.css';
 import { useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { useLocation } from 'react-router';
 import ChatPanel from './ChatPanel';
 
 function ChatWidget() {
-  const { traduzione } = useLanguage();
+  const { traduzione, lingua } = useLanguage();
+  const { pathname } = useLocation();
+  const apiUrl = '/api/chat';
 
   const [isOpen, setIsOpen] = useState(false);
   const [messaggi, setMessaggi] = useState([]);
@@ -26,12 +29,41 @@ function ChatWidget() {
       },
     ];
 
-    const rispostaFinta = { role: 'assistant', content: 'Questa è una risposta di prova' };
-
     setMessaggi(nuovoArray);
-    setTimeout(() => {
-      setMessaggi([...nuovoArray, rispostaFinta]);
-    }, 2000);
+    ottieniRisposta(nuovoArray);
+  }
+
+  function ottieniRisposta(cronologia) {
+    const datiPerApi = {
+      lingua,
+      pagina: pathname,
+      messaggi: cronologia,
+    };
+
+    const requestConfig = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(datiPerApi),
+    };
+
+    fetch(apiUrl, requestConfig)
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Errore del server:${response.status}`);
+        }
+        return response.json();
+      })
+      .then(data => {
+        const nuovoMessaggio = {
+          role: 'assistant',
+          content: data.risposta,
+        };
+
+        setMessaggi([...cronologia, nuovoMessaggio]);
+      })
+      .catch(error => console.log('Richiesta fallita:', error.message));
   }
 
   return (
