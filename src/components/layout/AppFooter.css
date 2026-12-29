@@ -3,7 +3,8 @@
   background-color: var(--color-surface);
   border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
   color: var(--color-text);
-  padding: var(--space-xl) 0 var(--space-lg);
+  /* in fondo resta lo spazio per il pulsante fisso della chat */
+  padding: var(--space-xl) 0 calc(var(--space-lg) + 4rem);
 }
 
 .app-footer .container {

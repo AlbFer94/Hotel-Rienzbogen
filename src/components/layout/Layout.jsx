@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router';
 import AppNavbar from './AppNavbar';
 import AppFooter from './AppFooter';
+import ChatWidget from '../chat/ChatWidget';
 import { useEffect } from 'react';
 
 function Layout() {
@@ -29,6 +30,7 @@ function Layout() {
         <Outlet />
       </main>
       <AppFooter />
+      <ChatWidget />
     </>
   );
 }
