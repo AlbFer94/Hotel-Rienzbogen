@@ -15,6 +15,7 @@ Sito trilingue (italiano, tedesco, inglese) di un hotel a conduzione familiare a
 - **Aprire la scheda di ogni camera** (`/rooms/:id`): galleria di foto, dotazioni, prezzi per stagione con la stagione in corso evidenziata.
 - **Richiedere disponibilità** con un form validato (date, soggiorno minimo per stagione, ospiti massimi della camera) e ricevere un preventivo indicativo.
 - **Scoprire i servizi**, la **storia della famiglia** e la pagina **Contatti** con mappa OpenStreetMap e FAQ.
+- **Chiedere all'assistente** da ogni pagina: una chat risponde in italiano, tedesco o inglese su camere, prezzi, servizi e regole dell'hotel. Non prenota: per quello rimanda al form.
 
 ## Stack
 
@@ -39,6 +40,7 @@ Nessuna libreria per le traduzioni o per i form: lingua, testi e validazione son
 - **Rotte in inglese** dentro un `Layout` comune con `<Outlet />`: `/`, `/rooms`, `/rooms/:id`, `/services`, `/about`, `/contacts` e una pagina 404 tradotta.
 - **Accessibilità di base:** HTML semantico, testi alternativi tradotti, `aria-pressed` e `aria-expanded` sui pulsanti, contrasto verificato sulla Hero, `lang` della pagina aggiornato al cambio lingua.
 - **Backend in `server/`.** `POST /api/chat` controlla la richiesta, aggiunge le istruzioni e i dati dell'hotel e chiama un modello AI tramite OpenRouter. La chiave resta sul server, le richieste sono limitate per visitatore e, se un modello non risponde, si passa al successivo. La stessa app Express gira in locale e su Netlify.
+- **Chat senza librerie.** `ChatWidget` tiene la conversazione nello stato e la conserva da una pagina all'altra; al server vanno solo gli ultimi 19 messaggi. Gli errori arrivano come codici e il testo si legge dal dizionario, nella lingua scelta.
 
 ## Struttura
 
@@ -90,14 +92,14 @@ Il server risponde su `http://localhost:3001` e Vite gli inoltra le chiamate a `
 
 ## Tappe
 
-| Tappa                    | Contenuto                                                              | Stato   |
-| ------------------------ | ---------------------------------------------------------------------- | ------- |
-| 1. Fondamenta            | Layout, rotte, dizionario e dati, Home, cambio lingua con Context      | fatta   |
-| 2. Pagine                | Camere con filtro, scheda camera, Servizi, About, Contatti, 404        | fatta   |
-| 3. Form di disponibilità | Form controllato, validazione, preventivo                              | fatta   |
-| 4. Mini backend          | Express con `POST /api/chat`, limiti per visitatore, Netlify Functions | fatta   |
-| 5. Assistente AI         | Chat che risponde solo con i dati dell'hotel                           | da fare |
-| 6. Pubblicazione         | Sito online                                                            | fatta   |
+| Tappa                    | Contenuto                                                              | Stato |
+| ------------------------ | ---------------------------------------------------------------------- | ----- |
+| 1. Fondamenta            | Layout, rotte, dizionario e dati, Home, cambio lingua con Context      | fatta |
+| 2. Pagine                | Camere con filtro, scheda camera, Servizi, About, Contatti, 404        | fatta |
+| 3. Form di disponibilità | Form controllato, validazione, preventivo                              | fatta |
+| 4. Mini backend          | Express con `POST /api/chat`, limiti per visitatore, Netlify Functions | fatta |
+| 5. Assistente AI         | Chat che risponde solo con i dati dell'hotel                           | fatta |
+| 6. Pubblicazione         | Sito online                                                            | fatta |
 
 ## Crediti
 
