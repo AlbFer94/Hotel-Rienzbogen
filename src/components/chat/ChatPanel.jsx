@@ -1,6 +1,7 @@
 import './ChatPanel.css';
 import { useLanguage } from '@/context/LanguageContext';
 import ChatMessage from './ChatMessage';
+import TypingBubble from './TypingBubble';
 import { useState, useRef, useEffect } from 'react';
 
 function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
@@ -57,7 +58,7 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa }) {
         ))}
         {inAttesa && (
           <li>
-            <ChatMessage messaggio={{ role: 'assistant', content: '...' }} />
+            <TypingBubble />
           </li>
         )}
       </ul>

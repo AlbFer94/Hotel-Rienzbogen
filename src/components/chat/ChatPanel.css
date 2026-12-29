@@ -83,3 +83,13 @@
   outline: 2px solid var(--color-primary-2);
   outline-offset: 1px;
 }
+
+/* Invio bloccato mentre si aspetta la risposta */
+.chat-panel .btn-cta:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.chat-panel .btn-cta:disabled:hover {
+  background-color: var(--color-primary-2);
+}
