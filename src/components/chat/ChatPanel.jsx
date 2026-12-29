@@ -38,14 +38,14 @@ function ChatPanel({ onClose, messaggi, onSend }) {
           close
         </span>
       </button>
-      <ul>
+      <ul className="messages">
         {messaggiVisibili.map((element, index) => (
           <li key={index}>
             <ChatMessage messaggio={element} />
           </li>
         ))}
       </ul>
-      <form onSubmit={handleSubmit}>
+      <form className="form" onSubmit={handleSubmit}>
         <input
           aria-label={traduzione.chat.segnaposto}
           className="input"
@@ -56,7 +56,9 @@ function ChatPanel({ onClose, messaggi, onSend }) {
           value={testo}
           onChange={handleChange}
         />
-        <button type="submit">{traduzione.chat.invia}</button>
+        <button className="btn-cta" type="submit">
+          {traduzione.chat.invia}
+        </button>
       </form>
     </section>
   );

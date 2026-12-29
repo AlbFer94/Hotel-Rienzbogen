@@ -1,0 +1,25 @@
+/* Bolla: assistente a sinistra, ospite a destra */
+.chat-message {
+  width: fit-content;
+  max-width: 85%;
+  padding: var(--space-sm) 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.chat-message.assistant {
+  background-color: var(--color-surface-strong);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: 0;
+}
+
+.chat-message.user {
+  margin-left: auto;
+  background-color: var(--color-primary-2);
+  color: var(--color-on-primary);
+  border-bottom-right-radius: 0;
+}

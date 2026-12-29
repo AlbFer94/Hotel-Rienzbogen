@@ -7,16 +7,7 @@ function ChatWidget() {
   const { traduzione } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [messaggi, setMessaggi] = useState([
-    {
-      content: 'Ciao come va?',
-      role: 'assistant',
-    },
-    {
-      content: 'Tutto bene e tu?',
-      role: 'user',
-    },
-  ]);
+  const [messaggi, setMessaggi] = useState([]);
 
   function toggle() {
     setIsOpen(!isOpen);
@@ -34,6 +25,9 @@ function ChatWidget() {
         content: text,
       },
     ];
+
+    const rispostaFinta = { role: 'assistant', content: 'Questa è una risposta di prova' };
+    nuovoArray.push(rispostaFinta);
 
     setMessaggi(nuovoArray);
   }

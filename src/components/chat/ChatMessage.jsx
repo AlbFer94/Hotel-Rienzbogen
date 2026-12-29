@@ -1,3 +1,5 @@
+import './ChatMessage.css';
+
 function ChatMessage({ messaggio }) {
   return (
     <div className={`chat-message ${messaggio.role}`}>
