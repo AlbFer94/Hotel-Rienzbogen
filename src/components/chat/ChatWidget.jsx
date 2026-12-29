@@ -4,10 +4,10 @@ import { useLanguage } from '@/context/LanguageContext';
 import ChatPanel from './ChatPanel';
 
 function ChatWidget() {
-  const [isOpen, setIsOpen] = useState(false);
   const { traduzione } = useLanguage();
 
-  const messaggi = [
+  const [isOpen, setIsOpen] = useState(false);
+  const [messaggi, setMessaggi] = useState([
     {
       content: 'Ciao come va?',
       role: 'assistant',
@@ -16,7 +16,7 @@ function ChatWidget() {
       content: 'Tutto bene e tu?',
       role: 'user',
     },
-  ];
+  ]);
 
   function toggle() {
     setIsOpen(!isOpen);
@@ -26,9 +26,21 @@ function ChatWidget() {
     setIsOpen(false);
   }
 
+  function addMessage(text) {
+    const nuovoArray = [
+      ...messaggi,
+      {
+        role: 'user',
+        content: text,
+      },
+    ];
+
+    setMessaggi(nuovoArray);
+  }
+
   return (
     <div className="chat-widget">
-      {isOpen && <ChatPanel onClose={closeChat} messaggi={messaggi} />}
+      {isOpen && <ChatPanel onClose={closeChat} messaggi={messaggi} onSend={addMessage} />}
       <button
         type="button"
         onClick={toggle}
