@@ -1,5 +1,5 @@
 import './ChatWidget.css';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLocation } from 'react-router';
 import ChatPanel from './ChatPanel';
@@ -8,6 +8,12 @@ function ChatWidget() {
   const { traduzione, lingua } = useLanguage();
   const { pathname } = useLocation();
   const apiUrl = '/api/chat';
+  const toggleRef = useRef(null);
+
+  function closeChat() {
+    setIsOpen(false);
+    toggleRef.current?.focus();
+  }
 
   const [isOpen, setIsOpen] = useState(false);
   const [messaggi, setMessaggi] = useState([]);
@@ -16,10 +22,6 @@ function ChatWidget() {
 
   function toggle() {
     setIsOpen(!isOpen);
-  }
-
-  function closeChat() {
-    setIsOpen(false);
   }
 
   function addMessage(text) {
@@ -39,7 +41,7 @@ function ChatWidget() {
     const datiPerApi = {
       lingua,
       pagina: pathname,
-      messaggi: cronologia,
+      messaggi: cronologia.slice(-19), // il server accetta al massimo 20 messaggi
     };
 
     const requestConfig = {
@@ -107,6 +109,7 @@ function ChatWidget() {
         />
       )}
       <button
+        ref={toggleRef}
         type="button"
         onClick={toggle}
         className="toggle"

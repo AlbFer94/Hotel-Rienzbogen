@@ -7,6 +7,7 @@ import { useState, useRef, useEffect } from 'react';
 function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
   const { traduzione } = useLanguage();
   const messaggiRef = useRef(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
     const lista = messaggiRef.current;
@@ -17,6 +18,23 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
       });
     }
   }, [messaggi, inAttesa, codiceErrore]);
+
+  // Focus sull'input appena si apre il pannello
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  // Chiusura con il tasto Esc
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   const messaggiVisibili = [{ content: traduzione.chat.benvenuto, role: 'assistant' }, ...messaggi];
   const [testo, setTesto] = useState('');
@@ -69,6 +87,7 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
       )}
       <form className="form" onSubmit={handleSubmit}>
         <input
+          ref={inputRef}
           aria-label={traduzione.chat.segnaposto}
           className="input"
           name="messaggio"
