@@ -61,6 +61,8 @@
   /* 64 px */
   --gutter: 1.5rem;
   /* margine laterale, 24 px */
+  --badge-space: 4.25rem;
+  /* 68 px: il badge di Netlify occupa i primi 61 px dal basso */
 
   /* Forme */
   --radius-sm: 4px;

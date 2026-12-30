@@ -4,7 +4,7 @@
   border-top: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent);
   color: var(--color-text);
   /* in fondo resta lo spazio per il pulsante fisso della chat */
-  padding: var(--space-xl) 0 calc(var(--space-lg) + 4rem);
+  padding: var(--space-xl) 0 calc(var(--badge-space) + 4.5rem);
 }
 
 .app-footer .container {

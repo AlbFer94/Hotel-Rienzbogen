@@ -1,13 +1,18 @@
-/* Contenitore fisso in basso a destra, sotto la navbar (z-index 1000) */
+/* Contenitore fisso in basso a destra, sopra il badge di Netlify e sotto la navbar (z-index 1000) */
 .chat-widget {
   position: fixed;
   right: var(--space-md);
-  bottom: var(--space-md);
+  bottom: var(--badge-space);
   z-index: 900;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--space-sm);
+}
+
+/* Pannello a tutto schermo (telefono): copre anche la navbar */
+.chat-widget:has(.chat-panel) {
+  z-index: 1100;
 }
 
 /* Pulsante rotondo */
@@ -68,9 +73,22 @@
   }
 }
 
+/* Tastiera aperta sul telefono (schermo stretto e basso): il pulsante non copre i campi dei moduli */
+@media (max-width: 30rem) and (max-height: 26rem) {
+  .chat-widget:not(:has(.chat-panel)) .toggle {
+    visibility: hidden;
+  }
+}
+
 @media (min-width: 768px) {
   .chat-widget {
     right: var(--gutter);
-    bottom: var(--gutter);
+  }
+}
+
+/* Pannello sospeso: torna sotto la navbar */
+@media (min-width: 768px) and (min-height: 31rem) {
+  .chat-widget:has(.chat-panel) {
+    z-index: 900;
   }
 }

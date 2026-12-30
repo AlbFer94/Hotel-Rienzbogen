@@ -56,6 +56,13 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
 
     onSend(inputText);
     setTesto('');
+
+    // Su touch/mobile toglie il focus dopo l'invio per chiudere la tastiera virtuale
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      inputRef.current?.blur();
+    } else {
+      inputRef.current?.focus();
+    }
   }
 
   return (
