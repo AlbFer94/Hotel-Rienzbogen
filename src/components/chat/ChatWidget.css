@@ -17,6 +17,7 @@
 
 /* Pulsante rotondo */
 .chat-widget .toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -39,6 +40,21 @@
 .chat-widget .toggle:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+/* Bollino con le stelline: dice che risponde un'AI */
+.chat-widget .toggle .spark {
+  position: absolute;
+  top: -0.25rem;
+  right: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: 1rem;
 }
 
 /* Scritta accanto all'icona: il testo è l'aria-label del pulsante */

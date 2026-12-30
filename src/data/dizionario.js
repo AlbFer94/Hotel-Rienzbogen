@@ -145,6 +145,8 @@ export const dizionario = {
     },
     chat: {
       apri: "Chatta con l'assistente",
+      titolo: 'Assistente Rienzbogen',
+      sottotitolo: "Risposte generate dall'AI",
       chiudi: 'Chiudi la chat',
       segnaposto: 'Scrivi una domanda…',
       invia: 'Invia',
@@ -302,6 +304,8 @@ export const dizionario = {
     },
     chat: {
       apri: 'Mit dem Assistenten chatten',
+      titolo: 'Assistent Rienzbogen',
+      sottotitolo: 'KI-generierte Antworten',
       chiudi: 'Chat schließen',
       segnaposto: 'Ihre Frage…',
       invia: 'Senden',
@@ -458,6 +462,8 @@ export const dizionario = {
     },
     chat: {
       apri: 'Chat with the assistant',
+      titolo: 'Rienzbogen Assistant',
+      sottotitolo: 'AI-generated answers',
       chiudi: 'Close the chat',
       segnaposto: 'Type a question…',
       invia: 'Send',

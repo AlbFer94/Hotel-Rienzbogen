@@ -117,8 +117,13 @@ function ChatWidget() {
         aria-expanded={isOpen}
       >
         <span className="material-symbols-outlined icon" aria-hidden="true">
-          chat_bubble
+          {isOpen ? 'close' : 'chat_bubble'}
         </span>
+        {!isOpen && (
+          <span className="material-symbols-outlined spark" aria-hidden="true">
+            auto_awesome
+          </span>
+        )}
       </button>
     </div>
   );

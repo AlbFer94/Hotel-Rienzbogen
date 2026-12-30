@@ -1,0 +1,11 @@
+/* Cerchio chiaro con il simbolo dell'hotel */
+.chat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+}
