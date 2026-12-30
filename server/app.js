@@ -11,7 +11,7 @@ const MAX_MESSAGGI = 20;
 const MAX_PATH = 30;
 const RUOLI_AMMESSI = ['assistant', 'user'];
 const URL_API = 'https://openrouter.ai/api/v1/chat/completions';
-const FETCH_TIMEOUT_MS = 30 * 1000; // 30 sec.
+const FETCH_TIMEOUT_MS = 20 * 1000; // 20 sec. per ogni tentativo (Netlify chiude a 60)
 const MAX_TOKENS_DISPONIBILI = 1000;
 const MAX_TOKENS_REASONING = 300;
 const MODELS = process.env.OPENROUTER_MODELS.split(',').map(s => s.trim());
@@ -24,7 +24,91 @@ const CODICE_DI_ERRORE = {
   429: 'temporaneo',
   502: 'temporaneo',
   503: 'temporaneo',
+  504: 'temporaneo',
 };
+// Errori che spesso passano da soli, fornire  un secondo tentativo
+const STATUS_DA_RIPROVARE = [502, 503, 504];
+
+// Scrivo nel log i dettagli dell'errore ricevuto da OpenRouter
+function logErroreApi(status, data) {
+  console.log({
+    errore: 'errore durante la chiamata API',
+    status,
+    message: data?.error?.message,
+    metadata: JSON.stringify(data?.error?.metadata),
+  });
+}
+
+// Crea l'errore con il codice per l'ospite e lo status, che serve a decidere se riprovare
+function creaErrore(codice, status) {
+  const errore = new Error(codice);
+  errore.status = status;
+
+  return errore;
+}
+
+// TimeoutError è l'errore di AbortSignal.timeout quando il tempo è scaduto
+function isDaRiprovare(error) {
+  return error.name === 'TimeoutError' || STATUS_DA_RIPROVARE.includes(error.status);
+}
+
+// Fa UN tentativo: restituisce il testo della risposta oppure lancia un errore
+function chiediRisposta(datiDeiMessaggi) {
+  const requestConfig = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+    },
+    // creato qui dentro, così ogni tentativo ha il suo timeout
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    body: JSON.stringify({
+      models: MODELS,
+      messages: datiDeiMessaggi,
+      max_tokens: MAX_TOKENS_DISPONIBILI,
+      reasoning: { max_tokens: MAX_TOKENS_REASONING },
+    }),
+  };
+
+  return fetch(URL_API, requestConfig)
+    .then(response => {
+      if (!response.ok) {
+        return response
+          .json()
+          .catch(() => null)
+          .then(data => {
+            logErroreApi(response.status, data);
+            throw creaErrore(CODICE_DI_ERRORE[response.status] ?? 'temporaneo', response.status);
+          });
+      }
+      return response.json();
+    })
+    .then(data => {
+      // OpenRouter può rispondere 200 con un errore nel body: lo status vero è in error.code
+      if (data.error) {
+        logErroreApi(data.error.code, data);
+        throw creaErrore('temporaneo', data.error.code);
+      }
+
+      if (data.choices.length === 0) {
+        console.log('risposta mancante o parziale');
+        throw new Error('temporaneo');
+      }
+
+      const risposta = data.choices[0].message.content;
+
+      console.log(data.choices[0].finish_reason);
+
+      if (!risposta) {
+        console.log('risposta vuota o mancante');
+        throw new Error('temporaneo');
+      }
+
+      console.log(data.model, data.usage);
+
+      return risposta;
+    });
+}
 
 app.use(express.json({ limit: '20kb' }));
 
@@ -78,54 +162,16 @@ app.post('/api/chat', limitatore, async (req, res) => {
     ...messaggi,
   ];
 
-  const requestConfig = {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-    },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-    body: JSON.stringify({
-      models: MODELS,
-      messages: datiDeiMessaggi,
-      max_tokens: MAX_TOKENS_DISPONIBILI,
-      reasoning: { max_tokens: MAX_TOKENS_REASONING },
-    }),
-  };
-
-  fetch(URL_API, requestConfig)
-    .then(response => {
-      if (!response.ok) {
-        console.log({
-          errore: 'errore durante la chiamata API',
-          status: response.status,
-        });
-        throw new Error(CODICE_DI_ERRORE[response.status] ?? 'temporaneo');
+  chiediRisposta(datiDeiMessaggi)
+    .catch(error => {
+      if (!isDaRiprovare(error)) {
+        throw error;
       }
-      return response.json();
+
+      console.log('primo tentativo fallito, riprovo:', error.message);
+      return chiediRisposta(datiDeiMessaggi);
     })
-    .then(data => {
-      if (data.error) {
-        console.log("L'API ha risposto con un errore");
-        throw new Error('temporaneo');
-      }
-
-      if (data.choices.length === 0) {
-        console.log('risposta mancante o parziale');
-        throw new Error('temporaneo');
-      }
-
-      const risposta = data.choices[0].message.content;
-
-      console.log(data.choices[0].finish_reason);
-
-      if (!risposta) {
-        console.log('risposta vuota o mancante');
-        throw new Error('temporaneo');
-      }
-
-      console.log(data.model, data.usage);
-
+    .then(risposta => {
       return res.status(200).json({ risposta });
     })
     .catch(error => {

@@ -1,5 +1,6 @@
 import './ChatPanel.css';
 import { useLanguage } from '@/context/LanguageContext';
+import ChatAvatar from './ChatAvatar';
 import ChatMessage from './ChatMessage';
 import TypingBubble from './TypingBubble';
 import { useState, useRef, useEffect } from 'react';
@@ -56,13 +57,26 @@ function ChatPanel({ onClose, messaggi, onSend, inAttesa, codiceErrore }) {
 
     onSend(inputText);
     setTesto('');
+
+    // Su touch/mobile toglie il focus dopo l'invio per chiudere la tastiera virtuale
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      inputRef.current?.blur();
+    } else {
+      inputRef.current?.focus();
+    }
   }
 
   return (
     <section className="chat-panel" aria-labelledby="chat-title">
-      <h2 className="title" id="chat-title">
-        {traduzione.chat.apri}
-      </h2>
+      <div className="header">
+        <ChatAvatar />
+        <div>
+          <h2 className="title" id="chat-title">
+            {traduzione.chat.titolo}
+          </h2>
+          <p className="subtitle">{traduzione.chat.sottotitolo}</p>
+        </div>
+      </div>
       <button className="close" type="button" aria-label={traduzione.chat.chiudi} onClick={onClose}>
         <span className="material-symbols-outlined" aria-hidden="true">
           close
